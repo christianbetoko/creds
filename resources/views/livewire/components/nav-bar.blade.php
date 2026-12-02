@@ -6,7 +6,7 @@
 </style>
 
 <ul class="multipage-menu creds-navbar">
-<li>
+<li @if(request()->routeIs('home')) class="active" @endif>
     <a href="{{ route('home') }}">Accueil</a>
 </li>
 <!-- 1. LE CREDS -->
