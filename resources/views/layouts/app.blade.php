@@ -27,7 +27,7 @@
     </head>
     <body class="rs-smoother-yes">
          <!-- preloader start -->
-{{--     <div id="pre-load" class="creds-preloader">
+    <div id="pre-load" class="creds-preloader">
         <div id="loader" class="creds-loader" role="status" aria-live="polite">
             <div class="creds-loader__content">
                 <div class="creds-loader__emblem" aria-hidden="true">
@@ -40,7 +40,7 @@
                 </div>
             </div>
         </div>
-    </div> --}}
+    </div>
     <!-- preloader end -->
 
     <!-- cursor start -->
