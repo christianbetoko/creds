@@ -84,7 +84,7 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
         },
-        "cafile": "c:/wamp64/bin/php/cert/cacert.pem"
+        "cafile": "./certs/cacert.pem"
     },
     "minimum-stability": "stable",
     "prefer-stable": true
