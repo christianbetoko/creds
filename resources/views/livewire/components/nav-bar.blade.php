@@ -6,7 +6,9 @@
 </style>
 
 <ul class="multipage-menu creds-navbar">
-
+<li>
+    <a href="{{ route('home') }}">Accueil</a>
+</li>
 <!-- 1. LE CREDS -->
 <li class="menu-item-has-children rs-mega-menu">
     <a href="javascript:void(0)">Le CREDS</a>
@@ -172,7 +174,7 @@
 
 <!-- CONTACT -->
 <li>
-    <a href="contact.html">Contact</a>
+    <a href="{{ route('contact') }}">Contact</a>
 </li>
                    
                                
