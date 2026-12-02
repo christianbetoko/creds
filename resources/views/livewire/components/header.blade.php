@@ -35,7 +35,7 @@
                     </div>
                     <div class="header-menu">
                         <nav id="mobile-menu" class="main-menu">
-                            <livewire:components.navbar/>
+                            <livewire:components.nav-bar/>
                         </nav>
                     </div>
                     <div class="header-right">
