@@ -42,7 +42,7 @@
                 <div id="rs-sticky-header" class="header-wrapper rs-sticky-header">
                     <div class="header-left">
                         <div class="header-logo">
-                            <a href="index.html"><img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name }}"></a>
+                            <a href="{{ route('home') }}"><img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name }}"></a>
                         </div>
                     </div>
                     <div class="header-menu">
@@ -120,7 +120,7 @@
                 <div class="header-wrapper">
                     <div class="header-left">
                         <div class="header-logo">
-                            <a href="index.html"><img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name }}"></a>
+                            <a href="{{ route('home') }}"><img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name }}"></a>
                         </div>
                     </div>
                     <div class="header-menu">
