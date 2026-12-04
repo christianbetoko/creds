@@ -32,7 +32,7 @@
                                 <h1 class="rs-breadcrumb-title">Contact</h1>
                                 <span class="rs-breadcrumb-line"></span>
                             </div>
-                            <p class="rs-breadcrumb-desc">Une question ? L’équipe du CREDES est à votre écoute.</p>
+                            <p class="rs-breadcrumb-desc">Une question ? L’équipe du CREDS est à votre écoute.</p>
                         </div>
                     </div>
                 </div>
