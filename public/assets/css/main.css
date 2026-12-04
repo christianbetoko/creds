@@ -5041,6 +5041,70 @@ html.lenis body {
   flex-wrap: wrap;
   justify-content: center;
 }
+.rs-header-top.rs-header-top-one .header-top-adhesion {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--rs-theme-yellow), #FFE68A);
+  color: var(--rs-theme-blue);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.rs-header-top.rs-header-top-one .header-top-adhesion::before {
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 35%;
+  height: 200%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  transform: rotate(25deg);
+  transition: left 0.55s ease;
+}
+.rs-header-top.rs-header-top-one .header-top-adhesion span,
+.rs-header-top.rs-header-top-one .header-top-adhesion i {
+  position: relative;
+}
+.rs-header-top.rs-header-top-one .header-top-adhesion i {
+  transition: transform 0.25s ease;
+}
+.rs-header-top.rs-header-top-one .header-top-adhesion:hover {
+  background: linear-gradient(120deg, #FFFFFF, var(--rs-theme-yellow));
+  color: var(--rs-theme-blue);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2px);
+}
+.rs-header-top.rs-header-top-one .header-top-adhesion:hover::before {
+  left: 130%;
+}
+.rs-header-top.rs-header-top-one .header-top-adhesion:hover i {
+  transform: translateX(4px);
+}
+.rs-header-top.rs-header-top-one .header-top-adhesion:focus-visible {
+  outline: 3px solid var(--rs-white);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-header-top.rs-header-top-one .header-top-adhesion,
+  .rs-header-top.rs-header-top-one .header-top-adhesion::before,
+  .rs-header-top.rs-header-top-one .header-top-adhesion i {
+    transition: none;
+  }
+  .rs-header-top.rs-header-top-one .header-top-adhesion:hover {
+    transform: none;
+  }
+  .rs-header-top.rs-header-top-one .header-top-adhesion:hover i {
+    transform: none;
+  }
+}
 .rs-header-top.rs-header-top-one .header-nav-menu-item {
   position: relative;
 }

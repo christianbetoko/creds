@@ -36,6 +36,81 @@
             flex-wrap: wrap;
             justify-content: center;
         }
+        .header-top-adhesion {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            overflow: hidden;
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 999px;
+            background: linear-gradient(120deg, var(--rs-theme-yellow), #FFE68A);
+            color: var(--rs-theme-blue);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+
+            &::before {
+                position: absolute;
+                top: -50%;
+                left: -70%;
+                width: 35%;
+                height: 200%;
+                content: "";
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+                transform: rotate(25deg);
+                transition: left 0.55s ease;
+            }
+
+            span,
+            i {
+                position: relative;
+            }
+
+            i {
+                transition: transform 0.25s ease;
+            }
+
+            &:hover {
+                background: linear-gradient(120deg, #FFFFFF, var(--rs-theme-yellow));
+                color: var(--rs-theme-blue);
+                box-shadow: 0 7px 18px rgba(0, 0, 0, 0.22);
+                transform: translateY(-2px);
+
+                &::before {
+                    left: 130%;
+                }
+
+                i {
+                    transform: translateX(4px);
+                }
+            }
+
+            &:focus-visible {
+                outline: 3px solid var(--rs-white);
+                outline-offset: 3px;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+
+                &::before,
+                i {
+                    transition: none;
+                }
+
+                &:hover {
+                    transform: none;
+
+                    i {
+                        transform: none;
+                    }
+                }
+            }
+        }
         .header-nav-menu-item{
             position: relative;
             &:not(:last-child){

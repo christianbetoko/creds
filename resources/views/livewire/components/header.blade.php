@@ -19,14 +19,7 @@
                 <!-- top start -->
                 <div class="rs-header-top rs-header-top-one has-theme-green-two">
                     <div class="header-top-left">
-                        <div class="header-top-content">
-                            <span class="header-top-title">
-                            {{ __('Bienvenue au') }} {{ $entreprise->name }}
-                        </span>
-                        </div>
-                    </div>
-                    <div class="header-top-right">
-                        <div class="header-top-menu-wrapper">
+                        <div class="header-top-menu-wrapper gap-3">
                             <livewire:language-switcher/>
                             <div class="d-flex align-items-center flex-nowrap gap-3">
                                 <a class="d-flex align-items-center gap-1" href="tel:{{ $entreprise->phone }}" style="color: var(--rs-white)">
@@ -37,6 +30,12 @@
                                 </a>
                             </div>
                         </div>
+                    </div>
+                    <div class="header-top-right ms-auto">
+                        <a class="header-top-adhesion" href="{{ route('adhesion') }}">
+                            <span>Adhérer</span>
+                            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
                 <!-- top end -->
@@ -81,7 +80,7 @@
                         </div>
                         <!-- button start -->
                         <div class="header-btn">
-                            <a class="rs-btn has-icon hover-dark-cyan" href="{{ route('adhesion') }}">
+                            <a class="rs-btn has-icon" href="{{ route('adhesion') }}">
                                 <span class="btn-text-wrap">
                                 <span class="text-default">Adhérer</span>
                                 <span class="text-hover">Adhérer</span>
@@ -159,7 +158,7 @@
                         </div>
                         <!-- button start -->
                     <div class="header-btn">
-                            <a class="rs-btn has-icon hover-dark-cyan" href="{{ route('adhesion') }}">
+                            <a class="rs-btn has-icon" href="{{ route('adhesion') }}">
                                 <span class="btn-text-wrap">
                                 <span class="text-default">Adhérer</span>
                                 <span class="text-hover">Adhérer</span>
