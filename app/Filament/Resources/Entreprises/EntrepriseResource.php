@@ -46,7 +46,14 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
                    
                 ])->columns(2),
 
-            
+            Section::make('Paramètres du site')
+                ->schema([
+                    Forms\Components\Toggle::make('is_maintenance')
+                        ->label('Mode maintenance')
+                        ->helperText('Active le mode maintenance pour le site.')
+                        ->default(false)
+                        ->required(),
+                ]),
 
             Section::make('Contacts & Localisation')
                 ->schema([
@@ -131,6 +138,11 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
 
                 Tables\Columns\TextColumn::make('phone')
                     ->label('Téléphone'),
+
+                Tables\Columns\IconColumn::make('is_maintenance')
+                    ->label('Maintenance')
+                    ->boolean()
+                    ->sortable(),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Mis à jour le')

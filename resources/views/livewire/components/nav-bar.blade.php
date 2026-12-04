@@ -173,7 +173,7 @@
 </li>
 
 <!-- CONTACT -->
-<li>
+<li @if(request()->routeIs('contact')) class="active" @endif>
     <a href="{{ route('contact') }}">Contact</a>
 </li>
                    

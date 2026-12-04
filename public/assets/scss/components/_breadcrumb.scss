@@ -141,4 +141,68 @@
 			}
 		}
 	}
+	&-one.rs-contact-breadcrumb {
+		min-height: 290px;
+		padding: 118px clamp(24px, 8vw, 150px) 30px;
+		overflow: hidden;
+		background: linear-gradient(115deg, #00192c 0%, #063958 58%, #0a514f 100%);
+		@media #{$md} {
+			min-height: 270px;
+			padding: 110px 24px 28px;
+		}
+		@media #{$sm} {
+			.rs-breadcrumb-title {
+				font-size: 38px;
+			}
+		}
+		@media #{$xs} {
+			min-height: 240px;
+			padding: 100px 20px 24px;
+			.rs-breadcrumb-title {
+				font-size: 36px;
+			}
+		}
+		&::before,
+		&::after {
+			position: absolute;
+			content: "";
+			pointer-events: none;
+		}
+		&::before {
+			inset: 0;
+			background: radial-gradient(circle at 78% 45%, rgba(255, 255, 255, 0.1), transparent 40%);
+		}
+		&::after {
+			top: 50%;
+			inset-inline-end: clamp(18px, 9vw, 140px);
+			width: clamp(150px, 20vw, 260px);
+			height: clamp(150px, 20vw, 260px);
+			transform: translateY(-50%);
+			background: url("/creds.png") center / contain no-repeat;
+			filter: grayscale(1) brightness(0) invert(1);
+			opacity: 0.14;
+		}
+		.container-fluid {
+			position: relative;
+			z-index: 1;
+		}
+		.rs-breadcrumb-title {
+			margin-top: 12px;
+			font-size: 44px;
+		}
+		.rs-breadcrumb-line {
+			width: 180px;
+			margin-top: 12px;
+			margin-bottom: 12px;
+		}
+		.rs-breadcrumb-desc {
+			max-width: 520px;
+			font-size: 15px;
+		}
+		@media #{$xs} {
+			.rs-breadcrumb-desc {
+				font-size: 14px;
+			}
+		}
+	}
 }

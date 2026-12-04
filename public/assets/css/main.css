@@ -13966,22 +13966,22 @@ html.lenis body {
 }
 .rs-contact-five .rs-contact-wrapper {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
 }
 @media only screen and (max-width: 991px) {
   .rs-contact-five .rs-contact-wrapper {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media only screen and (max-width: 767px) {
   .rs-contact-five .rs-contact-wrapper {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media only screen and (max-width: 480px) {
   .rs-contact-five .rs-contact-wrapper {
-    grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }
 .rs-contact-five .rs-contact-item {
@@ -13993,6 +13993,7 @@ html.lenis body {
   text-align: center;
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 @media only screen and (max-width: 1600px) {
   .rs-contact-five .rs-contact-item {
@@ -14028,6 +14029,9 @@ html.lenis body {
 .rs-contact-five .rs-contact-links a {
   font-size: 15px;
   display: inline-block;
+}
+.rs-contact-five .rs-contact-links {
+  overflow-wrap: anywhere;
 }
 .rs-contact-five .rs-contact-links a:first-child {
   margin-bottom: 5px;
@@ -22136,6 +22140,72 @@ html.lenis body {
 @media only screen and (max-width: 991px) {
   .checkout-place-total .checkout-place-order-title {
     font-size: 26px;
+  }
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb {
+  min-height: 290px;
+  padding: 118px clamp(24px, 8vw, 150px) 30px;
+  overflow: hidden;
+  background: linear-gradient(115deg, #00192c 0%, #063958 58%, #0a514f 100%);
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb::before,
+.rs-breadcrumb-one.rs-contact-breadcrumb::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb::before {
+  inset: 0;
+  background: radial-gradient(circle at 78% 45%, rgba(255, 255, 255, 0.1), transparent 40%);
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb::after {
+  top: 50%;
+  inset-inline-end: clamp(18px, 9vw, 140px);
+  width: clamp(150px, 20vw, 260px);
+  height: clamp(150px, 20vw, 260px);
+  transform: translateY(-50%);
+  background: url("/creds.png") center / contain no-repeat;
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.14;
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb .container-fluid {
+  position: relative;
+  z-index: 1;
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb .rs-breadcrumb-title {
+  margin-top: 12px;
+  font-size: 44px;
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb .rs-breadcrumb-line {
+  width: 180px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+.rs-breadcrumb-one.rs-contact-breadcrumb .rs-breadcrumb-desc {
+  max-width: 520px;
+  font-size: 15px;
+}
+@media only screen and (max-width: 991px) {
+  .rs-breadcrumb-one.rs-contact-breadcrumb {
+    min-height: 270px;
+    padding: 110px 24px 28px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .rs-breadcrumb-one.rs-contact-breadcrumb .rs-breadcrumb-title {
+    font-size: 38px;
+  }
+}
+@media only screen and (max-width: 575px) {
+  .rs-breadcrumb-one.rs-contact-breadcrumb {
+    min-height: 240px;
+    padding: 100px 20px 24px;
+  }
+  .rs-breadcrumb-one.rs-contact-breadcrumb .rs-breadcrumb-title {
+    font-size: 36px;
+  }
+  .rs-breadcrumb-one.rs-contact-breadcrumb .rs-breadcrumb-desc {
+    font-size: 14px;
   }
 }
 /*# sourceMappingURL=../maps/main.css.map */

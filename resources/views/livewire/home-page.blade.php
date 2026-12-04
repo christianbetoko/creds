@@ -130,7 +130,7 @@
                                                 <h1 class="rs-banner-title">
                                                     <span class="banner-title-primary">{{ $slide->name }}</span>
                                                    {{--  <span class="banner-title-secondary">
-                                          <img class="rs-banner-shape" src="assets/images/shape/logo-white-two.webp"
+                                          <img class="rs-banner-shape" src="{{ asset('assets/images/shape/logo-white-two.webp') }}"
                                              alt="image">
                                           School</span> --}}
                                                 </h1>
@@ -176,7 +176,7 @@
                     <div class="col-xl-3 col-lg-6 col-md-6">
                         <div class="rs-program-item wow fadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
                             <div class="rs-program-shape">
-                                <img src="assets/images/shape/three-line-shape.webp" alt="">
+                                <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="">
                             </div>
                             <div class="rs-program-info">
                                 <div class="rs-program-icon">
@@ -251,7 +251,7 @@
                     <div class="col-xl-3 col-lg-6 col-md-6">
                         <div class="rs-program-item wow fadeInUp" data-wow-delay=".5s" data-wow-duration="1s">
                             <div class="rs-program-shape">
-                                <img src="assets/images/shape/three-line-shape.webp" alt="">
+                                <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="">
                             </div>
                             <div class="rs-program-info">
                                 <div class="rs-program-icon">
@@ -334,7 +334,7 @@
                     <div class="col-xl-3 col-lg-6 col-md-6">
                         <div class="rs-program-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
                             <div class="rs-program-shape">
-                                <img src="assets/images/shape/three-line-shape.webp" alt="">
+                                <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="">
                             </div>
                             <div class="rs-program-info">
                                 <div class="rs-program-icon">
@@ -429,7 +429,7 @@
                     <div class="col-xl-3 col-lg-6 col-md-6">
                         <div class="rs-program-item wow fadeInUp" data-wow-delay=".9s" data-wow-duration="1s">
                             <div class="rs-program-shape">
-                                <img src="assets/images/shape/three-line-shape.webp" alt="">
+                                <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="">
                             </div>
                             <div class="rs-program-info">
                                 <div class="rs-program-icon">

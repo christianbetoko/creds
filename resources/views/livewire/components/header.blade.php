@@ -1,4 +1,17 @@
 <div>
+    @if($entreprise && $entreprise->is_maintenance)
+   <div class="alert alert-danger alert-dismissible fade show rounded-0 border-0 m-0 py-2 text-white bg-danger" role="alert" style="z-index: 1060; relative: position;">
+    <div class="container d-flex align-items-center justify-content-center text-center font-weight-bold">
+        <svg class="bi flex-shrink-0 me-2" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Danger:">
+            <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+        </svg>
+        <div class="small sm:text-base fw-semibold">
+            <strong>Maintenance en cours :</strong> Ce site est actuellement en cours de développement. Certains liens et fonctionnalités peuvent ne pas fonctionner pour le moment.
+        </div>
+        <button type="button" class="btn-close btn-close-white p-2.5" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</div>
+@endif
   <!-- Header area start -->
     <header>
         <div class="rs-header-area rs-header-three has-theme-green-two">

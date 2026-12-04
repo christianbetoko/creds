@@ -21,5 +21,13 @@ class Entreprise extends Model
         'logo_white',
         'logo2',
         'logo2_white',
+        'is_maintenance',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_maintenance' => 'boolean',
+        ];
+    }
 }

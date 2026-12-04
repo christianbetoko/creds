@@ -638,16 +638,16 @@
     &-five{
         .rs-contact-wrapper{
             display: grid;
-            grid-template-columns: repeat(4,1fr);
+            grid-template-columns: repeat(3,minmax(0,1fr));
             gap: 30px;
             @media #{$md}{
-                grid-template-columns: repeat(3,1fr);
+                grid-template-columns: repeat(3,minmax(0,1fr));
             }
             @media #{$sm}{
-                grid-template-columns: repeat(2,1fr);
+                grid-template-columns: repeat(2,minmax(0,1fr));
             }
             @media #{$mobile}{
-                grid-template-columns: repeat(1,1fr);
+                grid-template-columns: repeat(1,minmax(0,1fr));
             }
         }
         .rs-contact-item{
@@ -659,6 +659,7 @@
             text-align: center;
             position: relative;
             z-index: 1;
+            min-width: 0;
             @media #{$laptop}{
                 padding-top:30px;
                 padding-inline: 30px;
@@ -690,6 +691,7 @@
             margin-bottom: 10px;
         }
         .rs-contact-links{
+            overflow-wrap: anywhere;
             a{
                 font-size: 15px;
                 display: inline-block;
