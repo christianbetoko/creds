@@ -21,21 +21,26 @@
                     <div class="header-top-left">
                         <div class="header-top-menu-wrapper gap-3">
                             <livewire:language-switcher/>
-                            <div class="d-flex align-items-center flex-nowrap gap-3">
+                          {{--   <div class="d-flex align-items-center flex-nowrap gap-3">
                                 <a class="d-flex align-items-center gap-1" href="tel:{{ $entreprise->phone }}" style="color: var(--rs-white)">
                                     <i class="ri-phone-line" aria-hidden="true"></i>{{ $entreprise->phone }}
                                 </a>
                                 <a class="d-flex align-items-center gap-1" href="mailto:{{ $entreprise->email }}" style="color: var(--rs-white)">
                                     <i class="ri-mail-line" aria-hidden="true"></i>{{ $entreprise->email }}
                                 </a>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                     <div class="header-top-right ms-auto">
-                        <a class="header-top-adhesion" href="{{ route('adhesion') }}">
-                            <span>Adhérer</span>
-                            <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                        </a>
+                        <div class="header-top-menu-wrapper gap-3">
+                            
+                            <div class="d-flex align-items-center flex-nowrap gap-3">
+                                <a class="d-flex align-items-center gap-1" href="{{ route('adhesion') }}" style="color: var(--rs-white)">
+                                    <i class="ri-user-add-line" aria-hidden="true"></i>Adhérer
+                                </a>
+                               
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <!-- top end -->
