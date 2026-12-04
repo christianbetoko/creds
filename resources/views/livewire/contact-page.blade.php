@@ -205,8 +205,8 @@
                             </div>
                             <div class="rs-map-one">
                                 <div class="rs-google-map">
-                                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d34214.60083365065!2d-74.01068688015093!3d40.714229226069826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1713786758295!5m2!1sen!2sbd" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                                    </iframe>
+                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d91325.64679200479!2d15.191021792560754!3d-4.432213599823315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a6a3a1f0fced557%3A0x6bdb8199a0e5717!2sUniversit%C3%A9%20de%20Kinshasa!5e1!3m2!1sfr!2scd!4v1796379216507!5m2!1sfr!2scd" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                  
                                 </div>
                             </div>
                         </div>
