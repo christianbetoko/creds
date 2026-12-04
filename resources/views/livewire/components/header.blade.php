@@ -80,11 +80,11 @@
                             <!-- hamburger end -->
                         </div>
                         <!-- button start -->
-                     {{--    <div class="header-btn">
-                            <a class="rs-btn has-icon hover-dark-cyan" href="apply-now.html">
+                        <div class="header-btn">
+                            <a class="rs-btn has-icon hover-dark-cyan" href="{{ route('adhesion') }}">
                                 <span class="btn-text-wrap">
-                                <span class="text-default">Apply Now</span>
-                                <span class="text-hover">Apply Now</span>
+                                <span class="text-default">Adhérer</span>
+                                <span class="text-hover">Adhérer</span>
                                 </span>
                                 <span class="icon-box">
                                 <svg class="icon-first" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 17">
@@ -106,7 +106,7 @@
                                 </svg>
                             </span>
                             </a>
-                        </div> --}}
+                        </div>
                         <!-- button end -->
                     </div>
                 </div>
@@ -158,11 +158,11 @@
                             <!-- hamburger end -->
                         </div>
                         <!-- button start -->
-                       {{--  <div class="header-btn">
-                            <a class="rs-btn has-icon hover-dark-cyan" href="apply-now.html">
+                    <div class="header-btn">
+                            <a class="rs-btn has-icon hover-dark-cyan" href="{{ route('adhesion') }}">
                                 <span class="btn-text-wrap">
-                                <span class="text-default">Apply Now</span>
-                                <span class="text-hover">Apply Now</span>
+                                <span class="text-default">Adhérer</span>
+                                <span class="text-hover">Adhérer</span>
                                 </span>
                                 <span class="icon-box">
                                 <svg class="icon-first" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 17">
@@ -184,7 +184,7 @@
                                 </svg>
                             </span>
                             </a>
-                        </div> --}}
+                        </div> 
                         <!-- button end -->
                     </div>
                 </div>
