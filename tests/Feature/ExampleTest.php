@@ -37,7 +37,11 @@ class ExampleTest extends TestCase
 
         Livewire::test(NavigationPage::class, ['slug' => 'axes-recherche'])
             ->assertSee('Axes de recherche')
-            ->assertSee('Programmes de recherche');
+            ->assertSee('Programmes de recherche')
+            ->assertSee('Chantier numérique en cours')
+            ->assertSee('construction-site.svg');
+
+        $this->assertFileExists(public_path('assets/images/construction-site.svg'));
 
         Entreprise::create([
             'name' => 'Laboratoire de test CREDS',
