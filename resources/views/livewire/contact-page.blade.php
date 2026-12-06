@@ -62,7 +62,7 @@
                                 <div class="rs-contact-content">
                                     <h5 class="rs-contact-title">Adresse e-mail</h5>
                                     <div class="rs-contact-links">
-                                        <a href="mailto:{{ $entreprise->email }}">{{ $entreprise->email }}</a>
+                                        <a href="mailto:{{ $entreprise?->email }}">{{ $entreprise?->email }}</a>
                                     </div>
                                 </div>
                             </div>
@@ -109,7 +109,7 @@
                                 <div class="rs-contact-content">
                                     <h5 class="rs-contact-title">Téléphone</h5>
                                     <div class="rs-contact-links">
-                                        <a href="tel:{{ $entreprise->phone }}">{{ $entreprise->phone }}</a>
+                                        <a href="tel:{{ $entreprise?->phone }}">{{ $entreprise?->phone }}</a>
                                         
                                     </div>
                                 </div>
@@ -133,7 +133,7 @@
                                 <div class="rs-contact-content">
                                     <h5 class="rs-contact-title">Adresse</h5>
                                     <div class="rs-contact-links">
-                                        <p> {{ $entreprise->address }}</p>
+                                        <p>{{ $entreprise?->address }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -156,52 +156,114 @@
                                     <h3 class="rs-contact-form-title rs-split-text-enable split-in-left mb-10">Nous contacter
                                     </h3>
                                 </div>
-                                <form id="contact-form" action="assets/mailer.php" method="POST">
+                                <form id="livewire-contact-form" wire:submit="envoyer">
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
-                                                    <input id="name" name="name" type="text" placeholder="Prénom*">
+                                                    <input
+                                                        id="first_name"
+                                                        name="first_name"
+                                                        type="text"
+                                                        placeholder="Prénom*"
+                                                        autocomplete="given-name"
+                                                        wire:model.blur="first_name"
+                                                        maxlength="255"
+                                                        required
+                                                        aria-describedby="first_name-error"
+                                                        @error('first_name') aria-invalid="true" @enderror
+                                                    >
                                                 </div>
+                                                @error('first_name')
+                                                    <p id="first_name-error" class="text-danger small mt-1" role="alert">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
-                                                    <input id="name2" name="name" type="text" placeholder="Nom*">
+                                                    <input
+                                                        id="last_name"
+                                                        name="last_name"
+                                                        type="text"
+                                                        placeholder="Nom*"
+                                                        autocomplete="family-name"
+                                                        wire:model.blur="last_name"
+                                                        maxlength="255"
+                                                        required
+                                                        aria-describedby="last_name-error"
+                                                        @error('last_name') aria-invalid="true" @enderror
+                                                    >
                                                 </div>
+                                                @error('last_name')
+                                                    <p id="last_name-error" class="text-danger small mt-1" role="alert">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
-                                                    <input id="email" name="email" type="email" placeholder="Adresse e-mail*">
+                                                    <input
+                                                        id="email"
+                                                        name="email"
+                                                        type="email"
+                                                        placeholder="Adresse e-mail*"
+                                                        autocomplete="email"
+                                                        wire:model.blur="email"
+                                                        maxlength="255"
+                                                        required
+                                                        aria-describedby="email-error"
+                                                        @error('email') aria-invalid="true" @enderror
+                                                    >
                                                 </div>
+                                                @error('email')
+                                                    <p id="email-error" class="text-danger small mt-1" role="alert">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
-                                                    <textarea id="message" name="message" placeholder="Message*"></textarea>
+                                                    <textarea
+                                                        id="message"
+                                                        name="message"
+                                                        placeholder="Message*"
+                                                        wire:model.blur="message"
+                                                        maxlength="255"
+                                                        required
+                                                        aria-describedby="message-error"
+                                                        @error('message') aria-invalid="true" @enderror
+                                                    ></textarea>
                                                 </div>
+                                                @error('message')
+                                                    <p id="message-error" class="text-danger small mt-1" role="alert">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="rs-form-check">
-                                                <input id="remeber2" type="checkbox">
-                                                <label for="remeber2">J’ai lu et j’accepte les conditions générales.</label>
+                                                <input id="terms" name="terms" type="checkbox" wire:model="terms" required>
+                                                <label for="terms">J’ai lu et j’accepte les conditions générales.</label>
+                                                @error('terms')
+                                                    <p class="text-danger small mt-1" role="alert">{{ $message }}</p>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="rs-contact-btn">
-                                                <button type="submit" class="rs-btn has-theme-yellow hover-white w-100">
-                                                    Envoyer le message
+                                                <button
+                                                    type="submit"
+                                                    class="rs-btn has-theme-yellow hover-white w-100"
+                                                    wire:loading.attr="disabled"
+                                                    wire:target="envoyer"
+                                                >
+                                                    <span wire:loading.remove wire:target="envoyer">Envoyer le message</span>
+                                                    <span wire:loading wire:target="envoyer" role="status">Envoi en cours…</span>
                                                 </button>
                                             </div>
                                         </div>
                                     </div>
                                 </form>
-                                <div id="form-messages"></div>
                             </div>
                             <div class="rs-map-one">
                                 <div class="rs-google-map">
