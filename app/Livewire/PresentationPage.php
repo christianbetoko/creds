@@ -2,12 +2,9 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
+use App\Models\Entreprise;
 
-class PresentationPage extends Component
+class PresentationPage extends NavigationPage
 {
-    public function render()
-    {
-        return view('livewire.presentation-page');
-    }
+   
 }

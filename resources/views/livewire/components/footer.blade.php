@@ -64,10 +64,10 @@
                                     <h5 class="rs-footer-widget-title">Le CREDS</h5>
                                     <div class="rs-footer-widget-link has-theme-yellow">
                                         <ul>
-                                            <li><a href="presentation.html">Présentation</a></li>
-                                            <li><a href="vision.html">Vision</a></li>
-                                            <li><a href="mission.html">Mission</a></li>
-                                            <li><a href="equipe.html">Équipe</a></li>
+                                            <li><a href="{{ route('presentation') }}">Présentation</a></li>
+                                            <li><a href="{{ route('vision') }}">Vision</a></li>
+                                            <li><a href="{{ route('mission') }}">Mission</a></li>
+                                            <li><a href="{{ route('equipe') }}">Équipe</a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -75,10 +75,10 @@
                                     <h5 class="rs-footer-widget-title">Recherche &amp; formation</h5>
                                     <div class="rs-footer-widget-link has-theme-yellow">
                                         <ul>
-                                            <li><a href="axes-recherche.html">Axes de recherche</a></li>
-                                            <li><a href="projets.html">Projets</a></li>
-                                            <li><a href="formations.html">Formations</a></li>
-                                            <li><a href="certificats.html">Certificats</a></li>
+                                            <li><a href="{{ route('navigation.axes-recherche') }}">Axes de recherche</a></li>
+                                            <li><a href="{{ route('navigation.projets') }}">Projets</a></li>
+                                            <li><a href="{{ route('navigation.formations') }}">Formations</a></li>
+                                            <li><a href="{{ route('navigation.certificats') }}">Certificats</a></li>
                                         </ul>
                                     </div>
                                 </div>

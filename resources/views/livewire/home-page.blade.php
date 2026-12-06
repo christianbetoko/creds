@@ -210,7 +210,7 @@
                                                 <div class="rs-program-list">
                                                     <ul>
                                                         <li>
-                                                            <a href="axes-recherche.html">
+                                                            <a href="{{ route('navigation.axes-recherche') }}">
                                                                 Axes <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
@@ -220,7 +220,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="programmes.html">
+                                                            <a href="{{ route('navigation.programmes') }}">
                                                                 8 programmes <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
@@ -230,7 +230,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="projets.html">
+                                                            <a href="{{ route('navigation.projets') }}">
                                                                 Projets <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
@@ -284,7 +284,7 @@
                                                 <div class="rs-program-list">
                                                     <ul>
                                                         <li>
-                                                            <a href="formations.html" class="program-pill-btn">
+                                                            <a href="{{ route('navigation.formations') }}" class="program-pill-btn">
                                                                 Formations
                                                                 <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14"
@@ -297,7 +297,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="certificats.html" class="program-pill-btn">
+                                                            <a href="{{ route('navigation.certificats') }}" class="program-pill-btn">
                                                                 Certificats
                                                                 <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14"
@@ -310,7 +310,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="mentorat.html" class="program-pill-btn">
+                                                            <a href="{{ route('navigation.mentorat') }}" class="program-pill-btn">
                                                                 Mentorat
                                                                 <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14"
@@ -377,7 +377,7 @@
                                                 <div class="rs-program-list">
                                                     <ul>
                                                         <li>
-                                                            <a href="etudes.html">
+                                                            <a href="{{ route('navigation.etudes') }}">
                                                                 Études <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
@@ -387,7 +387,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="audits.html">
+                                                            <a href="{{ route('navigation.audits') }}">
                                                                 Audits <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
@@ -397,7 +397,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="evaluation.html">
+                                                            <a href="{{ route('navigation.evaluation') }}">
                                                                 Évaluation <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
@@ -407,7 +407,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="appui-technique.html">
+                                                            <a href="{{ route('navigation.appui-technique') }}">
                                                                 Appui technique <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
@@ -456,7 +456,7 @@
                                                 <div class="rs-program-list">
                                                     <ul>
                                                         <li>
-                                                            <a href="recherche-action.html">
+                                                            <a href="{{ route('navigation.recherche-action') }}">
                                                                 Recherche-action <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
@@ -465,7 +465,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="savoirs-endogenes.html">
+                                                            <a href="{{ route('navigation.savoirs-endogenes') }}">
                                                                 Savoirs endogènes <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
@@ -474,7 +474,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="sensibilisation.html">
+                                                            <a href="{{ route('navigation.sensibilisation') }}">
                                                                 Sensibilisation <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
@@ -483,7 +483,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="politiques-publiques.html">
+                                                            <a href="{{ route('navigation.politiques-publiques') }}">
                                                                 Politiques publiques <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
@@ -492,7 +492,7 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            <a href="histoires-impact.html">
+                                                            <a href="{{ route('navigation.histoires-impact') }}">
                                                                 Histoires d’impact <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>

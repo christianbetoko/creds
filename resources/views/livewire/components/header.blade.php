@@ -47,7 +47,13 @@
                 <div id="rs-sticky-header" class="header-wrapper rs-sticky-header">
                     <div class="header-left">
                         <div class="header-logo">
-                            <a href="{{ route('home') }}"><img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name }}"></a>
+                            <a href="{{ route('home') }}">
+                                @if (filled($entreprise?->logo))
+                                    <img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name ?? $entreprise->sigle ?? 'CREDS' }}">
+                                @else
+                                    <span>{{ $entreprise?->sigle ?? 'CREDS' }}</span>
+                                @endif
+                            </a>
                         </div>
                     </div>
                     <div class="header-menu">
@@ -125,12 +131,18 @@
                 <div class="header-wrapper">
                     <div class="header-left">
                         <div class="header-logo">
-                            <a href="{{ route('home') }}"><img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name }}"></a>
+                            <a href="{{ route('home') }}">
+                                @if (filled($entreprise?->logo))
+                                    <img height="80" src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ $entreprise->name ?? $entreprise->sigle ?? 'CREDS' }}">
+                                @else
+                                    <span>{{ $entreprise?->sigle ?? 'CREDS' }}</span>
+                                @endif
+                            </a>
                         </div>
                     </div>
                     <div class="header-menu">
                         <nav id="mobile-menu-two" class="main-menu">
-                            <livewire:components.navbar/>
+                            <livewire:components.nav-bar/>
                         </nav>
                     </div>
                     <div class="header-right">
