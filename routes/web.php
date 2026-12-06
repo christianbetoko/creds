@@ -18,11 +18,42 @@ use App\Livewire\ReseauxPage;
 use App\Livewire\SecteurPrivePage;
 use App\Livewire\UniversitesPage;
 use App\Livewire\VisionPage;
+use App\Models\MembershipApplication;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', HomePage::class)->name('home');
 Route::get('/contact', ContactPage::class)->name('contact');
 Route::get('/adhesion', AdhesionPage::class)->name('adhesion');
+Route::get('/admin/membership-applications/{application}/documents/{document}', function (MembershipApplication $application, string $document) {
+    if (! auth()->check()) {
+        return redirect()->guest(route('filament.admin.auth.login'));
+    }
+
+    abort_unless(ctype_digit($document), 404);
+
+    $attachment = array_values($application->documents ?? [])[(int) $document] ?? null;
+    $path = $attachment['path'] ?? null;
+    $applicationDirectory = 'membership-applications/'.(string) $application->getKey().'/';
+
+    abort_unless(
+        is_string($path)
+            && str_starts_with($path, $applicationDirectory)
+            && Storage::disk('local')->exists($path),
+        404,
+    );
+
+    $stream = Storage::disk('local')->readStream($path);
+    abort_unless(is_resource($stream), 404);
+
+    return response()->streamDownload(function () use ($stream): void {
+        try {
+            fpassthru($stream);
+        } finally {
+            fclose($stream);
+        }
+    }, basename($attachment['name'] ?? $path));
+})->name('admin.membership-applications.documents.download');
 
 Route::get('/presentation', PresentationPage::class)->defaults('slug', 'presentation')->name('presentation');
 Route::get('/vision', VisionPage::class)->defaults('slug', 'vision')->name('vision');
