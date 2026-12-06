@@ -18,12 +18,31 @@
             color: var(--membership-green);
         }
 
+        .membership-page .row {
+            --bs-gutter-x: 1rem;
+        }
+
+        .membership-form-panel,
+        .membership-form-panel form,
+        .membership-card {
+            min-width: 0;
+        }
+
+        .membership-form-panel form {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
         .membership-fieldset {
             min-width: 0;
+            width: 100%;
             padding: 1.25rem;
             border: 1px solid #e0e9e3;
             border-radius: 10px;
             background: #f8fbf9;
+        }
+
+        .membership-card {
+            width: 100%;
         }
 
         .membership-fieldset > legend {
@@ -79,9 +98,50 @@
             color: #fff;
         }
 
+        @media (max-width: 991.98px) {
+            .membership-form-panel form .row {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 1rem;
+                margin: 0;
+            }
+
+            .membership-form-panel form .row > [class*="col-"] {
+                grid-column: 1 / -1;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0;
+                margin: 0;
+                padding-inline: 0;
+            }
+
+            .membership-form-panel form .d-flex.flex-wrap {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .membership-form-panel form .flex-column.flex-sm-row {
+                align-items: stretch !important;
+                flex-direction: column !important;
+            }
+        }
+
         @media (max-width: 575.98px) {
-            .membership-fieldset {
-                padding: 1rem;
+            .membership-page .membership-form-panel {
+                padding: 1.5rem 1rem 2rem;
+            }
+
+            .membership-page .membership-card {
+                padding: 1.25rem;
+            }
+
+            .membership-page .membership-fieldset {
+                padding: .875rem;
+            }
+
+            .membership-page input[type="file"] {
+                max-width: 100%;
+                min-width: 0;
             }
         }
     </style>
