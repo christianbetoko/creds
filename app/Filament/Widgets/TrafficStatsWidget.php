@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 /** Indicateurs « numériques » du tableau de bord (PAGE 40) : fréquentation, téléchargements, abonnés. */
 class TrafficStatsWidget extends StatsOverviewWidget
 {
-    protected static ?int $sort = 1;
+    protected static ?int $sort = 2;
 
     protected ?string $heading = 'Fréquentation du site';
 
