@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Livewire\AdhesionPage;
 use App\Mail\MembershipApplicationConfirmationMail;
+use App\Mail\SubmissionMail;
+use App\Models\Entreprise;
 use App\Models\MembershipApplication;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -190,6 +192,41 @@ class AdhesionPageTest extends TestCase
             ->assertHasErrors(['birth_date']);
 
         $this->assertSame(0, MembershipApplication::count());
+    }
+
+    public function test_validation_messages_are_in_french_and_the_form_scrolls_to_errors(): void
+    {
+        app()->setLocale('fr');
+
+        Livewire::test(AdhesionPage::class)
+            ->call('submit')
+            ->assertDispatched('membership-form-invalid')
+            ->assertSee('Le champ nom est obligatoire.')
+            ->assertSee('points sont à corriger')
+            ->assertDontSee('validation.required');
+    }
+
+    public function test_creds_team_is_notified_of_a_new_application(): void
+    {
+        Storage::fake('local');
+        Mail::fake();
+        Entreprise::create(['name' => 'CREDS', 'email' => 'equipe@creds.test']);
+
+        $this->filledForm()->call('submit')->assertHasNoErrors();
+
+        Mail::assertSent(SubmissionMail::class, fn (SubmissionMail $mail) => $mail->hasTo('equipe@creds.test')
+            && str_contains($mail->mailSubject, 'Amina Mukendi')
+            && collect($mail->lines)->contains(fn ($line) => str_contains($line, '/admin/membership-applications/')));
+    }
+
+    public function test_application_is_kept_when_the_confirmation_email_fails(): void
+    {
+        Storage::fake('local');
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('SMTP indisponible'));
+
+        $this->filledForm()->call('submit')->assertHasNoErrors();
+
+        $this->assertSame(1, MembershipApplication::count());
     }
 
     private function filledForm()

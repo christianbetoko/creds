@@ -194,7 +194,15 @@
                             <h3 class="rs-contact-form-title rs-split-text-enable split-in-left mb-10">{{ __('Formulaire d’affiliation') }}</h3>
                             <p class="membership-panel-desc mb-0">{{ __('Les informations de votre dossier seront transmises aux instances compétentes du CREDS.') }}</p>
                         </div>
-                        <form wire:submit="submit" class="d-grid gap-4">
+                        <form wire:submit="submit" class="d-grid gap-4"
+                            x-data
+                            x-on:membership-form-invalid.window="setTimeout(() => {
+                                const field = $el.querySelector('.is-invalid, [aria-invalid=true]');
+                                const target = field || $el.querySelector('.text-danger, .invalid-feedback');
+                                if (! target) return;
+                                (target.closest('.form-check, .col-md-6, .col-md-4, .col-12, section') || target).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                if (field && field.type !== 'file') field.focus({ preventScroll: true });
+                            }, 80)">
                         <div style="position:absolute;left:-9999px" aria-hidden="true">
                             <input type="text" wire:model="fax" tabindex="-1" autocomplete="off">
                         </div>
@@ -541,6 +549,27 @@
                                 </div>
                             </div>
                         </section>
+
+                        @if ($errors->any())
+                            @php($errorMessages = collect($errors->all())->unique()->values())
+                            <div class="alert alert-danger mb-0" role="alert">
+                                <p class="fw-semibold mb-2">
+                                    <i class="ri-error-warning-line" aria-hidden="true"></i>
+                                    {{ trans_choice('Votre demande n’a pas été envoyée : :count point est à corriger.|Votre demande n’a pas été envoyée : :count points sont à corriger.', $errorMessages->count(), ['count' => $errorMessages->count()]) }}
+                                </p>
+                                <ul class="small mb-2 ps-3">
+                                    @foreach ($errorMessages->take(6) as $errorMessage)
+                                        <li>{{ $errorMessage }}</li>
+                                    @endforeach
+                                    @if ($errorMessages->count() > 6)
+                                        <li>{{ __('… et :count autre(s).', ['count' => $errorMessages->count() - 6]) }}</li>
+                                    @endif
+                                </ul>
+                                <button type="button" class="btn btn-sm btn-outline-danger" x-on:click="$dispatch('membership-form-invalid')">
+                                    {{ __('Aller au premier champ à corriger') }}
+                                </button>
+                            </div>
+                        @endif
 
                         <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
                             <p class="membership-help mb-0">{{ __('Votre dossier sera transmis à l’administration du CREDS pour examen.') }}</p>

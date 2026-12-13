@@ -1383,5 +1383,8 @@
     "Participer": "Get involved",
     "Publications, événements, formations et appels : recevez l’essentiel dans votre boîte e-mail.": "Publications, events, training and calls: get the essentials in your inbox.",
     "Restez informé des activités du CREDS": "Stay informed about CREDS activities",
-    "Vision & mission": "Vision & mission"
+    "Vision & mission": "Vision & mission",
+    "Votre demande n’a pas été envoyée : :count point est à corriger.|Votre demande n’a pas été envoyée : :count points sont à corriger.": "Your application was not sent: :count item needs correcting.|Your application was not sent: :count items need correcting.",
+    "… et :count autre(s).": "… and :count more.",
+    "Aller au premier champ à corriger": "Go to the first field to correct"
 }

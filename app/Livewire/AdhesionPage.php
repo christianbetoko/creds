@@ -3,12 +3,16 @@
 namespace App\Livewire;
 
 use App\Mail\MembershipApplicationConfirmationMail;
+use App\Mail\SubmissionMail;
+use App\Models\Entreprise;
 use App\Models\MembershipApplication;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -182,7 +186,14 @@ class AdhesionPage extends Component
             return;
         }
 
-        $validated = $this->validate();
+        try {
+            $validated = $this->validate();
+        } catch (ValidationException $exception) {
+            // Le formulaire est long : la page fait défiler le candidat jusqu'au premier champ à corriger.
+            $this->dispatch('membership-form-invalid');
+
+            throw $exception;
+        }
 
         RateLimiter::hit($key, 3600);
         $storedPaths = [];
@@ -259,7 +270,15 @@ class AdhesionPage extends Component
             throw $exception;
         }
 
-        Mail::to($application->email)->send(new MembershipApplicationConfirmationMail($application));
+        // La demande est enregistrée : un problème d'envoi d'e-mail ne doit pas faire croire au candidat
+        // que son dossier a échoué (sinon il le renvoie et crée des doublons).
+        try {
+            Mail::to($application->email)->send(new MembershipApplicationConfirmationMail($application));
+        } catch (Throwable $exception) {
+            Log::error('Échec de l’e-mail de confirmation d’adhésion #'.$application->getKey().' : '.$exception->getMessage());
+        }
+
+        $this->notifyCreds($application);
 
         $this->reset();
         $this->declared_at = now()->toDateString();
@@ -269,6 +288,41 @@ class AdhesionPage extends Component
             ->show();
 
         session()->flash('success', __('Votre demande d’adhésion a bien été enregistrée et un courriel de confirmation vous a été envoyé.'));
+    }
+
+    /** Prévient l'équipe du CREDS (adresse des « Informations du CREDS ») qu'une demande est arrivée. */
+    private function notifyCreds(MembershipApplication $application): void
+    {
+        $recipient = Entreprise::query()->value('email');
+
+        if (blank($recipient)) {
+            Log::warning('Aucune adresse e-mail du CREDS configurée : demande d’adhésion #'.$application->getKey().' non signalée.');
+
+            return;
+        }
+
+        $name = $application->candidate_type === 'organization' && filled($application->organization_name)
+            ? $application->organization_name.' (représentée par '.$application->full_name.')'
+            : $application->full_name;
+
+        try {
+            Mail::to($recipient)->send(new SubmissionMail(
+                'Nouvelle demande d’adhésion - '.$name,
+                'Nouvelle demande d’adhésion reçue',
+                [
+                    'Candidat : '.$name,
+                    'Type : '.(MembershipApplication::CANDIDATE_TYPES[$application->candidate_type] ?? $application->candidate_type),
+                    'Catégorie : '.(MembershipApplication::MEMBERSHIP_CATEGORIES[$application->membership_category] ?? $application->membership_category),
+                    'E-mail : '.$application->email,
+                    'Téléphone : '.$application->phone,
+                    'Ville : '.$application->city.', '.$application->country,
+                    'Dossier complet et pièces jointes dans l’administration : '.url('/admin/membership-applications/'.$application->getKey()),
+                ],
+                $application->email,
+            ));
+        } catch (Throwable $exception) {
+            Log::error('Échec de la notification d’adhésion #'.$application->getKey().' au CREDS : '.$exception->getMessage());
+        }
     }
 
     public function render()
