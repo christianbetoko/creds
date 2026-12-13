@@ -6,6 +6,15 @@
     @include('partials.page-styles')
     @include('partials.catalog-styles')
     <style>
+        /* Slider : casse naturelle du texte et titre réduit pour laisser voir l'image */
+        .rs-banner-seven .rs-banner-title,.rs-banner-seven .rs-banner-subtitle{text-transform:none}
+        .rs-banner-seven .rs-banner-bg-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,18,.55) 0%,rgba(6,24,18,.25) 40%,rgba(6,24,18,0) 65%);pointer-events:none}
+        @media (max-width:767px){.rs-banner-seven .rs-banner-bg-thumb::after{background:linear-gradient(180deg,rgba(6,24,18,.15) 0%,rgba(6,24,18,.55) 100%)}}
+        .rs-banner-seven .rs-banner-title{margin:14px 0 28px;max-width:860px}
+        .rs-banner-seven .rs-banner-title .banner-title-primary{font-size:clamp(30px,3.4vw,54px);line-height:1.15;margin-bottom:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+        .rs-banner-seven .rs-banner-subtitle{font-size:clamp(15px,1.3vw,19px);max-width:720px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+        @media (max-width:767px){.rs-banner-seven .rs-banner-title .banner-title-primary{font-size:28px}.rs-banner-seven .rs-banner-title{margin:10px 0 22px}}
+
         .slide-cta {
             position: relative;
             display: inline-flex;
