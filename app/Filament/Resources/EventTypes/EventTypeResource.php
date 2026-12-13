@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\EventTypes;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\EventTypes\Pages\ManageEventTypes;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\EventType;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -30,9 +30,11 @@ class EventTypeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 51;
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Types d’événements';
 
     protected static ?string $pluralModelLabel = 'Types d’événements';
 

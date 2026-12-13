@@ -3,10 +3,12 @@
 namespace App\Filament\Pages;
 
 use App\Console\Commands\BackupCommand;
+use App\Filament\Support\Menu;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -17,9 +19,9 @@ class Backups extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-circle-stack';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Informations & Paramètres du Site';
+    protected static string|UnitEnum|null $navigationGroup = Menu::PARAMETRES;
 
-    protected static ?int $navigationSort = 96;
+    protected static ?int $navigationSort = 50;
 
     protected static ?string $navigationLabel = 'Sauvegardes';
 
@@ -56,7 +58,7 @@ class Backups extends Page
             ->map(fn (string $path) => [
                 'name' => basename($path),
                 'size' => $this->humanSize(filesize($path)),
-                'date' => \Illuminate\Support\Carbon::createFromTimestamp(filemtime($path))->format('d/m/Y H:i'),
+                'date' => Carbon::createFromTimestamp(filemtime($path))->format('d/m/Y H:i'),
                 'time' => filemtime($path),
             ])
             ->sortByDesc('time')->values()->all();

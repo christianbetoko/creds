@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\ResourceDocuments;
 
-use App\Filament\Support\UploadTypes;
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\ResourceDocuments\Pages\ManageResourceDocuments;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
+use App\Filament\Support\UploadTypes;
 use App\Models\DocumentType;
 use App\Models\ResourceDocument;
 use BackedEnum;
@@ -31,9 +32,11 @@ class ResourceDocumentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-book-open';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::MEDIAS;
 
-    protected static ?int $navigationSort = 62;
+    protected static ?int $navigationSort = 30;
+
+    protected static ?string $navigationLabel = 'Bibliothèque & documents';
 
     protected static ?string $pluralModelLabel = 'Bibliothèque & documents';
 

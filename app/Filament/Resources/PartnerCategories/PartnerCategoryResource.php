@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\PartnerCategories;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\PartnerCategories\Pages\ManagePartnerCategories;
 use App\Filament\Resources\PartnerCategories\Schemas\PartnerCategoryForm;
 use App\Filament\Resources\PartnerCategories\Tables\PartnerCategoriesTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\PartnerCategory;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,9 +20,11 @@ class PartnerCategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 41;
+    protected static ?int $navigationSort = 110;
+
+    protected static ?string $navigationLabel = 'Catégories de partenaires';
 
     protected static ?string $pluralModelLabel = 'Catégories de partenaires';
 

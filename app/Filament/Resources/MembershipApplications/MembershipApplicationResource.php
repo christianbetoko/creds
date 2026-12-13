@@ -7,6 +7,7 @@ use App\Filament\Resources\MembershipApplications\Pages\ListMembershipApplicatio
 use App\Filament\Resources\MembershipApplications\Pages\ViewMembershipApplication;
 use App\Filament\Resources\MembershipApplications\Schemas\MembershipApplicationForm;
 use App\Filament\Resources\MembershipApplications\Tables\MembershipApplicationsTable;
+use App\Filament\Support\Menu;
 use App\Models\MembershipApplication;
 use BackedEnum;
 use Filament\Infolists\Components\TextEntry;
@@ -16,6 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Support\HtmlString;
+use UnitEnum;
 
 class MembershipApplicationResource extends Resource
 {
@@ -23,11 +25,27 @@ class MembershipApplicationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentCheck;
 
+    protected static string|UnitEnum|null $navigationGroup = Menu::DEMANDES;
+
+    protected static ?int $navigationSort = 20;
+
     protected static ?string $navigationLabel = 'Demandes d’adhésion';
 
     protected static ?string $modelLabel = 'demande d’adhésion';
 
     protected static ?string $pluralModelLabel = 'demandes d’adhésion';
+
+    public static function getNavigationBadge(): ?string
+    {
+        $new = MembershipApplication::where('status', 'new')->count();
+
+        return $new > 0 ? (string) $new : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
 
     public static function form(Schema $schema): Schema
     {

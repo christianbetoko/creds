@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\NewsletterCampaigns;
 
 use App\Filament\Resources\NewsletterCampaigns\Pages\ManageNewsletterCampaigns;
+use App\Filament\Support\Menu;
 use App\Models\NewsletterCampaign;
 use App\Models\NewsletterSubscriber;
 use App\Services\NewsletterSender;
@@ -27,9 +28,11 @@ class NewsletterCampaignResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-paper-airplane';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::NEWSLETTER;
 
-    protected static ?int $navigationSort = 63;
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Envois de newsletter';
 
     protected static ?string $pluralModelLabel = 'Envois de newsletter';
 

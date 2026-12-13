@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\EventRegistrations;
 
 use App\Filament\Resources\EventRegistrations\Pages\ManageEventRegistrations;
+use App\Filament\Support\Menu;
 use App\Models\Event;
 use App\Models\EventRegistration;
 use BackedEnum;
@@ -28,9 +29,11 @@ class EventRegistrationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-ticket';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::DEMANDES;
 
-    protected static ?int $navigationSort = 52;
+    protected static ?int $navigationSort = 50;
+
+    protected static ?string $navigationLabel = 'Inscriptions aux événements';
 
     protected static ?string $pluralModelLabel = 'Inscriptions aux événements';
 

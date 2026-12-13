@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\TeamMembers;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\TeamMembers\Pages\ManageTeamMembers;
 use App\Filament\Resources\TeamMembers\Schemas\TeamMemberForm;
 use App\Filament\Resources\TeamMembers\Tables\TeamMembersTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\TeamMember;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,9 +20,11 @@ class TeamMemberResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user-group';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::CREDS;
 
-    protected static ?int $navigationSort = 30;
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Membres de l’équipe';
 
     protected static ?string $pluralModelLabel = 'Membres de l’équipe';
 

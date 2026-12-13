@@ -3,31 +3,37 @@
 namespace App\Filament\Resources\CollaborationRequests;
 
 use App\Filament\Resources\CollaborationRequests\Pages\ManageCollaborationRequests;
+use App\Filament\Support\Menu;
 use App\Models\CollaborationRequest;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Support\HtmlString;
 use UnitEnum;
 
 class CollaborationRequestResource extends Resource
 {
     protected static ?string $model = CollaborationRequest::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-hand-raised';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::DEMANDES;
 
-    protected static ?int $navigationSort = 79;
+    protected static ?int $navigationSort = 30;
+
+    protected static ?string $navigationLabel = 'Demandes de collaboration';
 
     protected static ?string $pluralModelLabel = 'Demandes de collaboration';
 
@@ -59,9 +65,9 @@ class CollaborationRequestResource extends Resource
             TextInput::make('organisation')->label('Organisation')->disabled()->dehydrated(false),
             TextInput::make('subject')->label('Objet')->disabled()->dehydrated(false)->columnSpanFull(),
             Textarea::make('message')->label('Message')->rows(6)->disabled()->dehydrated(false)->columnSpanFull(),
-            \Filament\Forms\Components\Placeholder::make('attachment')->label('Pièce jointe')
+            Placeholder::make('attachment')->label('Pièce jointe')
                 ->content(fn (?CollaborationRequest $record) => $record?->attachment_path
-                    ? new \Illuminate\Support\HtmlString('<a href="'.e(route('admin.collaboration-requests.file', $record)).'" class="text-primary-600 underline">'.e($record->attachment_name ?: 'Télécharger').'</a>')
+                    ? new HtmlString('<a href="'.e(route('admin.collaboration-requests.file', $record)).'" class="text-primary-600 underline">'.e($record->attachment_name ?: 'Télécharger').'</a>')
                     : 'Aucune')
                 ->columnSpanFull(),
             Select::make('status')->label('Statut')->options(CollaborationRequest::STATUSES)->required(),
@@ -79,7 +85,7 @@ class CollaborationRequestResource extends Resource
                 TextColumn::make('kind')->label('Type')->badge()
                     ->formatStateUsing(fn (string $state) => CollaborationRequest::KINDS[$state] ?? $state),
                 TextColumn::make('page')->label('Page')->color('gray'),
-                \Filament\Tables\Columns\IconColumn::make('has_attachment')->label('PJ')
+                IconColumn::make('has_attachment')->label('PJ')
                     ->state(fn (CollaborationRequest $r) => filled($r->attachment_path))->boolean()
                     ->trueIcon('heroicon-o-paper-clip')->falseIcon('heroicon-o-minus'),
                 TextColumn::make('status')->label('Statut')->badge()

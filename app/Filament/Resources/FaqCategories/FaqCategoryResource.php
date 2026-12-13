@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\FaqCategories;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\FaqCategories\Pages\ManageFaqCategories;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\FaqCategory;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -25,9 +26,11 @@ class FaqCategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 66;
+    protected static ?int $navigationSort = 90;
+
+    protected static ?string $navigationLabel = 'Catégories de FAQ';
 
     protected static ?string $pluralModelLabel = 'Catégories de FAQ';
 

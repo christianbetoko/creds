@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\PartnershipTypes;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\PartnershipTypes\Pages\ManagePartnershipTypes;
 use App\Filament\Resources\PartnershipTypes\Schemas\PartnershipTypeForm;
 use App\Filament\Resources\PartnershipTypes\Tables\PartnershipTypesTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\PartnershipType;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,9 +20,11 @@ class PartnershipTypeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-link';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 42;
+    protected static ?int $navigationSort = 120;
+
+    protected static ?string $navigationLabel = 'Types de partenariat';
 
     protected static ?string $pluralModelLabel = 'Types de partenariat';
 

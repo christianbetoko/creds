@@ -4,6 +4,7 @@ namespace App\Filament\Resources\StaticPages;
 
 use App\Filament\Resources\StaticPages\Pages\EditStaticPage;
 use App\Filament\Resources\StaticPages\Pages\ListStaticPages;
+use App\Filament\Support\Menu;
 use App\Models\StaticPage;
 use BackedEnum;
 use Filament\Actions\EditAction;
@@ -27,9 +28,11 @@ class StaticPageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::CREDS;
 
-    protected static ?int $navigationSort = 30;
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Pages du site';
 
     protected static ?string $pluralModelLabel = 'Pages statiques';
 

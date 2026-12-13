@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\GalleryAlbums;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\GalleryAlbums\Pages\ManageGalleryAlbums;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\GalleryAlbum;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -33,9 +34,11 @@ class GalleryAlbumResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-photo';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::MEDIAS;
 
-    protected static ?int $navigationSort = 61;
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Galerie (albums)';
 
     protected static ?string $pluralModelLabel = 'Galerie (albums)';
 

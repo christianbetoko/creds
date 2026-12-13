@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Trainings;
 
-use App\Filament\Support\UploadTypes;
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Trainings\Pages\ManageTrainings;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
+use App\Filament\Support\UploadTypes;
 use App\Models\Training;
 use App\Models\TrainingType;
 use BackedEnum;
@@ -30,11 +31,13 @@ class TrainingResource extends Resource
 {
     protected static ?string $model = Training::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-academic-cap';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-presentation-chart-line';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::FORMATIONS;
 
-    protected static ?int $navigationSort = 75;
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Formations';
 
     protected static ?string $pluralModelLabel = 'Formations';
 

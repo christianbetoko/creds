@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\EntryTypes;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\EntryTypes\Pages\ManageEntryTypes;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\EntryType;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -13,6 +14,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
@@ -26,9 +28,11 @@ class EntryTypeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 77;
+    protected static ?int $navigationSort = 40;
+
+    protected static ?string $navigationLabel = 'Catégories d’expertise & impact';
 
     protected static ?string $pluralModelLabel = 'Catégories d’expertise & impact';
 
@@ -75,7 +79,7 @@ class EntryTypeResource extends Resource
                 EditAction::make(),
                 DeleteAction::make()->before(function (DeleteAction $action, EntryType $record) {
                     if ($record->entries()->exists()) {
-                        \Filament\Notifications\Notification::make()->danger()
+                        Notification::make()->danger()
                             ->title('Suppression impossible : des fiches utilisent cette catégorie.')->send();
                         $action->cancel();
                     }

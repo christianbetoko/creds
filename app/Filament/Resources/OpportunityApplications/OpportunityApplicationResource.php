@@ -3,14 +3,14 @@
 namespace App\Filament\Resources\OpportunityApplications;
 
 use App\Filament\Resources\OpportunityApplications\Pages\ManageOpportunityApplications;
+use App\Filament\Support\Menu;
 use App\Models\OpportunityApplication;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -27,9 +27,11 @@ class OpportunityApplicationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-inbox-arrow-down';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::DEMANDES;
 
-    protected static ?int $navigationSort = 71;
+    protected static ?int $navigationSort = 40;
+
+    protected static ?string $navigationLabel = 'Candidatures aux opportunités';
 
     protected static ?string $pluralModelLabel = 'Candidatures';
 

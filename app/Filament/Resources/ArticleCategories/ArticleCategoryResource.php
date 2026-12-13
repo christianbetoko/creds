@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\ArticleCategories;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\ArticleCategories\Pages\ManageArticleCategories;
 use App\Filament\Resources\ArticleCategories\Schemas\ArticleCategoryForm;
 use App\Filament\Resources\ArticleCategories\Tables\ArticleCategoriesTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\ArticleCategory;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,9 +20,11 @@ class ArticleCategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 20;
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Rubriques des actualités';
 
     protected static ?string $pluralModelLabel = 'Rubriques des actualités';
 

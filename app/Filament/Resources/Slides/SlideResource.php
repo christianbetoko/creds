@@ -2,80 +2,75 @@
 
 namespace App\Filament\Resources\Slides;
 
-use App\Filament\Support\EnglishTranslation;
-use App\Filament\Resources\SlideResource\Pages;
-
-use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Schemas\Components\Section;
-use Filament\Tables;
-
-use UnitEnum;
-
 use App\Filament\Resources\Slides\Pages\CreateSlide;
 use App\Filament\Resources\Slides\Pages\EditSlide;
 use App\Filament\Resources\Slides\Pages\ListSlides;
-use App\Filament\Resources\Slides\Schemas\SlideForm;
-use App\Filament\Resources\Slides\Tables\SlidesTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
+use App\Models\Slide;
 use BackedEnum;
-
+use Filament\Forms;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
+use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-use App\Models\Slide;
+use UnitEnum;
 
 class SlideResource extends Resource
 {
     protected static ?string $model = Slide::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-photo';
-  
-      protected static string | UnitEnum | null $navigationGroup = 'Gestion du blog & des contenus';
-    
-/*     protected static string | UnitEnum | null $navigationGroup = 'Gestion du Site'; */
-    
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-window';
+
+    protected static string|UnitEnum|null $navigationGroup = Menu::ACCUEIL;
+
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Sliders / Bannières';
+
     protected static ?string $pluralModelLabel = 'Sliders / Bannières';
+
     protected static ?string $modelLabel = 'Slide';
 
     public static function form(Schema $schema): Schema
     {
         return EnglishTranslation::append($schema->components([
-                Section::make('Détails du Slide')
-                    ->schema([
-                        Forms\Components\TextInput::make('name')
-                            ->label('Nom / Titre du slide')
-                            ->maxLength(255),
+            Section::make('Détails du Slide')
+                ->schema([
+                    Forms\Components\TextInput::make('name')
+                        ->label('Nom / Titre du slide')
+                        ->maxLength(255),
 
-                        Forms\Components\TextInput::make('link')
-                            ->label('Lien d’action (URL)')
-                            ->url()
-                            ->maxLength(255),
+                    Forms\Components\TextInput::make('link')
+                        ->label('Lien d’action (URL)')
+                        ->url()
+                        ->maxLength(255),
 
-                        Forms\Components\Textarea::make('description')
-                            ->label('Description short')
-                            ->maxLength(255)
-                            ->columnSpanFull(),
-                    ])->columns(2),
+                    Forms\Components\Textarea::make('description')
+                        ->label('Description short')
+                        ->maxLength(255)
+                        ->columnSpanFull(),
+                ])->columns(2),
 
-                Section::make('Médias & Statut')
-                    ->schema([
-                        Forms\Components\FileUpload::make('image')
-                            ->label('Image du Slide')
-                            ->image()
-                            ->disk('public')
-                            ->directory('slides')
-                            ->imageEditor() // Optionnel : permet de recadrer l'image directement
-                            ->required(),
+            Section::make('Médias & Statut')
+                ->schema([
+                    Forms\Components\FileUpload::make('image')
+                        ->label('Image du Slide')
+                        ->image()
+                        ->disk('public')
+                        ->directory('slides')
+                        ->imageEditor() // Optionnel : permet de recadrer l'image directement
+                        ->required(),
 
-                        Forms\Components\Toggle::make('status')
-                            ->label('Actif')
-                            ->default(true)
-                            ->required(),
-                    ])->columns(1),
-            ]), 'slides');
+                    Forms\Components\Toggle::make('status')
+                        ->label('Actif')
+                        ->default(true)
+                        ->required(),
+                ])->columns(1),
+        ]), 'slides');
     }
 
     public static function table(Table $table): Table

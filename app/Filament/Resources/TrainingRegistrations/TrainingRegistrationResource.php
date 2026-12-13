@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\TrainingRegistrations;
 
 use App\Filament\Resources\TrainingRegistrations\Pages\ManageTrainingRegistrations;
+use App\Filament\Support\Menu;
 use App\Models\TrainingRegistration;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -25,9 +26,11 @@ class TrainingRegistrationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user-plus';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::DEMANDES;
 
-    protected static ?int $navigationSort = 76;
+    protected static ?int $navigationSort = 60;
+
+    protected static ?string $navigationLabel = 'Inscriptions aux formations';
 
     protected static ?string $pluralModelLabel = 'Inscriptions aux formations';
 

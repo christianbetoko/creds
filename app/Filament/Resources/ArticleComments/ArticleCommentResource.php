@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ArticleComments;
 
 use App\Filament\Resources\ArticleComments\Pages\ManageArticleComments;
+use App\Filament\Support\Menu;
 use App\Models\ArticleComment;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -10,6 +11,7 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -29,9 +31,11 @@ class ArticleCommentResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::DEMANDES;
 
-    protected static ?int $navigationSort = 30;
+    protected static ?int $navigationSort = 70;
+
+    protected static ?string $navigationLabel = 'Commentaires des actualités';
 
     protected static ?string $pluralModelLabel = 'Commentaires des actualités';
 
@@ -97,7 +101,7 @@ class ArticleCommentResource extends Resource
                     ->color('gray')
                     ->visible(fn (ArticleComment $record) => $record->is_approved)
                     ->action(fn (ArticleComment $record) => $record->update(['is_approved' => false, 'approved_at' => null])),
-                \Filament\Actions\EditAction::make(),
+                EditAction::make(),
                 DeleteAction::make(),
             ])
             ->toolbarActions([

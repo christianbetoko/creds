@@ -4,26 +4,43 @@ namespace App\Filament\Resources\ContactMessages;
 
 use App\Filament\Resources\ContactMessages\Pages\ListContactMessages;
 use App\Filament\Resources\ContactMessages\Tables\ContactMessagesTable;
+use App\Filament\Support\Menu;
 use App\Models\ContactMessage;
 use BackedEnum;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ContactMessageResource extends Resource
 {
     protected static ?string $model = ContactMessage::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-envelope';
+
+    protected static string|UnitEnum|null $navigationGroup = Menu::DEMANDES;
+
+    protected static ?int $navigationSort = 10;
 
     protected static ?string $navigationLabel = 'Messages de contact';
 
     protected static ?string $modelLabel = 'message de contact';
 
     protected static ?string $pluralModelLabel = 'messages de contact';
+
+    public static function getNavigationBadge(): ?string
+    {
+        $new = ContactMessage::where('status', 'new')->count();
+
+        return $new > 0 ? (string) $new : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
 
     public static function infolist(Schema $schema): Schema
     {

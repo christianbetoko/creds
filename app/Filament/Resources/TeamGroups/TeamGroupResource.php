@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\TeamGroups;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\TeamGroups\Pages\ManageTeamGroups;
 use App\Filament\Resources\TeamGroups\Schemas\TeamGroupForm;
 use App\Filament\Resources\TeamGroups\Tables\TeamGroupsTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\TeamGroup;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,9 +20,11 @@ class TeamGroupResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-group';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 31;
+    protected static ?int $navigationSort = 100;
+
+    protected static ?string $navigationLabel = 'Groupes de l’équipe';
 
     protected static ?string $pluralModelLabel = 'Groupes de l’équipe';
 

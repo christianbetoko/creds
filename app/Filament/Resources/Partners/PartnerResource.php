@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Partners;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Partners\Pages\ManagePartners;
 use App\Filament\Resources\Partners\Schemas\PartnerForm;
 use App\Filament\Resources\Partners\Tables\PartnersTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\Partner;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -19,9 +20,11 @@ class PartnerResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-library';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::CREDS;
 
-    protected static ?int $navigationSort = 40;
+    protected static ?int $navigationSort = 30;
+
+    protected static ?string $navigationLabel = 'Partenaires';
 
     protected static ?string $pluralModelLabel = 'Partenaires';
 

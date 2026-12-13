@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\Projects;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Projects\Pages\ManageProjects;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\Program;
 use App\Models\Project;
 use BackedEnum;
@@ -31,9 +32,11 @@ class ProjectResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-light-bulb';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::RECHERCHE;
 
-    protected static ?int $navigationSort = 73;
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Projets de recherche';
 
     protected static ?string $pluralModelLabel = 'Projets de recherche';
 

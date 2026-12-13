@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\Faqs;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Faqs\Pages\ManageFaqs;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\Faq;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -27,9 +28,11 @@ class FaqResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-question-mark-circle';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::MEDIAS;
 
-    protected static ?int $navigationSort = 63;
+    protected static ?int $navigationSort = 40;
+
+    protected static ?string $navigationLabel = 'FAQ scientifique';
 
     protected static ?string $pluralModelLabel = 'FAQ scientifique';
 

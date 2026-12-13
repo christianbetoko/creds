@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Opportunities;
 
-use App\Filament\Support\UploadTypes;
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Opportunities\Pages\ManageOpportunities;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
+use App\Filament\Support\UploadTypes;
 use App\Models\Opportunity;
 use App\Models\OpportunityType;
 use BackedEnum;
@@ -33,9 +34,11 @@ class OpportunityResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-briefcase';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::FORMATIONS;
 
-    protected static ?int $navigationSort = 70;
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Opportunités & carrières';
 
     protected static ?string $pluralModelLabel = 'Opportunités & carrières';
 

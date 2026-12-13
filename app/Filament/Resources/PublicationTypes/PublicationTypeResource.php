@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\PublicationTypes;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\PublicationTypes\Pages\ManagePublicationTypes;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\PublicationType;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -13,6 +14,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
@@ -26,9 +28,11 @@ class PublicationTypeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 67;
+    protected static ?int $navigationSort = 30;
+
+    protected static ?string $navigationLabel = 'Types de publications';
 
     protected static ?string $pluralModelLabel = 'Types de publications';
 
@@ -75,7 +79,7 @@ class PublicationTypeResource extends Resource
                 EditAction::make(),
                 DeleteAction::make()->before(function (DeleteAction $action, PublicationType $record) {
                     if ($record->publications()->exists()) {
-                        \Filament\Notifications\Notification::make()->danger()
+                        Notification::make()->danger()
                             ->title('Suppression impossible : des publications utilisent ce type.')->send();
                         $action->cancel();
                     }

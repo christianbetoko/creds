@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\SocialLinks;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\SocialLinks\Pages\ManageSocialLinks;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\SocialLink;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -26,9 +27,11 @@ class SocialLinkResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-share';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Informations & Paramètres du Site';
+    protected static string|UnitEnum|null $navigationGroup = Menu::PARAMETRES;
 
     protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Réseaux sociaux';
 
     protected static ?string $pluralModelLabel = 'Réseaux sociaux';
 

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users;
 
 use App\Filament\Resources\Users\Pages\ManageUsers;
+use App\Filament\Support\Menu;
 use App\Models\User;
 use App\Support\Roles;
 use BackedEnum;
@@ -28,9 +29,11 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Informations & Paramètres du Site';
+    protected static string|UnitEnum|null $navigationGroup = Menu::PARAMETRES;
 
-    protected static ?int $navigationSort = 90;
+    protected static ?int $navigationSort = 30;
+
+    protected static ?string $navigationLabel = 'Utilisateurs et rôles';
 
     protected static ?string $pluralModelLabel = 'Utilisateurs et rôles';
 

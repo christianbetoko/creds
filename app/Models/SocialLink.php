@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 
 /**
  * Comptes officiels du CREDS sur les réseaux sociaux (cahier des charges, PAGE 34).
- * Gérés dans Filament : Informations & Paramètres du Site > Réseaux sociaux.
+ * Gérés dans Filament : Paramètres du site > Réseaux sociaux.
  */
 class SocialLink extends Model
 {

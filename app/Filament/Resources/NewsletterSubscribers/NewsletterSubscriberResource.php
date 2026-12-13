@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\NewsletterSubscribers;
 
 use App\Filament\Resources\NewsletterSubscribers\Pages\ManageNewsletterSubscribers;
+use App\Filament\Support\Menu;
 use App\Models\NewsletterSubscriber;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -16,7 +17,6 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Support\Str;
 use UnitEnum;
 
 class NewsletterSubscriberResource extends Resource
@@ -25,9 +25,11 @@ class NewsletterSubscriberResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-envelope';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::NEWSLETTER;
 
-    protected static ?int $navigationSort = 64;
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Abonnés newsletter';
 
     protected static ?string $pluralModelLabel = 'Abonnés newsletter';
 

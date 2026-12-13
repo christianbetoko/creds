@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\DocumentTypes;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\DocumentTypes\Pages\ManageDocumentTypes;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\DocumentType;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -13,12 +14,12 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Support\Str;
 use UnitEnum;
 
 class DocumentTypeResource extends Resource
@@ -27,9 +28,11 @@ class DocumentTypeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 65;
+    protected static ?int $navigationSort = 80;
+
+    protected static ?string $navigationLabel = 'Types de documents';
 
     protected static ?string $pluralModelLabel = 'Types de documents';
 
@@ -74,7 +77,7 @@ class DocumentTypeResource extends Resource
                 EditAction::make(),
                 DeleteAction::make()->before(function (DeleteAction $action, DocumentType $record) {
                     if ($record->documents()->exists()) {
-                        \Filament\Notifications\Notification::make()->danger()
+                        Notification::make()->danger()
                             ->title('Suppression impossible : des documents utilisent ce type.')->send();
                         $action->cancel();
                     }

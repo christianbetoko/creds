@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Publications;
 
-use App\Filament\Support\UploadTypes;
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Publications\Pages\ManagePublications;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
+use App\Filament\Support\UploadTypes;
 use App\Models\Publication;
 use App\Models\PublicationType;
 use BackedEnum;
@@ -32,9 +33,11 @@ class PublicationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-academic-cap';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::RECHERCHE;
 
-    protected static ?int $navigationSort = 68;
+    protected static ?int $navigationSort = 30;
+
+    protected static ?string $navigationLabel = 'Publications scientifiques';
 
     protected static ?string $pluralModelLabel = 'Publications scientifiques';
 

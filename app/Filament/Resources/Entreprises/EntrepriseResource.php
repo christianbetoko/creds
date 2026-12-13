@@ -1,41 +1,45 @@
 <?php
 
 namespace App\Filament\Resources\Entreprises;
-use App\Filament\Support\EnglishTranslation;
-use Filament\Forms;
-use Filament\Forms\Form;
-use Filament\Schemas\Components\Section;
-use Filament\Tables;
+
 use App\Filament\Resources\Entreprises\Pages\CreateEntreprise;
 use App\Filament\Resources\Entreprises\Pages\EditEntreprise;
 use App\Filament\Resources\Entreprises\Pages\ListEntreprises;
-use App\Filament\Resources\Entreprises\Schemas\EntrepriseForm;
-use App\Filament\Resources\Entreprises\Tables\EntreprisesTable;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\Entreprise;
 use BackedEnum;
-use UnitEnum;
+use Filament\Forms;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
+use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
+use UnitEnum;
 
 class EntrepriseResource extends Resource
 {
     protected static ?string $model = Entreprise::class;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office';
-protected static string | UnitEnum | null $navigationGroup = 'Informations & Paramètres du Site';
- protected static ?string $pluralModelLabel = 'Informations Entreprise';
+
+    protected static string|UnitEnum|null $navigationGroup = Menu::PARAMETRES;
+
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Informations du CREDS';
+
+    protected static ?string $pluralModelLabel = 'Informations Entreprise';
+
     protected static ?string $modelLabel = 'Entreprise';
+
     public static function form(Schema $schema): Schema
     {
         return EnglishTranslation::append($schema->components([
 
-               Section::make('Identité & Présentation')
+            Section::make('Identité & Présentation')
                 ->schema([
-                    
+
                     Forms\Components\TextInput::make('name')
                         ->label('Nom de l\'université / entreprise')
                         ->maxLength(255),
@@ -44,7 +48,6 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
                         ->label('Sigle')
                         ->maxLength(255),
 
-                   
                 ])->columns(2),
 
             Section::make('Paramètres du site')
@@ -73,8 +76,7 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
                         ->email()
                         ->maxLength(255),
 
-                   
-                         Forms\Components\TextInput::make('longitude')
+                    Forms\Components\TextInput::make('longitude')
                         ->label('Longitude')
                         ->numeric()
                         ->maxLength(255),
@@ -99,7 +101,7 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
                         ->disk('public')
                         ->directory('entreprise')
                         ->imageEditor(),
-                         Forms\Components\FileUpload::make('logo2')
+                    Forms\Components\FileUpload::make('logo2')
                         ->label('Logo 2')
                         ->image()
                         ->disk('public')
@@ -113,15 +115,13 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
                         ->directory('entreprise')
                         ->imageEditor(),
                 ])->columns(2),
-        
-
 
         ]), 'entreprises');
     }
 
     public static function table(Table $table): Table
     {
-       return $table
+        return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('logo')
                     ->label('Logo')
@@ -153,8 +153,7 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
             ])
             ->filters([
                 //
-            ])
-            ;
+            ]);
     }
 
     public static function getRelations(): array

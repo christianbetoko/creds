@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\Programs;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Programs\Pages\ManagePrograms;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\Program;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -27,9 +28,11 @@ class ProgramResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-beaker';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::RECHERCHE;
 
-    protected static ?int $navigationSort = 72;
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Programmes scientifiques';
 
     protected static ?string $pluralModelLabel = 'Programmes scientifiques';
 

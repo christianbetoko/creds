@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\MediaItems;
 
-use App\Filament\Support\UploadTypes;
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\MediaItems\Pages\ManageMediaItems;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
+use App\Filament\Support\UploadTypes;
 use App\Models\MediaItem;
 use App\Models\MediaType;
 use BackedEnum;
@@ -33,9 +34,11 @@ class MediaItemResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-film';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::MEDIAS;
 
-    protected static ?int $navigationSort = 60;
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $navigationLabel = 'Médias';
 
     protected static ?string $pluralModelLabel = 'Médias';
 

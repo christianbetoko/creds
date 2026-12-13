@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Stats;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Stats\Pages\CreateStat;
 use App\Filament\Resources\Stats\Pages\EditStat;
 use App\Filament\Resources\Stats\Pages\ListStats;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\Stat;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -25,7 +26,11 @@ class StatResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::ACCUEIL;
+
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $navigationLabel = 'Chiffres clés';
 
     protected static ?string $pluralModelLabel = 'Statistiques';
 

@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Entries;
 
-use App\Filament\Support\UploadTypes;
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Entries\Pages\ManageEntries;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
+use App\Filament\Support\UploadTypes;
 use App\Models\Entry;
 use App\Models\EntryType;
 use BackedEnum;
@@ -32,9 +33,11 @@ class EntryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::RECHERCHE;
 
-    protected static ?int $navigationSort = 78;
+    protected static ?int $navigationSort = 40;
+
+    protected static ?string $navigationLabel = 'Réalisations (expertise & impact)';
 
     protected static ?string $pluralModelLabel = 'Réalisations (expertise & impact)';
 

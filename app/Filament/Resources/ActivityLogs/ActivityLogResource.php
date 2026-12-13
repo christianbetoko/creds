@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ActivityLogs;
 
 use App\Filament\Resources\ActivityLogs\Pages\ListActivityLogs;
+use App\Filament\Support\Menu;
 use App\Models\ActivityLog;
 use BackedEnum;
 use Filament\Actions\ViewAction;
@@ -22,9 +23,11 @@ class ActivityLogResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-list';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Informations & Paramètres du Site';
+    protected static string|UnitEnum|null $navigationGroup = Menu::PARAMETRES;
 
-    protected static ?int $navigationSort = 95;
+    protected static ?int $navigationSort = 40;
+
+    protected static ?string $navigationLabel = 'Journal des modifications';
 
     protected static ?string $pluralModelLabel = 'Journal des modifications';
 
@@ -80,7 +83,9 @@ class ActivityLogResource extends Resource
                 TextColumn::make('user_name')->label('Utilisateur')->searchable()->placeholder('—'),
                 TextColumn::make('action')->label('Action')->badge()
                     ->formatStateUsing(fn (string $state) => ActivityLog::ACTIONS[$state] ?? $state)
-                    ->color(fn (string $state) => match ($state) { 'created' => 'success', 'deleted' => 'danger', default => 'info' }),
+                    ->color(fn (string $state) => match ($state) {
+                        'created' => 'success', 'deleted' => 'danger', default => 'info'
+                    }),
                 TextColumn::make('subject_type')->label('Type')->formatStateUsing(fn (ActivityLog $record) => $record->subjectLabel()),
                 TextColumn::make('subject_label')->label('Contenu')->searchable()->limit(60),
             ])

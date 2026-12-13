@@ -2,8 +2,9 @@
 
 namespace App\Filament\Resources\TrainingTypes;
 
-use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\TrainingTypes\Pages\ManageTrainingTypes;
+use App\Filament\Support\EnglishTranslation;
+use App\Filament\Support\Menu;
 use App\Models\TrainingType;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -13,6 +14,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\IconColumn;
@@ -26,9 +28,11 @@ class TrainingTypeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Gestion du blog & des contenus';
+    protected static string|UnitEnum|null $navigationGroup = Menu::REFERENCES;
 
-    protected static ?int $navigationSort = 74;
+    protected static ?int $navigationSort = 50;
+
+    protected static ?string $navigationLabel = 'Types de formations';
 
     protected static ?string $pluralModelLabel = 'Types de formations';
 
@@ -75,7 +79,7 @@ class TrainingTypeResource extends Resource
                 EditAction::make(),
                 DeleteAction::make()->before(function (DeleteAction $action, TrainingType $record) {
                     if ($record->trainings()->exists()) {
-                        \Filament\Notifications\Notification::make()->danger()
+                        Notification::make()->danger()
                             ->title('Suppression impossible : des formations utilisent ce type.')->send();
                         $action->cancel();
                     }
