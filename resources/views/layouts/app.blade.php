@@ -1,8 +1,12 @@
 <!DOCTYPE html>
+<!-- Conçu et développé par Christian Betoko — https://www.christianbetoko.dev -->
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="developer" content="Christian Betoko — https://www.christianbetoko.dev">
+        <meta name="designer" content="Christian Betoko">
+        <link rel="author" href="{{ asset('humans.txt') }}">
 
         <title>{{ $title ?? config('app.name') }}</title>
     @php

@@ -1,0 +1,12 @@
+/* TEAM */
+    Conception & développement : Christian Betoko
+    Site : https://www.christianbetoko.dev
+    Localisation : Kinshasa, RD Congo
+
+/* THANKS */
+    CREDS — Centre de Recherche en Environnement et Développement Social
+    Université de Kinshasa
+
+/* SITE */
+    Langues : Français, English
+    Technologies : Laravel, Livewire, Filament, PHP, MySQL

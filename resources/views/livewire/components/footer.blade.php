@@ -102,7 +102,9 @@
 
         {{-- Barre du bas --}}
         <div class="cf-bottom">
-            <p>© {{ now()->year }} {{ $shortName }} · {{ __('Université de Kinshasa') }}. {{ __('Tous droits réservés.') }}</p>
+            <p>© {{ now()->year }} {{ $shortName }} · {{ __('Université de Kinshasa') }}. {{ __('Tous droits réservés.') }}
+                <span class="cf-credit">{{ __('Développé par') }} <a href="https://www.christianbetoko.dev" target="_blank" rel="noopener">Christian Betoko</a></span>
+            </p>
             <ul>
                 <li><a href="{{ route('mentions-legales') }}">{{ __('Mentions légales') }}</a></li>
                 <li><a href="{{ route('politique-confidentialite') }}">{{ __('Politique de confidentialité') }}</a></li>
@@ -165,6 +167,9 @@
         .cf-bottom ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0}
         .cf-bottom a{color:rgba(255,255,255,.75);font-size:14px}
         .cf-bottom a:hover{color:#fff}
+        .cf-credit{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.55)}
+        .cf-bottom .cf-credit a{font-size:13px;font-weight:600;color:#f4b400}
+        .cf-bottom .cf-credit a:hover{color:#fff;text-decoration:underline}
 
         @media (max-width:1199px){
             .cf-main{grid-template-columns:minmax(0,1fr)}
