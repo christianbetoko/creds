@@ -22,6 +22,9 @@ class NewsletterSignup extends Component
 
     public string $privacy = '';
 
+    /** Identifiant du champ e-mail : à changer si le formulaire apparaît deux fois sur une page. */
+    public string $inputId = 'hm-nl-email';
+
     public string $email = '';
 
     // Champ piège pour les robots : doit rester vide.
