@@ -217,95 +217,204 @@
     <!-- Header area end -->
 
     <!-- Offcanvas area start -->
+    @php
+        $ocName = $entreprise?->sigle ?: ($entreprise?->name ?? 'CREDS');
+        $ocLogo = collect([$entreprise?->logo_white])->first(fn ($f) => filled($f) && \Illuminate\Support\Facades\Storage::disk('public')->exists($f));
+        $ocQuick = [
+            ['bi-search', __('Recherche'), __('Axes & programmes'), route('navigation.axes-recherche')],
+            ['bi-journal-richtext', __('Publications'), __('Articles & rapports'), route('navigation.articles')],
+            ['bi-mortarboard', __('Formations'), __('Certificats & ateliers'), route('navigation.formations')],
+            ['bi-briefcase', __('Expertise'), __('Études & audits'), route('navigation.etudes')],
+            ['bi-newspaper', __('Actualités'), __('La vie du centre'), route('navigation.actualites')],
+            ['bi-calendar-event', __('Agenda'), __('Événements à venir'), route('navigation.agenda')],
+        ];
+    @endphp
     <div class="fix">
-        <div class="offcanvas-area has-theme-green-two" data-lenis-prevent>
-            <div class="offcanvas-wrapper">
-                <div class="offcanvas-content">
-                    <div class="offcanvas-top d-flex justify-content-between align-items-center mb-20">
-                        <div class="offcanvas-logo">
-                            <a href="{{ route('home') }}">
-                                @if (filled($entreprise?->logo_white) || filled($entreprise?->logo))
-                                    <img src="{{ asset('storage/' . ($entreprise->logo_white ?: $entreprise->logo)) }}" alt="{{ $entreprise->sigle ?: $entreprise->name }}">
-                                @else
-                                    <span>{{ $entreprise?->sigle ?? 'CREDS' }}</span>
-                                @endif
-                            </a>
-                        </div>
-                        <div class="offcanvas-close has-theme-green-two">
-                            <button class="offcanvas-close-icon animation--flip">
-                                <span class="offcanvas-m-lines">
-                                <span class="offcanvas-m-line line--1"></span><span
-                                    class="offcanvas-m-line line--2"></span><span
-                                    class="offcanvas-m-line line--3"></span>
-                                </span>
-                            </button>
-                        </div>
+        <div class="offcanvas-area cx-oc has-theme-green-two" data-lenis-prevent role="dialog" aria-modal="true" aria-label="{{ __('Menu du site') }}">
+            <div class="cx-oc-bg" aria-hidden="true">
+                <span class="cx-oc-orb cx-oc-orb--1"></span>
+                <span class="cx-oc-orb cx-oc-orb--2"></span>
+                <img class="cx-oc-mark" src="{{ asset('creds.png') }}" alt="">
+            </div>
+
+            <div class="cx-oc-inner">
+                {{-- En-tête : logo + fermeture --}}
+                <div class="cx-oc-top cx-oc-step" style="--i:0">
+                    <a class="cx-oc-logo" href="{{ route('home') }}">
+                        @if ($ocLogo)
+                            <img src="{{ asset('storage/' . $ocLogo) }}" alt="{{ $ocName }}">
+                        @else
+                            <span class="cx-oc-logo-badge"><img src="{{ asset('creds.png') }}" alt=""></span>
+                            <span class="cx-oc-logo-text">{{ $ocName }}<small>{{ __('Université de Kinshasa') }}</small></span>
+                        @endif
+                    </a>
+                    <button class="offcanvas-close cx-oc-close" type="button" aria-label="{{ __('Fermer le menu') }}">
+                        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+                    </button>
+                </div>
+
+                {{-- Accroche --}}
+                <div class="cx-oc-hero cx-oc-step" style="--i:1">
+                    <span class="cx-oc-eyebrow"><span class="cx-oc-dot"></span>{{ __('Centre de recherche — UNIKIN') }}</span>
+                    <p class="cx-oc-title">{!! __('La science au service <em>des communautés</em>') !!}</p>
+                    <p class="cx-oc-lead">{{ __(':name mène des activités de recherche, de formation et d’expertise pour contribuer au développement social et environnemental.', ['name' => $entreprise?->name ?? 'CREDS']) }}</p>
+                </div>
+
+                {{-- Menu (mobile, rempli par meanmenu) --}}
+                <div class="mobile-menu cx-oc-step" style="--i:2">
+                    <div class="rs-offcanvas-menu">
+                        <nav></nav>
                     </div>
-                    <div class="offcanvas-about mb-30 d-none d-xl-block">
-                        <p>
-                            {{ __(':name mène des activités de recherche, de formation et d’expertise pour contribuer au développement social et environnemental.', ['name' => $entreprise?->name ?? 'CREDS']) }}
-                        </p>
+                </div>
+
+                {{-- Accès rapides (grand écran) --}}
+                <nav class="cx-oc-quick cx-oc-step" style="--i:2" aria-label="{{ __('Accès rapides') }}">
+                    <p class="cx-oc-label">{{ __('Accès rapides') }}</p>
+                    <ul>
+                        @foreach ($ocQuick as $n => [$icon, $label, $hint, $url])
+                            <li style="--j:{{ $n }}">
+                                <a href="{{ $url }}">
+                                    <span class="cx-oc-qi" aria-hidden="true"><i class="bi {{ $icon }}"></i></span>
+                                    <span class="cx-oc-qt">{{ $label }}<small>{{ $hint }}</small></span>
+                                    <i class="bi bi-arrow-up-right cx-oc-qa" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </nav>
+
+                {{-- Carte d'engagement --}}
+                <div class="cx-oc-cta cx-oc-step" style="--i:3">
+                    <div>
+                        <p class="cx-oc-cta-title">{{ __('Rejoignez le réseau du CREDS') }}</p>
+                        <p class="cx-oc-cta-text">{{ __('Chercheurs, étudiants, institutions : contribuons ensemble à la recherche utile.') }}</p>
                     </div>
-                    <div class="mobile-menu">
-                        <div class="rs-offcanvas-menu mb-30">
-                            <nav></nav>
-                        </div>
+                    <div class="cx-oc-cta-actions">
+                        <a class="cx-oc-btn cx-oc-btn--solid" href="{{ route('adhesion') }}"><i class="bi bi-person-plus" aria-hidden="true"></i>{{ __('Adhérer') }}</a>
+                        <a class="cx-oc-btn" href="{{ route('contact') }}"><i class="bi bi-chat-dots" aria-hidden="true"></i>{{ __('Nous écrire') }}</a>
                     </div>
-                    <div class="offcanvas-contact has-theme-green-two mb-30">
-                        <h4 class="offcanvas-title-meta">{{ __('Coordonnées du CREDS') }}</h4>
+                </div>
+
+                {{-- Coordonnées --}}
+                @if (filled($entreprise?->address) || filled($entreprise?->phone) || filled($entreprise?->email))
+                    <div class="cx-oc-contact cx-oc-step" style="--i:4">
+                        <p class="cx-oc-label">{{ __('Coordonnées du CREDS') }}</p>
                         <ul>
                             @if (filled($entreprise?->address))
-                            <li class="d-flex gap-15">
-                                <div class="offcanvas-contact-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="18" viewBox="0 0 14 18" fill="none">
-                                        <path d="M11.8768 9.68475C11.3059 10.835 10.5331 11.9818 9.74128 13.0109C8.95198 14.0368 8.15999 14.9249 7.5643 15.5572C7.48514 15.6412 7.40956 15.7206 7.33802 15.7951C7.26648 15.7206 7.1909 15.6412 7.11174 15.5572C6.51605 14.9249 5.72406 14.0368 4.93476 13.0109C4.14299 11.9818 3.37019 10.835 2.79925 9.68475C2.22242 8.52266 1.89032 7.43373 1.89032 6.5C1.89032 3.50846 4.32934 1.08333 7.33802 1.08333C10.3467 1.08333 12.7857 3.50846 12.7857 6.5C12.7857 7.43373 12.4536 8.52266 11.8768 9.68475ZM7.33802 17.3333C7.33802 17.3333 13.8753 11.1732 13.8753 6.5C13.8753 2.91015 10.9484 0 7.33802 0C3.7276 0 0.800781 2.91015 0.800781 6.5C0.800781 11.1732 7.33802 17.3333 7.33802 17.3333Z" fill="#6D6D6D"></path>
-                                        <path d="M7.33802 8.66667C6.13455 8.66667 5.15894 7.69662 5.15894 6.5C5.15894 5.30338 6.13455 4.33333 7.33802 4.33333C8.54149 4.33333 9.5171 5.30338 9.5171 6.5C9.5171 7.69662 8.54149 8.66667 7.33802 8.66667ZM7.33802 9.75C9.14323 9.75 10.6066 8.29492 10.6066 6.5C10.6066 4.70507 9.14323 3.25 7.33802 3.25C5.53281 3.25 4.0694 4.70507 4.0694 6.5C4.0694 8.29492 5.53281 9.75 7.33802 9.75Z" fill="#6D6D6D"></path>
-                                    </svg>
-                                </div>
-                                <div class="offcanvas-contact-text">
-                                    <span>{{ $entreprise->address }}</span>
-                                </div>
-                            </li>
+                                <li><span class="cx-oc-ci" aria-hidden="true"><i class="bi bi-geo-alt"></i></span><span>{{ $entreprise->address }}</span></li>
                             @endif
                             @if (filled($entreprise?->phone))
-                            <li class="d-flex gap-15">
-                                <div class="offcanvas-contact-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                        <path d="M3.65387 1.32849C3.40343 1.00649 2.92745 0.976861 2.639 1.26531L1.60508 2.29923C1.1216 2.78271 0.94387 3.46766 1.1551 4.06847C2.00338 6.48124 3.39215 8.74671 5.32272 10.6773C7.25329 12.6078 9.51876 13.9966 11.9315 14.8449C12.5323 15.0561 13.2173 14.8784 13.7008 14.3949L14.7347 13.361C15.0231 13.0726 14.9935 12.5966 14.6715 12.3461L12.3653 10.5524C12.2008 10.4245 11.9866 10.3793 11.7845 10.4298L9.59541 10.9771C9.00082 11.1257 8.37183 10.9515 7.93845 10.5181L5.48187 8.06155C5.04849 7.62817 4.87427 6.99919 5.02292 6.40459L5.57019 4.21553C5.62073 4.01336 5.57552 3.79918 5.44758 3.63468L3.65387 1.32849ZM1.88477 0.511076C2.62689 -0.231039 3.8515 -0.154797 4.49583 0.673634L6.28954 2.97983C6.6187 3.40304 6.73502 3.95409 6.60498 4.47423L6.05772 6.66329C5.99994 6.8944 6.06766 7.13888 6.2361 7.30732L8.69268 9.7639C8.86113 9.93235 9.1056 10.0001 9.33671 9.94229L11.5258 9.39502C12.0459 9.26499 12.597 9.3813 13.0202 9.71047L15.3264 11.5042C16.1548 12.1485 16.231 13.3731 15.4889 14.1152L14.455 15.1492C13.7153 15.8889 12.6089 16.2137 11.5778 15.8512C9.01754 14.9511 6.61438 13.4774 4.56849 11.4315C2.5226 9.38562 1.04895 6.98246 0.148838 4.42225C-0.213682 3.39112 0.11113 2.28472 0.85085 1.545L1.88477 0.511076Z" fill="#6D6D6D"></path>
-                                        <path d="M11 0.5C11 0.223858 11.2239 0 11.5 0H15.5C15.7761 0 16 0.223858 16 0.5V4.5C16 4.77614 15.7761 5 15.5 5C15.2239 5 15 4.77614 15 4.5V1.70711L10.8536 5.85355C10.6583 6.04882 10.3417 6.04882 10.1464 5.85355C9.95118 5.65829 9.95118 5.34171 10.1464 5.14645L14.2929 1H11.5C11.2239 1 11 0.776142 11 0.5Z" fill="#6D6D6D"></path>
-                                    </svg>
-                                </div>
-                                <div class="offcanvas-contact-text">
-                                    <a href="tel:{{ $entreprise->phone }}">{{ $entreprise->phone }}</a>
-                                </div>
-                            </li>
+                                <li><span class="cx-oc-ci" aria-hidden="true"><i class="bi bi-telephone"></i></span><a href="tel:{{ preg_replace('/[^0-9+]/', '', $entreprise->phone) }}">{{ $entreprise->phone }}</a></li>
                             @endif
                             @if (filled($entreprise?->email))
-                            <li class="d-flex gap-15">
-                                <div class="offcanvas-contact-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                        <path d="M2 2C0.895431 2 0 2.89543 0 4V12L2.58386e-05 12.0103C0.00555998 13.1101 0.898859 14 2 14H7.5C7.77614 14 8 13.7761 8 13.5C8 13.2239 7.77614 13 7.5 13H2C1.53715 13 1.14774 12.6855 1.03376 12.2586L6.67417 8.7876L8 9.5831L15 5.3831V8.5C15 8.77614 15.2239 9 15.5 9C15.7761 9 16 8.77614 16 8.5V4C16 2.89543 15.1046 2 14 2H2ZM5.70808 8.20794L1 11.1052V5.3831L5.70808 8.20794ZM1 4.2169V4C1 3.44772 1.44772 3 2 3H14C14.5523 3 15 3.44772 15 4V4.2169L8 8.4169L1 4.2169Z" fill="#6D6D6D"></path>
-                                        <path d="M14.2467 14.2686C15.2567 14.2686 15.8339 13.4116 15.8339 12.2442V12.0344C15.8339 10.4297 14.6402 9 12.5197 9H12.4847C10.421 9 9 10.3598 9 12.4322V12.6465C9 14.8195 10.4385 16 12.3579 16H12.4016C12.9963 16 13.4204 15.9257 13.639 15.8251V15.0949C13.3941 15.2042 12.9656 15.2742 12.4585 15.2742H12.4147C11.0812 15.2742 9.84385 14.4872 9.84385 12.6202V12.4628C9.84385 10.8057 10.9019 9.73891 12.4847 9.73891H12.524C14.0587 9.73891 15.0075 10.7883 15.0075 12.065V12.183C15.0075 13.158 14.6839 13.5734 14.3691 13.5734C14.1374 13.5734 13.9582 13.4247 13.9582 13.1537V10.9631H13.0531V11.5315H13.0225C12.9394 11.2342 12.6552 10.9019 12.0693 10.9019C11.2911 10.9019 10.8101 11.4572 10.8101 12.3011V12.8301C10.8101 13.722 11.2998 14.2642 12.0693 14.2642C12.5415 14.2642 12.9656 14.0369 13.0837 13.6215H13.1274C13.2455 14.0412 13.7439 14.2686 14.2467 14.2686ZM11.7939 12.6814V12.4541C11.7939 11.9076 12.0212 11.6627 12.3666 11.6627C12.664 11.6627 12.9394 11.8551 12.9394 12.371V12.7383C12.9394 13.3111 12.6858 13.4816 12.3754 13.4816C12.0212 13.4816 11.7939 13.2673 11.7939 12.6814Z" fill="#6D6D6D"></path>
-                                    </svg>
-                                </div>
-                                <div class="offcanvas-contact-text">
-                                    <a href="mailto:{{ $entreprise->email }}">{{ $entreprise->email }}</a>
-                                </div>
-                            </li>
+                                <li><span class="cx-oc-ci" aria-hidden="true"><i class="bi bi-envelope"></i></span><a href="mailto:{{ $entreprise->email }}">{{ $entreprise->email }}</a></li>
                             @endif
                         </ul>
                     </div>
-                    @include('partials.social-links', ['class' => 'offcanvas-social creds-offcanvas-social mb-30', 'linkClass' => ''])
+                @endif
+
+                <div class="cx-oc-foot cx-oc-step" style="--i:5">
+                    @include('partials.social-links', ['class' => 'cx-oc-social', 'linkClass' => ''])
+                    <span class="cx-oc-copy">© {{ date('Y') }} {{ $ocName }}</span>
                 </div>
             </div>
         </div>
     </div>
     <style>
-        .creds-offcanvas-social{display:flex;flex-wrap:wrap;gap:10px}
-        .creds-offcanvas-social a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--rs-theme-green-two);color:#fff;font-size:18px;transition:.25s}
-        .creds-offcanvas-social a:hover{background:var(--rs-theme-blue);color:#fff;transform:translateY(-3px)}
+        /* ---------- Offcanvas CREDS ---------- */
+        .offcanvas-area.cx-oc{width:min(520px,100%);inset-inline-end:-110%;background:#0d2e24;color:#e6efe9;box-shadow:-30px 0 80px -20px rgba(0,0,0,.55);transition:inset-inline-end .6s cubic-bezier(.77,0,.18,1);overflow-x:hidden}
+        .offcanvas-area.cx-oc.info-open{inset-inline-end:0}
+        .cx-oc-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 100% 0%,#1d6b4c 0%,rgba(29,107,76,0) 55%),linear-gradient(160deg,#0f3a2d 0%,#0a2219 100%)}
+        .cx-oc-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:cxFloat 14s ease-in-out infinite}
+        .cx-oc-orb--1{width:260px;height:260px;background:#22a160;top:-80px;right:-60px}
+        .cx-oc-orb--2{width:220px;height:220px;background:#f4b400;bottom:10%;left:-120px;opacity:.18;animation-delay:-6s}
+        .cx-oc-mark{position:absolute;right:-90px;bottom:-60px;width:380px;filter:brightness(0) invert(1);opacity:.05;transform:rotate(-12deg)}
+        @keyframes cxFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,40px)}}
+        .cx-oc-inner{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;gap:30px;padding:30px 36px 28px}
+
+        /* cascade d'entrée */
+        .cx-oc-step{opacity:0;transform:translateX(40px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+        .cx-oc.info-open .cx-oc-step{opacity:1;transform:none;transition-delay:calc(.25s + var(--i) * .08s)}
+
+        .cx-oc-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .cx-oc-logo{display:flex;align-items:center;gap:12px;color:#fff}
+        .cx-oc-logo img{max-height:52px;width:auto}
+        .cx-oc-logo-badge{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
+        .cx-oc-logo-badge img{width:36px;height:auto}
+        .cx-oc-logo-text{font-family:var(--rs-ff-title,inherit);font-size:22px;font-weight:700;line-height:1.1;color:#fff;display:flex;flex-direction:column}
+        .cx-oc-logo-text small{font-family:var(--rs-ff-body,inherit);font-size:12px;font-weight:500;letter-spacing:.04em;color:rgba(230,239,233,.6);margin-top:3px}
+        .cx-oc-close{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);cursor:pointer;transition:transform .4s ease,background .25s,border-color .25s;flex:0 0 auto}
+        .cx-oc-close span{position:absolute;left:50%;top:50%;width:18px;height:2px;border-radius:2px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+        .cx-oc-close span+span{transform:translate(-50%,-50%) rotate(-45deg)}
+        .cx-oc-close:hover,.cx-oc-close:focus-visible{transform:rotate(90deg);background:#f4b400;border-color:#f4b400}
+        .cx-oc-close:hover span,.cx-oc-close:focus-visible span{background:#0d2e24}
+
+        .cx-oc-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:50px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#bfe6cf}
+        .cx-oc-dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:cxPulse 2s infinite}
+        @keyframes cxPulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+        .cx-oc-title{font-family:var(--rs-ff-title,inherit);font-size:34px;line-height:1.15;font-weight:700;color:#fff;margin:16px 0 12px}
+        .cx-oc-title em{font-style:normal;background:linear-gradient(90deg,#3ddc84,#f4b400);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .cx-oc-lead{margin:0;font-size:15px;line-height:1.7;color:rgba(230,239,233,.72)}
+        .cx-oc-label{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(230,239,233,.5);display:flex;align-items:center;gap:10px}
+        .cx-oc-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.15),transparent)}
+
+        .cx-oc-quick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .cx-oc-quick a{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;overflow:hidden;transition:background .3s,border-color .3s,transform .3s}
+        .cx-oc-quick a::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(61,220,132,.22),rgba(244,180,0,.12));opacity:0;transition:opacity .3s}
+        .cx-oc-quick a:hover{border-color:rgba(61,220,132,.45);transform:translateY(-3px)}
+        .cx-oc-quick a:hover::before{opacity:1}
+        .cx-oc-qi{position:relative;flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(61,220,132,.14);color:#3ddc84;font-size:18px;transition:background .3s,color .3s}
+        .cx-oc-quick a:hover .cx-oc-qi{background:#3ddc84;color:#0d2e24}
+        .cx-oc-qt{position:relative;display:flex;flex-direction:column;font-size:15px;font-weight:600;line-height:1.2;min-width:0}
+        .cx-oc-qt small{font-size:12px;font-weight:400;color:rgba(230,239,233,.55);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .cx-oc-qa{position:absolute;top:10px;right:10px;font-size:12px;opacity:0;transform:translate(-4px,4px);transition:.3s}
+        .cx-oc-quick a:hover .cx-oc-qa{opacity:.8;transform:none}
+
+        .cx-oc-cta{position:relative;padding:22px;border-radius:20px;background:linear-gradient(135deg,#f4b400 0%,#f7c948 100%);color:#1b2a22;display:flex;flex-direction:column;gap:16px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(244,180,0,.6)}
+        .cx-oc-cta::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:28px solid rgba(255,255,255,.18);right:-60px;top:-60px}
+        .cx-oc-cta-title{position:relative;margin:0 0 4px;font-family:var(--rs-ff-title,inherit);font-size:20px;font-weight:700;color:#14231c}
+        .cx-oc-cta-text{position:relative;margin:0;font-size:14px;line-height:1.55;color:rgba(20,35,28,.78)}
+        .cx-oc-cta-actions{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+        .cx-oc-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:50px;font-size:14px;font-weight:600;color:#14231c;border:1.5px solid rgba(20,35,28,.35);transition:.25s}
+        .cx-oc-btn:hover{background:#14231c;color:#fff;border-color:#14231c}
+        .cx-oc-btn--solid{background:#0d2e24;color:#fff;border-color:#0d2e24}
+        .cx-oc-btn--solid:hover{background:#fff;color:#0d2e24;border-color:#fff}
+
+        .cx-oc-contact ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+        .cx-oc-contact li{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(230,239,233,.82);word-break:break-word}
+        .cx-oc-contact a{color:inherit;transition:color .2s}
+        .cx-oc-contact a:hover{color:#3ddc84}
+        .cx-oc-ci{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);color:#3ddc84;font-size:15px}
+
+        .cx-oc-foot{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+        .cx-oc-social{display:flex;flex-wrap:wrap;gap:8px}
+        .cx-oc-social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);color:#fff;font-size:16px;transition:.25s}
+        .cx-oc-social a:hover{background:#3ddc84;color:#0d2e24;transform:translateY(-3px)}
+        .cx-oc-copy{font-size:12px;color:rgba(230,239,233,.45)}
+
+        /* Menu mobile (meanmenu) sur fond sombre */
+        .cx-oc .mobile-menu:empty,.cx-oc .mobile-menu .mean-container:empty{display:none}
+        .cx-oc .mean-container .mean-bar{background:transparent;padding:0;min-height:0}
+        .cx-oc .mean-container .mean-nav{background:transparent;margin-top:0}
+        .cx-oc .mean-container .mean-nav ul li{border:0}
+        .cx-oc .mean-container .mean-nav > ul > li{border-bottom:1px solid rgba(255,255,255,.08)}
+        .cx-oc .mean-container .mean-nav ul li a,.cx-oc .mean-container .mean-nav ul li span{color:#fff;font-size:17px;font-weight:600;padding:15px 0;border-top:0;background:transparent}
+        .cx-oc .mean-container .mean-nav ul li ul li a{font-size:15px;font-weight:500;color:rgba(230,239,233,.75);padding:10px 0 10px 16px;border-left:2px solid rgba(61,220,132,.25)}
+        .cx-oc .mean-container .mean-nav ul li a:hover,.cx-oc .mean-container .mean-nav ul li.dropdown-opened > a{color:#3ddc84}
+        .cx-oc.offcanvas-area .mean-container .mean-nav ul li.active > a,.cx-oc.offcanvas-area .mean-container .mean-nav ul li a.active{color:#f4b400}
+        .cx-oc .mean-container .mean-nav ul li a.mean-expand,.cx-oc .mean-container .mean-nav ul li span.mean-expand{width:34px;height:34px;top:11px!important;right:0;margin:0!important;line-height:1;padding:0!important;border-radius:50%;border:1px solid rgba(255,255,255,.18)!important;background:transparent!important;color:#fff;display:grid;place-items:center}
+        .cx-oc .mean-container .mean-nav ul li.dropdown-opened > a.mean-expand.mean-clicked,.cx-oc .mean-container .mean-nav ul li a.mean-expand:hover{background:#3ddc84!important;border-color:#3ddc84!important;color:#0d2e24}
+
+        /* Le menu mobile remplace les accès rapides sous 1200 px */
+        @media (max-width:1199px){.cx-oc-quick{display:none}}
+        @media (min-width:1200px){.cx-oc .mobile-menu{display:none}}
+        @media (max-width:575px){.cx-oc-inner{padding:22px 20px 24px;gap:24px}.cx-oc-title{font-size:27px}.cx-oc-mark{width:280px}}
+        @media (prefers-reduced-motion:reduce){.cx-oc-step,.offcanvas-area.cx-oc{transition:none}.cx-oc-orb,.cx-oc-dot{animation:none}}
+
+        /* Fond flouté derrière le panneau */
+        .offcanvas-overlay.overlay-open{background:rgba(6,24,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
     </style>
     <div class="offcanvas-overlay"></div>
     <div class="offcanvas-overlay-white"></div>
-    <!-- Offcanvas area start -->
+    <!-- Offcanvas area end -->
 </div>
