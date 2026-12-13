@@ -1386,5 +1386,6 @@
     "Vision & mission": "Vision & mission",
     "Votre demande n’a pas été envoyée : :count point est à corriger.|Votre demande n’a pas été envoyée : :count points sont à corriger.": "Your application was not sent: :count item needs correcting.|Your application was not sent: :count items need correcting.",
     "… et :count autre(s).": "… and :count more.",
-    "Aller au premier champ à corriger": "Go to the first field to correct"
+    "Aller au premier champ à corriger": "Go to the first field to correct",
+    "Domaines d’action du CREDS": "CREDS areas of action"
 }

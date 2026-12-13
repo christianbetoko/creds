@@ -27,8 +27,9 @@
     ];
 @endphp
 <footer class="rs-footer-area rs-footer-one has-theme-green cf-footer">
-    <div class="rs-footer-shape" aria-hidden="true">
-        <img src="{{ asset('assets/images/shape/arrow-shape.webp') }}" alt="">
+    {{-- Filigrane CREDS (décoratif) --}}
+    <div class="cf-watermark" aria-hidden="true">
+        <img src="{{ asset('creds.png') }}" alt="">
     </div>
     <div class="container">
         {{-- Bandeau newsletter --}}
@@ -112,7 +113,10 @@
 
     <style>
         .cf-footer{padding-top:clamp(48px,6vw,72px)}
+        .cf-footer{position:relative;overflow:hidden}
         .cf-footer .container{position:relative;z-index:1}
+        .cf-watermark{position:absolute;right:-60px;bottom:-40px;width:clamp(240px,26vw,420px);pointer-events:none;z-index:0}
+        .cf-watermark img{width:100%;height:auto;filter:brightness(0) invert(1);opacity:.06}
         .cf-footer a{transition:color .2s,opacity .2s,background-color .2s,border-color .2s}
 
         .cf-newsletter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding:28px 32px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.07)}
@@ -172,6 +176,7 @@
             .cf-cta{grid-column:1/-1;max-width:420px}
         }
         @media (max-width:575px){
+            .cf-watermark{right:-50px;bottom:60px;width:220px}
             .cf-newsletter{padding:22px 20px}
             .cf-links{grid-template-columns:repeat(2,minmax(0,1fr))}
             .cf-bottom{justify-content:center;text-align:center}
