@@ -30,6 +30,10 @@ class KeyFiguresTest extends TestCase
         $this->assertSame(['projects', 'publications', 'researchers', 'trained', 'partners', 'communities'],
             Stat::orderBy('sort_order')->pluck('source')->all());
 
+        // Repartir de zéro : les migrations chargent les contenus réels du CREDS.
+        TeamMember::query()->delete();
+        Project::query()->delete();
+
         Project::create(['title' => 'Projet publié', 'slug' => 'projet-publie', 'is_published' => true]);
         Project::create(['title' => 'Projet brouillon', 'slug' => 'projet-brouillon', 'is_published' => false]);
         TeamMember::create(['name' => 'Chercheuse', 'slug' => 'chercheuse', 'group' => 'chercheur', 'is_active' => true]);

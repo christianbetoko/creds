@@ -27,7 +27,7 @@ return [
     'partners' => ['country' => 'text', 'description' => 'textarea'],
     'partner_categories' => ['name' => 'text', 'description' => 'textarea'],
     'partnership_types' => ['name' => 'text', 'description' => 'textarea'],
-    'programs' => ['title' => 'text', 'summary' => 'textarea', 'problematic' => 'textarea', 'results' => 'textarea'],
+    'programs' => ['title' => 'text', 'summary' => 'textarea', 'problematic' => 'textarea', 'objective' => 'textarea', 'themes' => 'textarea', 'results' => 'textarea'],
     'projects' => ['title' => 'text', 'location' => 'text', 'funding' => 'text', 'summary' => 'textarea', 'context' => 'textarea', 'objectives' => 'textarea', 'methodology' => 'textarea', 'results' => 'textarea', 'impact' => 'textarea'],
     'publications' => ['title' => 'text', 'keywords' => 'text', 'abstract' => 'textarea'],
     'publication_types' => ['name' => 'text'],

@@ -22,7 +22,10 @@
     <section class="section-space-bottom">
         <div class="container">
             <h2 class="cp-title text-center mb-40">{{ $c['points_title'] }}</h2>
-            @include('livewire.institutional._cards', ['items' => $c['points']])
+            @include('livewire.institutional._cards', ['items' => $c['points'], 'col' => 'col-lg-6'])
+            @if (filled($c['conclusion'] ?? null))
+                <blockquote class="cp-quote mt-5 mx-auto" style="max-width:900px">{{ $c['conclusion'] }}</blockquote>
+            @endif
         </div>
     </section>
 

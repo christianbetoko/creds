@@ -48,9 +48,11 @@ class ProgramResource extends Resource
             TextInput::make('leader')->label('Responsable')->maxLength(255),
             TextInput::make('sort_order')->label('Ordre')->numeric()->default(0),
             Textarea::make('summary')->label('Résumé')->rows(3)->columnSpanFull(),
-            Textarea::make('problematic')->label('Problématique')->rows(4)->columnSpanFull(),
+            Textarea::make('problematic')->label('Contexte / problématique')->rows(4)->columnSpanFull(),
+            Textarea::make('objective')->label('Objectif général')->rows(2)->columnSpanFull(),
+            Textarea::make('themes')->label('Thématiques prioritaires (une par ligne)')->rows(6)->columnSpanFull(),
             Textarea::make('team')->label('Équipe (un nom par ligne)')->rows(4)->columnSpanFull(),
-            Textarea::make('results')->label('Résultats attendus')->rows(4)->columnSpanFull(),
+            Textarea::make('results')->label('Résultats attendus (un par ligne)')->rows(4)->columnSpanFull(),
             FileUpload::make('image')->label('Image')->image()->disk('public')->directory('programs')->imageEditor(),
             Toggle::make('is_published')->label('Publié')->default(true),
         ])->columns(2), 'programs');

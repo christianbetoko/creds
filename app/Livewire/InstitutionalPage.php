@@ -22,7 +22,7 @@ use Livewire\Component;
  */
 class InstitutionalPage extends Component
 {
-    public const PAGES = ['pertinence-rdc', 'conseil-scientifique', 'impact', 'mobilisation-ressources', 'rapport-annuel'];
+    public const PAGES = ['pertinence-rdc', 'programme-action', 'conseil-scientifique', 'impact', 'mobilisation-ressources', 'rapport-annuel'];
 
     public string $slug = '';
 

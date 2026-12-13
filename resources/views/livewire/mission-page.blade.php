@@ -14,7 +14,7 @@
                     <span class="cp-eyebrow">{{ $c['mission_eyebrow'] }}</span>
                     <blockquote class="cp-quote">{{ $c['mission_statement'] }}</blockquote>
                     <p>{{ $c['mission_text'] }}</p>
-                    <a class="cp-btn cp-btn-primary mt-2" href="{{ route('navigation.axes-recherche') }}">{{ $c['strategy_button'] }} <i class="ri-arrow-right-line"></i></a>
+                    <a class="cp-btn cp-btn-primary mt-2" href="{{ route('programme-action') }}">{{ $c['strategy_button'] }} <i class="ri-arrow-right-line"></i></a>
                 </div>
             </div>
         </div>
@@ -49,12 +49,14 @@
             @php($objectiveIcons = ['ri-flask-line', 'ri-presentation-line', 'ri-hand-heart-line'])
             <div class="row g-4">
                 @foreach ($c['objectives'] as $objective)
-                    <div class="col-lg-4">
+                    @php($objectiveLines = preg_split('/\r\n|\r|\n/', (string) ($objective['items'] ?? ''), -1, PREG_SPLIT_NO_EMPTY))
+                    {{-- Une famille longue (plus de 6 objectifs) occupe toute la largeur, sur deux colonnes. --}}
+                    <div class="{{ count($objectiveLines) > 6 ? 'col-12' : 'col-lg-6' }}">
                         <div class="cp-obj">
                             <span class="cp-icon"><i class="{{ $objectiveIcons[$loop->index] ?? 'ri-star-line' }}"></i></span>
                             <h3>{{ $objective['name'] ?? '' }}</h3>
-                            <ul class="cp-list">
-                                @foreach (preg_split('/\r\n|\r|\n/', (string) ($objective['items'] ?? ''), -1, PREG_SPLIT_NO_EMPTY) as $line)
+                            <ul class="cp-list {{ count($objectiveLines) > 6 ? 'cp-list--2col' : '' }}">
+                                @foreach ($objectiveLines as $line)
                                     <li>{{ $line }}</li>
                                 @endforeach
                             </ul>

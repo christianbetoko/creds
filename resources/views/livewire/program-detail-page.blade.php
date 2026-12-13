@@ -30,8 +30,36 @@
                         <img src="{{ $program->imageUrl() }}" alt="{{ $program->title }}" class="w-100 mb-30" style="border-radius:16px;max-height:420px;object-fit:cover">
                     @endif
                     @if ($program->summary)<p style="font-size:18px">{{ $program->summary }}</p>@endif
-                    @if ($program->problematic)<h3>{{ __('Problématique') }}</h3><p>{{ $program->problematic }}</p>@endif
-                    @if ($program->results)<h3>{{ __('Résultats attendus') }}</h3><p>{{ $program->results }}</p>@endif
+                    @php($toLines = fn ($text) => preg_split('/\r\n|\r|\n/', (string) $text, -1, PREG_SPLIT_NO_EMPTY))
+                    @if ($program->objective)
+                        <div class="pg-objective">
+                            <span><i class="ri-focus-3-line" aria-hidden="true"></i> {{ __('Objectif général') }}</span>
+                            <p>{{ $program->objective }}</p>
+                        </div>
+                    @endif
+                    @if ($program->problematic)
+                        <h3>{{ __('Contexte') }}</h3>
+                        @foreach ($toLines($program->problematic) as $paragraph)<p>{{ $paragraph }}</p>@endforeach
+                    @endif
+                    @if ($program->themes)
+                        <h3>{{ __('Thématiques prioritaires') }}</h3>
+                        <ul class="pg-themes">
+                            @foreach ($toLines($program->themes) as $theme)<li>{{ $theme }}</li>@endforeach
+                        </ul>
+                    @endif
+                    @if ($program->results)
+                        <h3>{{ __('Résultats attendus') }}</h3>
+                        <ul class="cp-list mb-4">
+                            @foreach ($toLines($program->results) as $result)<li>{{ $result }}</li>@endforeach
+                        </ul>
+                    @endif
+                    <style>
+                        .pg-objective{margin:8px 0 28px;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,rgba(31,157,85,.1),rgba(0,58,101,.06));border-left:4px solid var(--rs-theme-green-two,#1f9d55)}
+                        .pg-objective span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rs-theme-green-two,#1f9d55)}
+                        .pg-objective p{margin:8px 0 0;font-size:18px;font-weight:500;color:var(--rs-theme-blue,#003a65)}
+                        .pg-themes{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+                        .pg-themes li{padding:7px 14px;border-radius:50px;background:#fff;border:1px solid #e1e8e4;font-size:14px;color:#24443a}
+                    </style>
 
                     <h3>{{ __('Projets du programme') }}</h3>
                     @forelse ($projects as $project)

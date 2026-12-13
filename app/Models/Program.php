@@ -15,7 +15,7 @@ class Program extends Model
     use HasUniqueSlug, HasTranslations;
 
     protected $fillable = [
-        'number', 'slug', 'title', 'summary', 'problematic', 'leader', 'team', 'results',
+        'number', 'slug', 'title', 'summary', 'problematic', 'objective', 'themes', 'leader', 'team', 'results',
         'image', 'sort_order', 'is_published',
     ];
 

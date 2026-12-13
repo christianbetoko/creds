@@ -21,6 +21,7 @@
                 <li><a href="{{ route('mission') }}">{{ __('Mission') }}</a></li>
                 <li><a href="{{ route('historique') }}">{{ __('Historique') }}</a></li>
                 <li><a href="{{ route('pertinence-rdc') }}">{{ __('Pertinence pour la RDC') }}</a></li>
+                <li><a href="{{ route('programme-action') }}">{{ __('Programme d’action 2026–2030') }}</a></li>
             </ul>
         </li>
         <li class="rs-menu-item">

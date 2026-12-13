@@ -15,7 +15,7 @@
                     <span class="cp-eyebrow">{{ $c['vision_eyebrow'] }}</span>
                     <blockquote class="cp-quote">{{ $c['vision_statement'] }}</blockquote>
                     <p>{{ $c['vision_text'] }}</p>
-                    <a class="cp-btn cp-btn-primary mt-2" href="{{ route('navigation.axes-recherche') }}">{{ $c['strategy_button'] }} <i class="ri-arrow-right-line"></i></a>
+                    <a class="cp-btn cp-btn-primary mt-2" href="{{ route('programme-action') }}">{{ $c['strategy_button'] }} <i class="ri-arrow-right-line"></i></a>
                 </div>
             </div>
         </div>

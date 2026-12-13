@@ -53,6 +53,9 @@
     .cp-list{list-style:none;margin:0;padding:0}
     .cp-list li{display:flex;gap:10px;padding:7px 0;color:var(--rs-text-primary)}
     .cp-list li::before{content:"\eb7b";font-family:remixicon;color:var(--rs-theme-green-two);flex:0 0 auto}
+    .cp-list--2col{columns:2;column-gap:40px}
+    .cp-list--2col li{break-inside:avoid}
+    @media (max-width:767px){.cp-list--2col{columns:1}}
     .cp-obj{height:100%;background:#fff;border:1px solid #e6ebf0;border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(0,58,101,.06)}
     .cp-obj h3{font-size:21px;color:var(--rs-theme-blue);margin:16px 0 12px}
     .cp-timeline{position:relative;padding-left:34px}

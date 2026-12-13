@@ -86,6 +86,9 @@ class StaticPageContentTest extends TestCase
 
     public function test_equipe_lists_active_members_with_socials(): void
     {
+        // Repartir d'une équipe vide : les migrations chargent les chercheurs du CREDS.
+        \App\Models\TeamMember::query()->delete();
+
         $this->get(route('equipe'))->assertOk()->assertSee('Les membres seront publiés');
 
         \App\Models\TeamGroup::create(['name' => 'Groupe Perso', 'slug' => 'groupe_perso', 'description' => 'Desc perso']);
