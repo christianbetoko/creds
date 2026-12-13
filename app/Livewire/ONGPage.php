@@ -2,4 +2,4 @@
 
 namespace App\Livewire;
 
-class ONGPage extends NavigationPage {}
+class ONGPage extends PartnersPage {}

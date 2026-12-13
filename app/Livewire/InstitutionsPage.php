@@ -2,4 +2,4 @@
 
 namespace App\Livewire;
 
-class InstitutionsPage extends NavigationPage {}
+class InstitutionsPage extends PartnersPage {}

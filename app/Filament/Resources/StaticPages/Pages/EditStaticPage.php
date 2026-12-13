@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Filament\Resources\StaticPages\Pages;
+
+use App\Filament\Resources\StaticPages\StaticPageResource;
+use Filament\Resources\Pages\EditRecord;
+
+class EditStaticPage extends EditRecord
+{
+    protected static string $resource = StaticPageResource::class;
+}

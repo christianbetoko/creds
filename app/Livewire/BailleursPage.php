@@ -2,4 +2,4 @@
 
 namespace App\Livewire;
 
-class BailleursPage extends NavigationPage {}
+class BailleursPage extends PartnersPage {}

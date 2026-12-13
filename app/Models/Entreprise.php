@@ -21,6 +21,7 @@ class Entreprise extends Model
         'logo_white',
         'logo2',
         'logo2_white',
+        'presentation_file',
         'is_maintenance',
     ];
 
