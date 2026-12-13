@@ -51,7 +51,7 @@
             <div class="cf-brand">
                 <a href="{{ route('home') }}" class="cf-logo" aria-label="{{ __('Accueil') }} - {{ $shortName }}">
                     @if (filled($entreprise?->logo_white) || filled($entreprise?->logo))
-                        <img src="{{ asset('storage/'.($entreprise->logo_white ?: $entreprise->logo)) }}" alt="{{ $shortName }}">
+                        <img src="{{ asset('storage/'.($entreprise->logo ?: $entreprise->logo_white)) }}" alt="{{ $shortName }}">
                     @else
                         <span>{{ $shortName }}</span>
                     @endif
@@ -138,9 +138,10 @@
         .cf-newsletter-form .hm-nl-ok{color:#fff;margin:0;font-weight:600}
 
         .cf-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(36px,5vw,72px);padding:clamp(44px,5vw,64px) 0 clamp(36px,4vw,52px)}
-        .cf-logo{display:inline-block;margin-bottom:16px}
+        .cf-logo{display:inline-flex;align-items:center;margin-bottom:18px;padding:12px 18px;background:#fff;border-radius:14px;box-shadow:0 10px 26px -12px rgba(0,0,0,.45);transition:transform .25s}
+        .cf-logo:hover{transform:translateY(-2px)}
         .cf-logo img{width:150px;max-width:100%;height:auto}
-        .cf-logo span{color:#fff;font-size:28px;font-weight:700}
+        .cf-logo span{color:var(--rs-theme-blue,#003a65);font-size:28px;font-weight:700}
         .cf-fullname{color:#fff;font-weight:600;font-size:15px;line-height:1.5;margin:0 0 10px}
         .cf-description{color:rgba(255,255,255,.75);font-size:14.5px;line-height:1.7;margin:0 0 22px;max-width:40ch}
         .cf-contact{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
