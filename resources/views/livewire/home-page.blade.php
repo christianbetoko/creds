@@ -639,7 +639,7 @@
                                     </div>
                                     <div class="rs-counter-content">
                                         <div class="rs-counter-number-wrapper">
-                                            <span class="rs-counter-number odometer" data-count="{{ $stat->number }}">00</span>
+                                            <span class="rs-counter-number odometer" data-count="{{ $stat->display_value }}">00</span>
                                         </div>
                                         @if ($stat->link)
                                             <a class="rs-counter-title" href="{{ $stat->link }}">{{ $stat->title }}</a>

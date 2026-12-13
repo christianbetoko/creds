@@ -14,7 +14,7 @@ class Entry extends Model
     use HasUniqueSlug, HasTranslations;
 
     protected $fillable = [
-        'entry_type_id', 'title', 'slug', 'summary', 'body', 'location', 'beneficiaries', 'happened_at',
+        'entry_type_id', 'title', 'slug', 'summary', 'body', 'location', 'beneficiaries', 'communities_count', 'happened_at',
         'person', 'person_role', 'image', 'file', 'url', 'is_featured', 'is_published',
     ];
 

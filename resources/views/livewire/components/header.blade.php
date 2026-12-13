@@ -40,7 +40,7 @@
                                 </a>
                                 <a class="d-flex align-items-center gap-1" href="{{ route('contact') }}" style="color: var(--rs-white)">
                                     <i class="ri-mail-line" aria-hidden="true"></i>{{ __('Contact') }}
-                                </a>
+                                </a>    
                                 <a class="d-flex align-items-center gap-1" href="{{ route('adhesion') }}" style="color: var(--rs-white)">
                                     <i class="ri-user-add-line" aria-hidden="true"></i>{{ __('Adhérer') }}
                                 </a>

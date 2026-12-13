@@ -23,7 +23,7 @@ class Training extends Model
     protected $fillable = [
         'training_type_id', 'title', 'slug', 'summary', 'description', 'objectives', 'audience', 'prerequisites',
         'format', 'duration', 'location', 'trainer', 'start_date', 'end_date', 'registration_deadline', 'fee',
-        'seats', 'registration_url', 'accepts_registrations', 'file', 'image', 'is_featured', 'is_published',
+        'seats', 'trained_count', 'registration_url', 'accepts_registrations', 'file', 'image', 'is_featured', 'is_published',
     ];
 
     protected $casts = [

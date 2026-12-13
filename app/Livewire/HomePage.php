@@ -25,7 +25,7 @@ class HomePage extends Component
         return view('livewire.home-page', [
             'c' => $c,
             'slides' => Slide::where('status', true)->get(),
-            'stats' => Stat::where('status', true)->get(),
+            'stats' => Stat::forHome(),
 
             // Les 8 programmes scientifiques (PAGE 15).
             'programs' => Program::published()->orderBy('sort_order')->orderBy('number')->get(),

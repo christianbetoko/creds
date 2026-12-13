@@ -63,6 +63,8 @@ class TrainingResource extends Resource
             TextInput::make('fee')->label('Frais')->maxLength(100),
             TextInput::make('seats')->label('Nombre de places')->numeric()->minValue(1)
                 ->helperText('Vide = illimité.'),
+            TextInput::make('trained_count')->label('Personnes effectivement formées')->numeric()->integer()->minValue(0)
+                ->helperText('À remplir après la session, avec un chiffre vérifié (feuille de présence…). Alimente le chiffre clé « Personnes formées » de l’accueil.'),
             TextInput::make('registration_url')->label('Lien d’inscription externe')->url()->maxLength(255)
                 ->helperText('Si renseigné, remplace le formulaire du site.'),
             Textarea::make('summary')->label('Résumé')->rows(3)->columnSpanFull(),

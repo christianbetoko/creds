@@ -56,6 +56,8 @@ class EntryResource extends Resource
             DatePicker::make('happened_at')->label('Date'),
             TextInput::make('location')->label('Lieu')->maxLength(255),
             TextInput::make('beneficiaries')->label('Bénéficiaires')->maxLength(255),
+            TextInput::make('communities_count')->label('Communautés accompagnées')->numeric()->integer()->minValue(0)
+                ->helperText('Nombre vérifié de communautés accompagnées par cette réalisation. Alimente le chiffre clé de l’accueil.'),
             TextInput::make('person')->label('Personne (témoignage)')->maxLength(255),
             TextInput::make('person_role')->label('Fonction de la personne')->maxLength(255),
             TextInput::make('url')->label('Lien externe')->url()->maxLength(255),
