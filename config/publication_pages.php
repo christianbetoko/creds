@@ -55,6 +55,8 @@ foreach ($pages as $slug => [$title, $heading, $subtitle, $intro]) {
             ]]),
             $f('btn_submit', 'Bouton « Soumettre un article »', 'text', 'La revue', 'Soumettre un article'),
             $f('btn_issues', 'Bouton « Consulter les numéros »', 'text', 'La revue', 'Consulter les numéros'),
+            $f('submit_title', 'Titre du formulaire de soumission', 'text', 'Soumission', 'Soumettre un article'),
+            $f('submit_text', 'Texte du formulaire de soumission', 'textarea', 'Soumission', 'Envoyez votre manuscrit au comité éditorial de la revue. Il sera examiné selon le processus d’évaluation par les pairs décrit ci-dessus ; un accusé de réception vous est adressé par e-mail.'),
         ]);
     }
 

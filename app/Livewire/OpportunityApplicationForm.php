@@ -61,7 +61,7 @@ class OpportunityApplicationForm extends Component
         }
 
         if (! $this->opportunity->canReceiveApplications()) {
-            $this->addError('email', 'Les candidatures sont closes pour cette opportunité.');
+            $this->addError('email', __('Les candidatures sont closes pour cette opportunité.'));
 
             return;
         }
@@ -69,7 +69,7 @@ class OpportunityApplicationForm extends Component
         $key = 'opportunity-application:'.request()->ip();
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            $this->addError('email', 'Trop de tentatives. Veuillez réessayer dans quelques minutes.');
+            $this->addError('email', __('Trop de tentatives. Veuillez réessayer dans quelques minutes.'));
 
             return;
         }
@@ -77,7 +77,7 @@ class OpportunityApplicationForm extends Component
         RateLimiter::hit($key, 600);
 
         if (OpportunityApplication::where('opportunity_id', $this->opportunity->id)->where('email', $this->email)->exists()) {
-            $this->addError('email', 'Une candidature a déjà été envoyée avec cette adresse e-mail.');
+            $this->addError('email', __('Une candidature a déjà été envoyée avec cette adresse e-mail.'));
 
             return;
         }

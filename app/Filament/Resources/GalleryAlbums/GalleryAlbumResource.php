@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\GalleryAlbums;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\GalleryAlbums\Pages\ManageGalleryAlbums;
 use App\Models\GalleryAlbum;
 use BackedEnum;
@@ -44,7 +45,7 @@ class GalleryAlbumResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('title')
                 ->label('Titre')->required()->maxLength(255)
                 ->live(onBlur: true)
@@ -76,7 +77,7 @@ class GalleryAlbumResource extends Resource
                 ->columns(2)
                 ->collapsible()
                 ->columnSpanFull(),
-        ])->columns(2);
+        ])->columns(2), 'gallery_albums');
     }
 
     public static function table(Table $table): Table

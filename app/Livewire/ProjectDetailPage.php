@@ -11,7 +11,7 @@ class ProjectDetailPage extends Component
 
     public function mount(string $slug): void
     {
-        $this->project = Project::published()->with('program')->where('slug', $slug)->firstOrFail();
+        $this->project = Project::published()->with(['program', 'members' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order')])->where('slug', $slug)->firstOrFail();
     }
 
     public function render()

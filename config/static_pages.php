@@ -235,6 +235,7 @@ return [
     ...(require __DIR__.'/research_pages.php'),
     ...(require __DIR__.'/training_pages.php'),
     ...(require __DIR__.'/entry_pages.php'),
+    ...(require __DIR__.'/institutional_pages.php'),
 
     'vision' => [
         'title' => 'Vision',
@@ -379,6 +380,140 @@ return [
             ],
             ['key' => 'programmes_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Contexte', 'default' => 'Découvrir nos programmes scientifiques'],
             ['key' => 'presentation_button', 'label' => 'Bouton secondaire', 'type' => 'text', 'group' => 'Contexte', 'default' => 'Retour à la présentation'],
+        ],
+    ],
+
+    'accueil' => [
+        'title' => 'Accueil',
+        'fields' => [
+            ['key' => 'meta_description', 'label' => 'Description pour les moteurs de recherche', 'type' => 'textarea', 'group' => 'Référencement', 'default' => 'Le CREDS, Centre de recherche en environnement et développement social de l’Université de Kinshasa : recherche, formation, expertise et impact au service des communautés.'],
+
+            ['key' => 'hero_image', 'label' => 'Image du bandeau (utilisée s’il n’y a aucun slide actif)', 'type' => 'image', 'group' => 'Bandeau', 'default' => 'assets/images/creds/siege-creds.jpg'],
+            ['key' => 'hero_subtitle', 'label' => 'Sur-titre du bandeau', 'type' => 'text', 'group' => 'Bandeau', 'default' => 'Centre de recherche en environnement et développement social — Université de Kinshasa'],
+            ['key' => 'hero_title', 'label' => 'Titre du bandeau', 'type' => 'text', 'group' => 'Bandeau', 'default' => 'La recherche au service de l’environnement, du développement social et des communautés'],
+
+            ['key' => 'intro_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Le CREDS en bref'],
+            ['key' => 'intro_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Une plateforme scientifique universitaire au service de la RDC'],
+            ['key' => 'intro_text', 'label' => 'Texte', 'type' => 'textarea', 'group' => 'Présentation', 'default' => 'Rattaché à l’Université de Kinshasa, le CREDS produit et diffuse des connaissances interdisciplinaires sur l’environnement, le développement social et la durabilité. Il forme les talents, accompagne les politiques publiques et travaille avec les communautés pour des solutions durables.'],
+            ['key' => 'slogan', 'label' => 'Slogan', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Produire des connaissances. Former les talents. Accompagner l’action. Transformer les territoires.'],
+            ['key' => 'intro_image', 'label' => 'Photo', 'type' => 'image', 'group' => 'Présentation', 'default' => 'assets/images/creds/equipe-unikin.jpg'],
+            ['key' => 'intro_badge', 'label' => 'Mention du badge sur la photo', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Programme d’action 2026–2030'],
+            ['key' => 'btn_research', 'label' => 'Bouton recherche', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Découvrir la recherche'],
+            ['key' => 'btn_trainings', 'label' => 'Bouton formations', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Voir les formations'],
+            ['key' => 'btn_publications', 'label' => 'Bouton publications', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Explorer les publications'],
+            ['key' => 'btn_collaborate', 'label' => 'Bouton collaboration', 'type' => 'text', 'group' => 'Présentation', 'default' => 'Collaborer avec le CREDS'],
+
+            ['key' => 'stats_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Chiffres clés', 'default' => 'Le CREDS en mouvement'],
+            ['key' => 'stats_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Chiffres clés', 'default' => 'CREDS en chiffres'],
+            ['key' => 'stats_text', 'label' => 'Texte', 'type' => 'textarea', 'group' => 'Chiffres clés', 'default' => 'Découvrez en un regard les résultats et l’engagement du CREDS.'],
+            ['key' => 'stats_note', 'label' => 'Mention sous les chiffres (année de référence, source)', 'type' => 'text', 'group' => 'Chiffres clés', 'default' => 'Données vérifiées — année de référence : 2026.'],
+
+            ['key' => 'programs_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Programmes', 'default' => 'Portefeuille scientifique'],
+            ['key' => 'programs_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Programmes', 'default' => 'Huit programmes scientifiques'],
+            ['key' => 'programs_text', 'label' => 'Texte', 'type' => 'textarea', 'group' => 'Programmes', 'default' => 'Mis en œuvre par des équipes interdisciplinaires et coordonnés par le Directeur des programmes.'],
+            ['key' => 'programs_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Programmes', 'default' => 'Voir les 8 programmes'],
+
+            ['key' => 'projects_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Projets', 'default' => 'Du problème à l’impact'],
+            ['key' => 'projects_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Projets', 'default' => 'Projets mis en avant'],
+            ['key' => 'projects_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Projets', 'default' => 'Voir tous les projets'],
+
+            ['key' => 'publications_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Publications', 'default' => 'Bibliothèque scientifique'],
+            ['key' => 'publications_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Publications', 'default' => 'Dernières publications'],
+            ['key' => 'publications_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Publications', 'default' => 'Toutes les publications'],
+
+            ['key' => 'events_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Événements', 'default' => 'Agenda scientifique'],
+            ['key' => 'events_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Événements', 'default' => 'Prochains événements'],
+            ['key' => 'events_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Événements', 'default' => 'Voir l’agenda'],
+
+            ['key' => 'news_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Actualités', 'default' => 'Une présence scientifique vivante'],
+            ['key' => 'news_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Actualités', 'default' => 'Actualités'],
+            ['key' => 'news_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Actualités', 'default' => 'Toutes les actualités'],
+
+            ['key' => 'partners_eyebrow', 'label' => 'Étiquette', 'type' => 'text', 'group' => 'Partenaires', 'default' => 'Rayonnement national et international'],
+            ['key' => 'partners_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Partenaires', 'default' => 'Ils travaillent avec le CREDS'],
+
+            ['key' => 'partnership_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Appel à partenariat', 'default' => 'Collaborer avec le CREDS'],
+            ['key' => 'partnership_text', 'label' => 'Texte', 'type' => 'textarea', 'group' => 'Appel à partenariat', 'default' => 'Universités, institutions publiques, ONG, bailleurs ou entreprises : construisons ensemble des projets de recherche, de formation et d’expertise au service des territoires et des communautés.'],
+            ['key' => 'partnership_button', 'label' => 'Bouton principal', 'type' => 'text', 'group' => 'Appel à partenariat', 'default' => 'Devenir partenaire'],
+            ['key' => 'partnership_button_two', 'label' => 'Bouton secondaire', 'type' => 'text', 'group' => 'Appel à partenariat', 'default' => 'Demander une expertise'],
+
+            ['key' => 'newsletter_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Newsletter', 'default' => 'Restez informé'],
+            ['key' => 'newsletter_text', 'label' => 'Texte', 'type' => 'textarea', 'group' => 'Newsletter', 'default' => 'Publications, événements, formations et opportunités du CREDS, directement dans votre boîte mail.'],
+            ['key' => 'newsletter_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Newsletter', 'default' => 'S’abonner'],
+            ['key' => 'newsletter_success', 'label' => 'Message de confirmation', 'type' => 'text', 'group' => 'Newsletter', 'default' => 'Merci ! Votre abonnement est bien enregistré.'],
+            ['key' => 'newsletter_privacy', 'label' => 'Mention de confidentialité', 'type' => 'text', 'group' => 'Newsletter', 'default' => 'Votre adresse sert uniquement à l’envoi de la newsletter. Désabonnement possible à tout moment.'],
+        ],
+    ],
+
+    'mentions-legales' => [
+        'title' => 'Mentions légales',
+        'fields' => [
+            ['key' => 'breadcrumb_label', 'label' => 'Fil d’Ariane (section)', 'type' => 'text', 'group' => 'En-tête', 'default' => 'Informations légales'],
+            ['key' => 'title', 'label' => 'Titre de la page', 'type' => 'text', 'group' => 'En-tête', 'default' => 'Mentions légales'],
+            ['key' => 'subtitle', 'label' => 'Sous-titre', 'type' => 'textarea', 'group' => 'En-tête', 'default' => 'Informations sur l’éditeur, l’hébergement et les conditions d’utilisation du site du CREDS.'],
+
+            ['key' => 'updated_at', 'label' => 'Date de dernière mise à jour', 'type' => 'text', 'group' => 'Contenu', 'default' => '13 décembre 2026'],
+            ['key' => 'intro', 'label' => 'Introduction', 'type' => 'textarea', 'group' => 'Contenu', 'default' => 'Le présent site est le site officiel du Centre de recherche en environnement et développement social (CREDS) de l’Université de Kinshasa. En y naviguant, vous acceptez les conditions décrites ci-dessous.'],
+            [
+                'key' => 'sections', 'label' => 'Rubriques', 'type' => 'repeater', 'group' => 'Contenu',
+                'items' => [
+                    ['key' => 'name', 'label' => 'Titre de la rubrique', 'type' => 'text', 'required' => true],
+                    ['key' => 'text', 'label' => 'Texte (un paragraphe par ligne)', 'type' => 'textarea'],
+                ],
+                'default' => [
+                    ['name' => 'Éditeur du site', 'text' => "Centre de recherche en environnement et développement social (CREDS), centre de recherche rattaché à l’Université de Kinshasa (UNIKIN).\nSiège : Local n°13, Home 8, Plateau des étudiants, Université de Kinshasa, Commune de Lemba, Kinshasa, République démocratique du Congo.\nCourriel : info@creds.cd — Téléphone : +243 822 227 222 / +243 979 727 478."],
+                    ['name' => 'Directeur de la publication', 'text' => 'Le Directeur du Centre, en sa qualité de représentant du CREDS. Les contenus sont préparés par l’Unité de communication et valorisation scientifique et validés par la personne ou l’organe responsable avant publication.'],
+                    ['name' => 'Hébergement', 'text' => "Nom de l’hébergeur : à compléter.\nAdresse : à compléter.\nSite web : à compléter."],
+                    ['name' => 'Conception et réalisation', 'text' => 'À compléter (prestataire chargé de la conception et du développement du site).'],
+                    ['name' => 'Propriété intellectuelle', 'text' => "L’ensemble des contenus du site (textes, photographies, logos, cartes, graphiques, documents) est la propriété du CREDS ou de ses auteurs et partenaires, sauf mention contraire.\nLes publications scientifiques restent soumises aux droits de leurs auteurs et éditeurs. Toute reproduction, totale ou partielle, est autorisée à des fins non commerciales d’enseignement ou de recherche, à condition de citer la source (« CREDS — Université de Kinshasa ») et l’adresse de la page.\nToute autre utilisation nécessite l’accord écrit préalable du CREDS."],
+                    ['name' => 'Logos et marques des partenaires', 'text' => 'Les logos des partenaires ne sont publiés qu’avec leur autorisation, dans le cadre d’une relation institutionnelle vérifiée. Ils restent la propriété de leurs titulaires.'],
+                    ['name' => 'Crédits photographiques', 'text' => 'Photographies : CREDS, sauf mention contraire indiquée sous l’image.'],
+                    ['name' => 'Exactitude des informations', 'text' => "Le CREDS veille à publier des informations vérifiées et indique, pour les données sensibles (composition des organes, chiffres clés, projets, événements), leur date de mise à jour.\nLe CREDS ne saurait toutefois garantir l’absence d’erreur ou d’omission. Toute inexactitude peut être signalée à l’adresse info@creds.cd ; elle sera corrigée dans les meilleurs délais."],
+                    ['name' => 'Liens externes', 'text' => 'Le site peut contenir des liens vers des sites tiers (partenaires, revues, bases de données). Le CREDS n’exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu.'],
+                    ['name' => 'Données personnelles', 'text' => 'Les informations recueillies via les formulaires du site sont traitées conformément à notre politique de confidentialité.'],
+                    ['name' => 'Droit applicable', 'text' => 'Les présentes mentions légales sont soumises au droit de la République démocratique du Congo, ainsi qu’aux textes et règlements de l’Université de Kinshasa.'],
+                ],
+            ],
+
+            ['key' => 'contact_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Pied de page', 'default' => 'Une question sur ces informations ?'],
+            ['key' => 'contact_text', 'label' => 'Texte', 'type' => 'textarea', 'group' => 'Pied de page', 'default' => 'Contactez le secrétariat du CREDS, qui transmettra votre demande au service concerné.'],
+            ['key' => 'contact_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Pied de page', 'default' => 'Nous contacter'],
+        ],
+    ],
+
+    'politique-confidentialite' => [
+        'title' => 'Politique de confidentialité',
+        'fields' => [
+            ['key' => 'breadcrumb_label', 'label' => 'Fil d’Ariane (section)', 'type' => 'text', 'group' => 'En-tête', 'default' => 'Informations légales'],
+            ['key' => 'title', 'label' => 'Titre de la page', 'type' => 'text', 'group' => 'En-tête', 'default' => 'Politique de confidentialité'],
+            ['key' => 'subtitle', 'label' => 'Sous-titre', 'type' => 'textarea', 'group' => 'En-tête', 'default' => 'Comment le CREDS collecte, utilise et protège vos données personnelles.'],
+
+            ['key' => 'updated_at', 'label' => 'Date de dernière mise à jour', 'type' => 'text', 'group' => 'Contenu', 'default' => '13 décembre 2026'],
+            ['key' => 'intro', 'label' => 'Introduction', 'type' => 'textarea', 'group' => 'Contenu', 'default' => 'Le CREDS attache une grande importance à la protection des données personnelles, qui fait partie de son socle d’éthique et d’intégrité scientifique. Cette page explique quelles données sont collectées sur ce site, pourquoi, combien de temps elles sont conservées et comment exercer vos droits.'],
+            [
+                'key' => 'sections', 'label' => 'Rubriques', 'type' => 'repeater', 'group' => 'Contenu',
+                'items' => [
+                    ['key' => 'name', 'label' => 'Titre de la rubrique', 'type' => 'text', 'required' => true],
+                    ['key' => 'text', 'label' => 'Texte (un paragraphe par ligne)', 'type' => 'textarea'],
+                ],
+                'default' => [
+                    ['name' => 'Responsable du traitement', 'text' => "Centre de recherche en environnement et développement social (CREDS), Université de Kinshasa.\nLocal n°13, Home 8, Plateau des étudiants, Commune de Lemba, Kinshasa, RDC — info@creds.cd."],
+                    ['name' => 'Données collectées', 'text' => "Nous ne collectons que les données que vous nous transmettez volontairement via les formulaires du site :\n• Contact et demandes de collaboration (expertise, projet, initiative) : nom, e-mail, téléphone, organisation, message.\n• Newsletter : adresse e-mail et, le cas échéant, nom.\n• Inscriptions aux événements et aux formations : nom, e-mail, téléphone, organisation, message.\n• Candidatures aux opportunités (bourses, stages, postes…) : identité, coordonnées, CV et pièces jointes.\n• Demandes d’adhésion : informations d’identité, parcours et documents justificatifs.\n• Commentaires sur les actualités : nom, e-mail et contenu du commentaire."],
+                    ['name' => 'Finalités', 'text' => "Vos données sont utilisées uniquement pour :\n• répondre à vos messages et traiter vos demandes ;\n• gérer les inscriptions, candidatures et adhésions ;\n• vous envoyer la newsletter si vous y êtes abonné ;\n• modérer les commentaires publiés sur le site ;\n• assurer la sécurité du site (prévention des abus et des envois automatisés).\nElles ne sont jamais vendues ni utilisées à des fins commerciales."],
+                    ['name' => 'Base du traitement', 'text' => 'Le traitement repose sur votre consentement (envoi d’un formulaire, abonnement à la newsletter) et, pour les inscriptions, candidatures et adhésions, sur les démarches que vous engagez auprès du CREDS.'],
+                    ['name' => 'Destinataires', 'text' => "Les données sont accessibles uniquement aux personnes habilitées du CREDS chargées de traiter votre demande (secrétariat, responsables de formation, d’événements ou de programmes, jury de sélection).\nElles peuvent être transmises aux organes compétents de l’Université de Kinshasa lorsque la procédure l’exige. Elles ne sont communiquées à aucun autre tiers sans votre accord, sauf obligation légale."],
+                    ['name' => 'Durée de conservation', 'text' => "• Messages et demandes de collaboration : 3 ans après le dernier échange.\n• Newsletter : jusqu’à votre désabonnement.\n• Inscriptions aux événements et formations : 3 ans après l’activité.\n• Candidatures : 2 ans après la clôture de l’appel, sauf si vous êtes retenu.\n• Adhésions : pendant la durée de l’adhésion, puis 3 ans."],
+                    ['name' => 'Sécurité', 'text' => 'Le CREDS met en œuvre des mesures techniques et organisationnelles adaptées : accès à l’administration réservé aux personnes autorisées et protégé par mot de passe, pièces jointes stockées hors de l’espace public du site, protection des formulaires contre les envois automatisés, sauvegardes régulières.'],
+                    ['name' => 'Cookies', 'text' => "Le site utilise uniquement des cookies techniques indispensables à son fonctionnement : cookie de session et cookie de sécurité des formulaires (protection contre la falsification de requêtes). Ils ne servent à aucun suivi publicitaire et sont supprimés à la fin de votre session ou après une courte durée.\nLa fréquentation du site est mesurée de façon anonyme : seul le nombre de pages vues par jour est enregistré, sans cookie, sans adresse IP ni aucune autre donnée permettant de vous identifier."],
+                    ['name' => 'Vos droits', 'text' => "Vous pouvez à tout moment demander l’accès à vos données, leur rectification ou leur suppression, ou vous opposer à leur utilisation.\nPour la newsletter, un lien de désabonnement figure dans chaque envoi.\nPour exercer vos droits, écrivez à info@creds.cd en précisant l’objet de votre demande. Une réponse vous sera apportée dans un délai raisonnable."],
+                    ['name' => 'Recherche scientifique', 'text' => 'Cette politique concerne les données collectées via le site. Les données recueillies dans le cadre des projets de recherche (enquêtes, entretiens, données de terrain) font l’objet de procédures spécifiques de consentement, d’anonymisation et de protection, conformément aux règles d’éthique de la recherche de l’Université de Kinshasa.'],
+                    ['name' => 'Modification de la politique', 'text' => 'Cette politique peut être mise à jour, notamment en cas d’évolution du site ou de la réglementation. La date de dernière mise à jour figure en haut de la page.'],
+                ],
+            ],
+
+            ['key' => 'contact_title', 'label' => 'Titre', 'type' => 'text', 'group' => 'Pied de page', 'default' => 'Exercer vos droits'],
+            ['key' => 'contact_text', 'label' => 'Texte', 'type' => 'textarea', 'group' => 'Pied de page', 'default' => 'Pour toute question relative à vos données personnelles, contactez le CREDS.'],
+            ['key' => 'contact_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Pied de page', 'default' => 'Nous contacter'],
         ],
     ],
 ];

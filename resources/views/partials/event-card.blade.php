@@ -7,7 +7,7 @@
         @endif
         <div class="ev-date">
             <strong>{{ $event->starts_at->format('d') }}</strong>
-            <span>{{ $event->starts_at->locale('fr')->translatedFormat('M Y') }}</span>
+            <span>{{ $event->starts_at->translatedFormat('M Y') }}</span>
         </div>
     </div>
     <div class="ev-body">
@@ -15,7 +15,7 @@
         <h3><a href="{{ route('events.show', $event->slug) }}">{{ $event->title }}</a></h3>
         <div class="ev-meta">
             <span><i class="ri-time-line"></i>{{ $event->dateRangeLabel() }}@if ($event->timeLabel()) · {{ $event->timeLabel() }}@endif</span>
-            <span><i class="{{ $event->is_online ? 'ri-live-line' : 'ri-map-pin-line' }}"></i>{{ $event->is_online ? 'En ligne' : ($event->location ?: 'Lieu à préciser') }}</span>
+            <span><i class="{{ $event->is_online ? 'ri-live-line' : 'ri-map-pin-line' }}"></i>{{ $event->is_online ? __('En ligne') : ($event->location ?: __('Lieu à préciser')) }}</span>
         </div>
         <p style="margin:0;font-size:15px">{{ $event->summaryText(120) }}</p>
         <div class="ev-actions">

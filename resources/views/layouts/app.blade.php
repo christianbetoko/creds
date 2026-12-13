@@ -5,8 +5,32 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>{{ $title ?? config('app.name') }}</title>
-<meta name="description" content="">
-    @stack('meta')
+    @php
+        // SEO : une page peut pousser ses propres balises (stack « meta »).
+        // Sinon, la description vient du sous-titre de la page (stack « meta-description », via le fil d'Ariane),
+        // et en dernier recours de la description de la page d'accueil.
+        $pageMeta = trim($__env->yieldPushContent('meta'));
+        $pageTitle = $title ?? config('app.name');
+        $fallbackDescription = trim(strip_tags($__env->yieldPushContent('meta-description')))
+            ?: (\App\Models\StaticPage::contentFor('accueil')['meta_description'] ?? '');
+    @endphp
+    {!! $pageMeta !!}
+    @unless (str_contains($pageMeta, 'name="description"'))
+        <meta name="description" content="{{ \Illuminate\Support\Str::limit($fallbackDescription, 160) }}">
+    @endunless
+    @unless (str_contains($pageMeta, 'rel="canonical"'))
+        <link rel="canonical" href="{{ url()->current() }}">
+    @endunless
+    @unless (str_contains($pageMeta, 'property="og:title"'))
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ $pageTitle }}">
+        <meta property="og:description" content="{{ \Illuminate\Support\Str::limit($fallbackDescription, 200) }}">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ asset('creds.png') }}">
+    @endunless
+    <meta property="og:site_name" content="CREDS — Université de Kinshasa">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Place favicon.ico in the root directory -->
     <link rel="shortcut icon" type="image/x-icon" href="{{asset('creds.png')}}">
@@ -24,6 +48,18 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{asset('assets/css/main.css')}}">
 
+        {{-- Données structurées : relie le site aux comptes officiels du CREDS (référencement). --}}
+        @php($siteSocials = \App\Models\SocialLink::forSite())
+        <script type="application/ld+json">{!! json_encode(array_filter([
+            '@'.'context' => 'https://schema.org',
+            '@'.'type' => 'ResearchOrganization',
+            'name' => __('Centre de recherche en environnement et développement social (CREDS)'),
+            'alternateName' => 'CREDS',
+            'url' => url('/'),
+            'logo' => asset('creds.png'),
+            'parentOrganization' => ['@'.'type' => 'CollegeOrUniversity', 'name' => __('Université de Kinshasa')],
+            'sameAs' => $siteSocials->pluck('url')->values()->all() ?: null,
+        ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
         @livewireStyles
     </head>
     <body class="rs-smoother-yes">
@@ -34,8 +70,8 @@
                 <div class="creds-loader__emblem" aria-hidden="true">
                     <img src="{{ asset('creds.png') }}" alt="">
                 </div>
-                <p class="creds-loader__title">Chargement en cours</p>
-                <p class="creds-loader__subtitle">Recherche, formation &amp; expertise</p>
+                <p class="creds-loader__title">{{ __('Chargement en cours') }}</p>
+                <p class="creds-loader__subtitle">{{ __('Recherche, formation & expertise') }}</p>
                 <div class="creds-loader__progress" aria-hidden="true">
                     <span></span>
                 </div>

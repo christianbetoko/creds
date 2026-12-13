@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Faqs;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Faqs\Pages\ManageFaqs;
 use App\Models\Faq;
 use BackedEnum;
@@ -38,7 +39,7 @@ class FaqResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('question')->label('Question')->required()->maxLength(255)->columnSpanFull(),
             Textarea::make('answer')->label('Réponse')->required()->rows(6)->columnSpanFull(),
             Select::make('faq_category_id')->label('Catégorie')
@@ -47,7 +48,7 @@ class FaqResource extends Resource
                 ->helperText('Les catégories se gèrent aussi dans « Catégories de FAQ ».'),
             TextInput::make('sort_order')->label('Ordre')->numeric()->default(0),
             Toggle::make('is_published')->label('Publiée')->default(true),
-        ])->columns(2);
+        ])->columns(2), 'faqs');
     }
 
     public static function table(Table $table): Table

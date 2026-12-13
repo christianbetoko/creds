@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Programs;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Programs\Pages\ManagePrograms;
 use App\Models\Program;
 use BackedEnum;
@@ -38,7 +39,7 @@ class ProgramResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('number')->label('Numéro')->numeric()->required(),
             TextInput::make('title')->label('Titre')->required()->maxLength(255),
             TextInput::make('leader')->label('Responsable')->maxLength(255),
@@ -49,7 +50,7 @@ class ProgramResource extends Resource
             Textarea::make('results')->label('Résultats attendus')->rows(4)->columnSpanFull(),
             FileUpload::make('image')->label('Image')->image()->disk('public')->directory('programs')->imageEditor(),
             Toggle::make('is_published')->label('Publié')->default(true),
-        ])->columns(2);
+        ])->columns(2), 'programs');
     }
 
     public static function table(Table $table): Table

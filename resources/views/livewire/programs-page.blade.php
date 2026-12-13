@@ -25,7 +25,7 @@
                                 @if ($p->summary)<p style="margin:0;font-size:15px">{{ $p->summaryText(200) }}</p>@endif
                                 <div class="ct-meta">
                                     @if ($p->leader)<span><i class="ri-user-star-line"></i> {{ $p->leader }}</span>@endif
-                                    <span><i class="ri-flask-line"></i> {{ $p->projects_count }} projet(s)</span>
+                                    <span><i class="ri-flask-line"></i> {{ __(':count projet(s)', ['count' => $p->projects_count]) }}</span>
                                 </div>
                                 <a class="cp-link" href="{{ route('programs.show', $p->slug) }}">{{ $c['explore_label'] }} <i class="ri-arrow-right-line"></i></a>
                             </article>

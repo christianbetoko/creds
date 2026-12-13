@@ -54,7 +54,7 @@ class TrainingRegistrationForm extends Component
         }
 
         if (! $this->training->canReceiveRegistrations()) {
-            $this->addError('email', 'Les inscriptions sont closes pour cette session.');
+            $this->addError('email', __('Les inscriptions sont closes pour cette session.'));
 
             return;
         }
@@ -62,7 +62,7 @@ class TrainingRegistrationForm extends Component
         $key = 'training-registration:'.request()->ip();
 
         if (RateLimiter::tooManyAttempts($key, 8)) {
-            $this->addError('email', 'Trop de tentatives. Veuillez réessayer dans quelques minutes.');
+            $this->addError('email', __('Trop de tentatives. Veuillez réessayer dans quelques minutes.'));
 
             return;
         }
@@ -70,7 +70,7 @@ class TrainingRegistrationForm extends Component
         RateLimiter::hit($key, 600);
 
         if (TrainingRegistration::where('training_id', $this->training->id)->where('email', $this->email)->exists()) {
-            $this->addError('email', 'Une inscription existe déjà avec cette adresse e-mail.');
+            $this->addError('email', __('Une inscription existe déjà avec cette adresse e-mail.'));
 
             return;
         }
@@ -93,9 +93,9 @@ class TrainingRegistrationForm extends Component
 
         $this->sendSubmissionMails(
             $registration->email,
-            'Inscription reçue - CREDS',
-            'Bonjour '.$registration->name.',',
-            ['Nous avons bien reçu votre inscription à « '.$title.' ».', 'L’équipe du CREDS vous contactera pour la confirmer.'],
+            __('Inscription reçue').' - CREDS',
+            __('Bonjour :name,', ['name' => $registration->name]),
+            [__('Nous avons bien reçu votre inscription à « :title ».', ['title' => $title]), __('L’équipe du CREDS vous contactera pour la confirmer.')],
             'Nouvelle inscription : '.$title,
             'Nouvelle inscription : '.$title,
             array_filter([

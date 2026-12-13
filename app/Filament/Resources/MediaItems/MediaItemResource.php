@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\MediaItems;
 
+use App\Filament\Support\UploadTypes;
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\MediaItems\Pages\ManageMediaItems;
 use App\Models\MediaItem;
 use App\Models\MediaType;
@@ -43,7 +45,7 @@ class MediaItemResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             Select::make('type')
                 ->label('Type')
                 ->options(collect(MediaType::map())->map(fn ($t) => $t[0])->all())
@@ -56,11 +58,11 @@ class MediaItemResource extends Resource
                 ->label('Lien (YouTube, podcast, article…)')
                 ->helperText('Un lien YouTube génère automatiquement la miniature et un lecteur intégré.')
                 ->url()->maxLength(255),
-            FileUpload::make('file')->label('Document (PDF)')->disk('public')->directory('media-files'),
+            FileUpload::make('file')->acceptedFileTypes(UploadTypes::PDF)->label('Document (PDF)')->disk('public')->directory('media-files'),
             FileUpload::make('image')->label('Visuel')->image()->disk('public')->directory('media')->imageEditor(),
             Toggle::make('is_featured')->label('À la une'),
             Toggle::make('is_published')->label('Publié')->default(false),
-        ])->columns(2);
+        ])->columns(2), 'media_items');
     }
 
     public static function table(Table $table): Table

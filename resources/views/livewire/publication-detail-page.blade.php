@@ -4,7 +4,7 @@
         $shareDescription = \Illuminate\Support\Str::limit(trim(strip_tags((string) $publication->abstract)), 200) ?: $publication->title;
         $shareImage = $publication->coverUrl() ?? asset('creds.png');
         $c = [
-            'breadcrumb_label' => 'Publications scientifiques',
+            'breadcrumb_label' => __('Publications scientifiques'),
             'title' => $publication->title,
             'subtitle' => trim(($publication->type?->name ?? '').($publication->year ? ' · '.$publication->year : '')),
         ];
@@ -54,9 +54,16 @@
                     <span class="cp-eyebrow">{{ $publication->type?->name }}</span>
                     <h2 class="cp-title">{{ $publication->title }}</h2>
                     @if ($publication->authors)<p><strong>{{ $publication->authors }}</strong></p>@endif
+                    @if ($publication->members->isNotEmpty())
+                        <p class="small">{{ __('Chercheurs du CREDS :') }}
+                            @foreach ($publication->members as $author)
+                                <a href="{{ $author->profileUrl() }}">{{ $author->name }}</a>@if (! $loop->last), @endif
+                            @endforeach
+                        </p>
+                    @endif
 
                     @if ($publication->abstract)
-                        <h3 class="cp-title" style="font-size:24px">Résumé</h3>
+                        <h3 class="cp-title" style="font-size:24px">{{ __('Résumé') }}</h3>
                         <p style="white-space:pre-line">{{ $publication->abstract }}</p>
                     @endif
 
@@ -67,16 +74,16 @@
                     @endif
 
                     <div class="cp-card cp-card-light mb-30">
-                        <strong class="d-block mb-1">Comment citer</strong>
+                        <strong class="d-block mb-1">{{ __('Comment citer') }}</strong>
                         <span>{{ $publication->citation() }}</span>
                     </div>
 
                     <div>
                         @if ($publication->isReadable())
-                            <button type="button" class="cp-btn cp-btn-primary" @click="doc = '{{ route('publications.read', $publication) }}'"><i class="ri-book-open-line"></i> Lire en ligne</button>
+                            <button type="button" class="cp-btn cp-btn-primary" @click="doc = '{{ route('publications.read', $publication) }}'"><i class="ri-book-open-line"></i> {{ __('Lire en ligne') }}</button>
                         @endif
                         @if ($publication->file || $publication->url)
-                            <a class="cp-btn cp-btn-outline" href="{{ route('publications.download', $publication) }}" @if (! $publication->file) target="_blank" rel="noopener" @endif>{{ $publication->file ? 'Télécharger' : 'Consulter' }}</a>
+                            <a class="cp-btn cp-btn-outline" href="{{ route('publications.download', $publication) }}" @if (! $publication->file) target="_blank" rel="noopener" @endif>{{ $publication->file ? __('Télécharger') : __('Consulter') }}</a>
                         @endif
                     </div>
                 </div>
@@ -86,25 +93,26 @@
                         <ul>
                             @if ($publication->year)<li><i class="ri-calendar-line"></i><span>{{ $publication->year }}</span></li>@endif
                             @if ($publication->source)<li><i class="ri-book-2-line"></i><span>{{ $publication->source }}</span></li>@endif
+                            @if ($publication->program)<li><i class="ri-stack-line"></i><span><a href="{{ route('programs.show', $publication->program->slug) }}">{{ __('Programme :number', ['number' => $publication->program->number]) }} — {{ $publication->program->title }}</a></span></li>@endif
                             @if ($publication->programme)<li><i class="ri-flask-line"></i><span>{{ $publication->programme }}</span></li>@endif
-                            @if ($publication->doi)<li><i class="ri-links-line"></i><span><a href="{{ $publication->doiUrl() }}" target="_blank" rel="noopener">DOI : {{ $publication->doi }}</a></span></li>@endif
+                            @if ($publication->doi)<li><i class="ri-links-line"></i><span><a href="{{ $publication->doiUrl() }}" target="_blank" rel="noopener">{{ __('DOI :') }} {{ $publication->doi }}</a></span></li>@endif
                             @if ($publication->identifier)<li><i class="ri-barcode-line"></i><span>{{ $publication->identifier }}</span></li>@endif
-                            @if ($publication->downloads > 0)<li><i class="ri-download-2-line"></i><span>{{ $publication->downloads }} téléchargement(s)</span></li>@endif
+                            @if ($publication->downloads > 0)<li><i class="ri-download-2-line"></i><span>{{ __(':count téléchargement(s)', ['count' => $publication->downloads]) }}</span></li>@endif
                         </ul>
 
                         <div class="pbd-share">
-                            <strong class="d-block mb-2">Partager</strong>
-                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
-                            <a href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&text={{ urlencode($publication->title) }}" target="_blank" rel="noopener" aria-label="X"><i class="ri-twitter-x-fill"></i></a>
-                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a>
-                            <a href="https://wa.me/?text={{ urlencode($publication->title.' '.$shareUrl) }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a>
+                            <strong class="d-block mb-2">{{ __('Partager') }}</strong>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="{{ __('Facebook') }}"><i class="ri-facebook-fill"></i></a>
+                            <a href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&text={{ urlencode($publication->title) }}" target="_blank" rel="noopener" aria-label="{{ __('X') }}"><i class="ri-twitter-x-fill"></i></a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="{{ __('LinkedIn') }}"><i class="ri-linkedin-fill"></i></a>
+                            <a href="https://wa.me/?text={{ urlencode($publication->title.' '.$shareUrl) }}" target="_blank" rel="noopener" aria-label="{{ __('WhatsApp') }}"><i class="ri-whatsapp-fill"></i></a>
                         </div>
                     </aside>
                 </div>
             </div>
 
             @if ($related->isNotEmpty())
-                <h3 class="cp-title mt-50" style="font-size:24px">Publications liées</h3>
+                <h3 class="cp-title mt-50" style="font-size:24px">{{ __('Publications liées') }}</h3>
                 <div class="row g-3">
                     @foreach ($related as $r)
                         <div class="col-md-4">
@@ -121,8 +129,8 @@
 
     <div class="rs-modal" x-show="doc" x-cloak x-transition @click.self="doc = null">
         <div class="box">
-            <div class="head"><strong>{{ $publication->title }}</strong><button type="button" class="close" @click="doc = null" aria-label="Fermer">&times;</button></div>
-            <template x-if="doc"><iframe :src="doc" title="Lecteur de document"></iframe></template>
+            <div class="head"><strong>{{ $publication->title }}</strong><button type="button" class="close" @click="doc = null" aria-label="{{ __('Fermer') }}">{{ __('×') }}</button></div>
+            <template x-if="doc"><iframe :src="doc" title="{{ __('Lecteur de document') }}"></iframe></template>
         </div>
     </div>
 </main>

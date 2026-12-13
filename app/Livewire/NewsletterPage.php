@@ -37,7 +37,7 @@ class NewsletterPage extends NavigationPage
         $key = 'newsletter:'.request()->ip();
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            $this->addError('email', 'Trop de tentatives. Veuillez réessayer dans quelques minutes.');
+            $this->addError('email', __('Trop de tentatives. Veuillez réessayer dans quelques minutes.'));
 
             return;
         }
@@ -60,11 +60,11 @@ class NewsletterPage extends NavigationPage
 
         try {
             Mail::to($subscriber->email)->send(new SubmissionMail(
-                'Abonnement à la newsletter - CREDS',
-                'Bonjour,',
+                __('Abonnement à la newsletter').' - CREDS',
+                __('Bonjour,'),
                 [
-                    'Votre abonnement à la newsletter du CREDS est bien enregistré.',
-                    'Vous pouvez vous désabonner à tout moment : '.route('newsletter.unsubscribe', $subscriber->unsubscribe_token),
+                    __('Votre abonnement à la newsletter du CREDS est bien enregistré.'),
+                    __('Vous pouvez vous désabonner à tout moment : :url', ['url' => route('newsletter.unsubscribe', $subscriber->unsubscribe_token)]),
                 ],
             ));
         } catch (\Throwable $e) {

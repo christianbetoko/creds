@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class ResourceDocument extends Model
 {
+    use HasTranslations;
+
     /** @return array<string, array{0: string, 1: string}> slug => [libellé, icône] */
     public static function types(): array
     {

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Articles;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\EditArticle;
 use App\Filament\Resources\Articles\Pages\ListArticles;
@@ -30,7 +31,7 @@ class ArticleResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return ArticleForm::configure($schema);
+        return EnglishTranslation::append(ArticleForm::configure($schema), 'articles');
     }
 
     public static function table(Table $table): Table

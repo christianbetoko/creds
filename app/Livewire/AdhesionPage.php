@@ -6,16 +6,15 @@ use App\Mail\MembershipApplicationConfirmationMail;
 use App\Models\MembershipApplication;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use RuntimeException;
 use Throwable;
 
-#[Title('Adhésion - CREDS')]
 class AdhesionPage extends Component
 {
     use WithFileUploads;
@@ -61,6 +60,9 @@ class AdhesionPage extends Component
     public string $email = '';
 
     public string $website = '';
+
+    // Champ piège pour les robots : doit rester vide (« website » est un vrai champ ici).
+    public string $fax = '';
 
     public string $membership_category = '';
 
@@ -151,23 +153,38 @@ class AdhesionPage extends Component
     protected function messages(): array
     {
         return [
-            'organization_name.required_if' => 'Le nom de l’organisation est obligatoire pour une candidature institutionnelle.',
-            'birth_date.before_or_equal' => 'Le candidat doit être âgé d’au moins 18 ans.',
-            'other_expertise.required' => 'Précisez le domaine d’expertise indiqué comme autre.',
-            'documents.identity.required' => 'La photocopie de la pièce d’identité est obligatoire.',
-            'documents.cv.required' => 'Le CV actualisé est obligatoire.',
-            'documents.photos.min' => 'Veuillez joindre au moins une photo passeport.',
-            'documents.photos.max' => 'Vous pouvez joindre au maximum deux photos passeport.',
-            'documents.motivation.required' => 'La lettre de motivation est obligatoire.',
-            'documents.payment_proof.required' => 'La preuve de paiement des frais d’affiliation est obligatoire.',
-            'declaration_accepted.accepted' => 'Vous devez accepter la déclaration pour envoyer votre demande.',
-            'declared_at.before_or_equal' => 'La date de déclaration ne peut pas être dans le futur.',
+            'organization_name.required_if' => __('Le nom de l’organisation est obligatoire pour une candidature institutionnelle.'),
+            'birth_date.before_or_equal' => __('Le candidat doit être âgé d’au moins 18 ans.'),
+            'other_expertise.required' => __('Précisez le domaine d’expertise indiqué comme autre.'),
+            'documents.identity.required' => __('La photocopie de la pièce d’identité est obligatoire.'),
+            'documents.cv.required' => __('Le CV actualisé est obligatoire.'),
+            'documents.photos.min' => __('Veuillez joindre au moins une photo passeport.'),
+            'documents.photos.max' => __('Vous pouvez joindre au maximum deux photos passeport.'),
+            'documents.motivation.required' => __('La lettre de motivation est obligatoire.'),
+            'documents.payment_proof.required' => __('La preuve de paiement des frais d’affiliation est obligatoire.'),
+            'declaration_accepted.accepted' => __('Vous devez accepter la déclaration pour envoyer votre demande.'),
+            'declared_at.before_or_equal' => __('La date de déclaration ne peut pas être dans le futur.'),
         ];
     }
 
     public function submit(): void
     {
+        if ($this->fax !== '') {
+            return;
+        }
+
+        // Chaque demande stocke jusqu'à ~50 Mo de pièces et génère un PDF : on limite les envois.
+        $key = 'membership-application:'.request()->ip();
+
+        if (RateLimiter::tooManyAttempts($key, 3)) {
+            $this->addError('email', __('Trop de tentatives. Veuillez réessayer dans quelques minutes.'));
+
+            return;
+        }
+
         $validated = $this->validate();
+
+        RateLimiter::hit($key, 3600);
         $storedPaths = [];
 
         try {
@@ -218,7 +235,7 @@ class AdhesionPage extends Component
                         $path = $document->store($applicationDirectory, 'local');
 
                         if (! \is_string($path)) {
-                            throw new RuntimeException('Impossible d’enregistrer une pièce jointe.');
+                            throw new RuntimeException(__('Impossible d’enregistrer une pièce jointe.'));
                         }
 
                         $storedPaths[] = $path;
@@ -247,15 +264,15 @@ class AdhesionPage extends Component
         $this->reset();
         $this->declared_at = now()->toDateString();
 
-        LivewireAlert::title('Votre demande d’adhésion a bien été enregistrée et un courriel de confirmation vous a été envoyé.')
+        LivewireAlert::title(__('Votre demande d’adhésion a bien été enregistrée et un courriel de confirmation vous a été envoyé.'))
             ->success()
             ->show();
 
-        session()->flash('success', 'Votre demande d’adhésion a bien été enregistrée et un courriel de confirmation vous a été envoyé.');
+        session()->flash('success', __('Votre demande d’adhésion a bien été enregistrée et un courriel de confirmation vous a été envoyé.'));
     }
 
     public function render()
     {
-        return view('livewire.adhesion-page');
+        return view('livewire.adhesion-page')->title(__('Adhésion').' - CREDS');
     }
 }

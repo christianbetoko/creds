@@ -1,4 +1,10 @@
+@push('meta')
+    <meta name="description" content="{{ $c['meta_description'] }}">
+@endpush
+
 <main>
+    @include('partials.page-styles')
+    @include('partials.catalog-styles')
     <style>
         .slide-cta {
             position: relative;
@@ -108,6 +114,46 @@
                 transition: none;
             }
         }
+
+        /* Accueil : sections ajoutées (cahier des charges, PAGE 05) */
+        .hm-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+        .hm-slogan{font-size:22px;margin-top:22px}
+        .hm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+        .hm-head .cp-title{margin-bottom:6px}
+        .hm-soft{background:#f4f8fb}
+        .hm-note{margin:22px 0 0;font-size:13px;color:var(--rs-text-secondary);font-style:italic}
+        .hm-prog{display:flex;align-items:center;gap:14px;height:100%;padding:18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:500;line-height:1.35;transition:.25s}
+        .hm-prog b{flex:0 0 42px;height:42px;border-radius:50%;background:var(--rs-theme-green-two);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--rs-ff-title);font-size:15px}
+        .hm-prog:hover{background:#fff;color:var(--rs-theme-blue);transform:translateY(-3px)}
+        .cp-band .hm-head p{color:#fff;opacity:.9}
+        .hm-event{display:flex;gap:18px;height:100%;background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:22px;transition:transform .25s,box-shadow .25s}
+        .hm-event:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(7,40,100,.12)}
+        .hm-event-date{flex:0 0 74px;height:80px;border-radius:14px;background:linear-gradient(135deg,var(--rs-theme-blue),var(--rs-theme-cyan));color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.1}
+        .hm-event-date strong{font-size:28px;font-family:var(--rs-ff-title)}
+        .hm-event-date span{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+        .hm-event-body{display:flex;flex-direction:column;gap:8px;flex:1}
+        .hm-event-body h3{font-size:18px;margin:0}
+        .hm-event-body h3 a{color:var(--rs-title-primary)}
+        .hm-event-type{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--rs-theme-green-two)}
+        .hm-event .cp-link{margin-top:auto;padding:4px 0 0;background:none;border:0;justify-content:flex-start}
+        .hm-event .cp-link:hover{background:none;color:var(--rs-theme-green-two)}
+        .hm-partners{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+        .hm-partner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:110px;padding:14px;background:#fff;border:1px solid var(--rs-border-primary);border-radius:14px;text-align:center;transition:.25s}
+        .hm-partner:hover{border-color:var(--rs-theme-green-two);box-shadow:0 12px 26px rgba(0,58,101,.1)}
+        .hm-partner img{max-width:100%;max-height:70px;object-fit:contain;filter:grayscale(1);opacity:.8;transition:.25s}
+        .hm-partner:hover img{filter:none;opacity:1}
+        .hm-partner-initials{width:46px;height:46px;border-radius:50%;background:var(--rs-theme-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+        .hm-partner-name{font-size:13px;color:var(--rs-title-primary);font-weight:600;line-height:1.2}
+        .hm-btn-light{border:2px solid #fff;color:#fff}
+        .hm-btn-light:hover{background:#fff;color:var(--rs-theme-blue)}
+        .hm-nl-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:28px}
+        .hm-nl-box h3{color:#fff;margin-bottom:6px}
+        .hm-nl-form{display:flex;gap:10px;flex-wrap:wrap}
+        .hm-nl-form input[type=email]{flex:1;min-width:200px;border:0;border-radius:50px;padding:14px 20px;color:#000}
+        .hm-nl-hp{position:absolute;left:-9999px;opacity:0}
+        .hm-nl-ok{margin:0;font-weight:600}
+        .hm-nl-err{margin:8px 0 0;color:#ffd6d1;font-size:14px}
+        .hm-nl-privacy{margin:12px 0 0;font-size:13px;opacity:.85}
     </style>
 
         <!-- banner area start -->
@@ -127,15 +173,15 @@
                                                 <span class="rs-banner-subtitle">
                                        {{ $slide->description }}
                                     </span>
-                                                <h1 class="rs-banner-title">
+                                                <{{ $loop->first ? 'h1' : 'h2' }} class="rs-banner-title">
                                                     <span class="banner-title-primary">{{ $slide->name }}</span>
                                                    {{--  <span class="banner-title-secondary">
                                           <img class="rs-banner-shape" src="{{ asset('assets/images/shape/logo-white-two.webp') }}"
                                              alt="image">
                                           School</span> --}}
-                                                </h1>
+                                                </{{ $loop->first ? 'h1' : 'h2' }}>
                                                 <div class="rs-banner-btn">
-                                                    <a class="slide-cta" href="{{ $slide->link }}" aria-label="{{ __('En savoir plus') }}">
+                                                    <a class="slide-cta" href="{{ $slide->link ?: route('presentation') }}" aria-label="{{ __('En savoir plus') }}">
                                                         <span class="slide-cta__label">{{ __('En savoir plus') }}</span>
                                                         <span class="slide-cta__icon" aria-hidden="true">
                                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -151,8 +197,33 @@
                             </div>
                         </div>
                        @endforeach
-                       
-                        @endif
+                       @else
+                        <div class="swiper-slide">
+                            <div class="rs-banner-item-wrapper">
+                                <div class="rs-banner-bg-thumb include-bg" data-background="{{ \App\Models\StaticPage::imageUrl($c['hero_image']) }}"></div>
+                                <div class="rs-banner-wrapper">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-xl-10">
+                                                <span class="rs-banner-subtitle">{{ $c['hero_subtitle'] }}</span>
+                                                <h1 class="rs-banner-title">
+                                                    <span class="banner-title-primary">{{ $c['hero_title'] }}</span>
+                                                </h1>
+                                                <div class="rs-banner-btn">
+                                                    <a class="slide-cta" href="{{ route('presentation') }}">
+                                                        <span class="slide-cta__label">{{ __('En savoir plus') }}</span>
+                                                        <span class="slide-cta__icon" aria-hidden="true">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       @endif
                     </div>
                     <!-- If we need navigation buttons -->
                     <div class="rs-banner-navigation">
@@ -186,8 +257,8 @@
                                     </svg>
                                 </div>
                                 <div class="rs-program-content">
-                                    <h5 class="rs-program-title">Recherche</h5>
-                                    <p class="rs-program-desc">Le CREDS mène des recherches et développe des projets sur les enjeux de l’environnement et du développement social.</p>
+                                    <h5 class="rs-program-title">{{ __('Recherche') }}</h5>
+                                    <p class="rs-program-desc">{{ __('Le CREDS mène des recherches et développe des projets sur les enjeux de l’environnement et du développement social.') }}</p>
                                     <div class="rs-accordion-item">
                                         <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                                             <span class="open-icon">
@@ -211,7 +282,7 @@
                                                     <ul>
                                                         <li>
                                                             <a href="{{ route('navigation.axes-recherche') }}">
-                                                                Axes <span class="arrow-icon">
+                                                                {{ __('Axes') }} <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
                                                          d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z">
@@ -221,7 +292,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.programmes') }}">
-                                                                8 programmes <span class="arrow-icon">
+                                                                {{ __('8 programmes') }} <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
                                                          d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z">
@@ -231,7 +302,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.projets') }}">
-                                                                Projets <span class="arrow-icon">
+                                                                {{ __('Projets') }} <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
                                                          d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z">
@@ -260,8 +331,8 @@
                                     </svg>
                                 </div>
                                 <div class="rs-program-content">
-                                    <h5 class="rs-program-title">Formations</h5>
-                                    <p class="rs-program-desc">Des formations, certificats et activités pédagogiques pour renforcer les compétences et accompagner les parcours.</p>
+                                    <h5 class="rs-program-title">{{ __('Formations') }}</h5>
+                                    <p class="rs-program-desc">{{ __('Des formations, certificats et activités pédagogiques pour renforcer les compétences et accompagner les parcours.') }}</p>
                                     <div class="rs-accordion-item">
                                         <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
                                             <span class="open-icon">
@@ -285,7 +356,7 @@
                                                     <ul>
                                                         <li>
                                                             <a href="{{ route('navigation.formations') }}" class="program-pill-btn">
-                                                                Formations
+                                                                {{ __('Formations') }}
                                                                 <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14"
                                                       width="16" height="16">
@@ -298,7 +369,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.certificats') }}" class="program-pill-btn">
-                                                                Certificats
+                                                                {{ __('Certificats') }}
                                                                 <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14"
                                                       width="16" height="16">
@@ -311,7 +382,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.mentorat') }}" class="program-pill-btn">
-                                                                Mentorat
+                                                                {{ __('Mentorat') }}
                                                                 <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14"
                                                       width="16" height="16">
@@ -353,8 +424,8 @@
                                     <i class="ri-settings-3-line" aria-hidden="true" style="color: black; font-size: 50px; line-height: 1;"></i>
                                 </div>
                                 <div class="rs-program-content">
-                                    <h5 class="rs-program-title">Expertise & Services</h5>
-                                    <p class="rs-program-desc">Des études, audits, évaluations et appuis techniques au service des institutions et des projets.</p>
+                                    <h5 class="rs-program-title">{{ __('Expertise & Services') }}</h5>
+                                    <p class="rs-program-desc">{{ __('Des études, audits, évaluations et appuis techniques au service des institutions et des projets.') }}</p>
                                     <div class="rs-accordion-item">
                                         <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
                                             <span class="open-icon">
@@ -378,7 +449,7 @@
                                                     <ul>
                                                         <li>
                                                             <a href="{{ route('navigation.etudes') }}">
-                                                                Études <span class="arrow-icon">
+                                                                {{ __('Études') }} <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
                                                          d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z">
@@ -388,7 +459,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.audits') }}">
-                                                                Audits <span class="arrow-icon">
+                                                                {{ __('Audits') }} <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
                                                          d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z">
@@ -398,7 +469,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.evaluation') }}">
-                                                                Évaluation <span class="arrow-icon">
+                                                                {{ __('Évaluation') }} <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
                                                          d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z">
@@ -408,7 +479,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.appui-technique') }}">
-                                                                Appui technique <span class="arrow-icon">
+                                                                {{ __('Appui technique') }} <span class="arrow-icon">
                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                       <path
                                                          d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z">
@@ -436,10 +507,10 @@
                                     <i class="ri-community-line" aria-hidden="true" style="color: black; font-size: 50px; line-height: 1;"></i>
                                 </div>
                                 <div class="rs-program-content">
-                                    <h5 class="rs-program-title">Impact</h5>
-                                    <p class="rs-program-desc">Des actions menées avec les communautés pour valoriser les savoirs endogènes et contribuer aux politiques publiques.</p>
+                                    <h5 class="rs-program-title">{{ __('Impact') }}</h5>
+                                    <p class="rs-program-desc">{{ __('Des actions menées avec les communautés pour valoriser les savoirs endogènes et contribuer aux politiques publiques.') }}</p>
                                     <div class="rs-accordion-item">
-                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImpact" aria-expanded="false" aria-controls="collapseImpact" aria-label="Rubriques Impact">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImpact" aria-expanded="false" aria-controls="collapseImpact" aria-label="{{ __('Rubriques Impact') }}">
                                             <span class="open-icon">
                                                 <svg class="e-font-icon-svg e-fas-chevron-down" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M207.029 381.476 12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"></path>
@@ -457,7 +528,7 @@
                                                     <ul>
                                                         <li>
                                                             <a href="{{ route('navigation.recherche-action') }}">
-                                                                Recherche-action <span class="arrow-icon">
+                                                                {{ __('Recherche-action') }} <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
                                                                     </svg>
@@ -466,7 +537,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.savoirs-endogenes') }}">
-                                                                Savoirs endogènes <span class="arrow-icon">
+                                                                {{ __('Savoirs endogènes') }} <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
                                                                     </svg>
@@ -475,7 +546,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.sensibilisation') }}">
-                                                                Sensibilisation <span class="arrow-icon">
+                                                                {{ __('Sensibilisation') }} <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
                                                                     </svg>
@@ -484,7 +555,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.politiques-publiques') }}">
-                                                                Politiques publiques <span class="arrow-icon">
+                                                                {{ __('Politiques publiques') }} <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
                                                                     </svg>
@@ -493,7 +564,7 @@
                                                         </li>
                                                         <li>
                                                             <a href="{{ route('navigation.histoires-impact') }}">
-                                                                Histoires d’impact <span class="arrow-icon">
+                                                                {{ __('Histoires d’impact') }} <span class="arrow-icon">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14">
                                                                         <path d="M11.5908 13.8593H10.5176C10.3122 10.089 12.6466 8.11151 13.8261 7.53333H0V6.37722H13.8261C10.9952 4.82655 10.2975 1.82452 10.5191 0H11.5819C11.1221 4.49988 15.8553 6.37148 17.8797 6.37722V7.52259C12.0065 8.19889 11.3576 12.4215 11.5908 13.8593Z"></path>
                                                                     </svg>
@@ -513,7 +584,38 @@
             </div>
         </section>
         <!-- program area end -->
- <!-- counter area start -->
+
+        <!-- intro area start : le CREDS en 20 secondes (PAGE 05) -->
+        <section class="section-space hm-intro">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6 order-lg-2">
+                        <span class="cp-eyebrow">{{ $c['intro_eyebrow'] }}</span>
+                        <h2 class="cp-title">{{ $c['intro_title'] }}</h2>
+                        <p>{{ $c['intro_text'] }}</p>
+                        <blockquote class="cp-quote hm-slogan">{{ $c['slogan'] }}</blockquote>
+                        <div class="hm-actions">
+                            <a class="cp-btn cp-btn-primary" href="{{ route('navigation.programmes') }}">{{ $c['btn_research'] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                            <a class="cp-btn cp-btn-outline" href="{{ route('navigation.formations') }}">{{ $c['btn_trainings'] }}</a>
+                            <a class="cp-btn cp-btn-outline" href="{{ route('navigation.articles') }}">{{ $c['btn_publications'] }}</a>
+                            <a class="cp-btn cp-btn-outline" href="{{ route('contact') }}">{{ $c['btn_collaborate'] }}</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-lg-1">
+                        <div class="cp-photo">
+                            <img src="{{ \App\Models\StaticPage::imageUrl($c['intro_image']) }}" alt="{{ $c['intro_title'] }}" loading="lazy">
+                            @if ($c['intro_badge'])
+                                <div class="cp-badge"><strong>{{ __('CREDS') }}</strong><span>{{ $c['intro_badge'] }}</span></div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- intro area end -->
+
+        @if ($stats->isNotEmpty())
+        <!-- counter area start -->
         <div class="rs-counter-area section-space-bottom rs-counter-one">
             <div class="container">
                 <div class="row">
@@ -521,42 +623,264 @@
                         <div class="section-title-wrapper section-title-space text-center">
                             <span class="section-subtitle has-theme-green-two is-uppercase justify-content-center">
                                 <i class="bi bi-bar-chart-line" aria-hidden="true" style="font-size: 20px;"></i>
-                                Le CREDS en mouvement
+                                {{ $c['stats_eyebrow'] }}
                             </span>
-                            <h2 class="section-title rs-split-text-enable split-in-left">CREDS en chiffres</h2>
-                            <p class="section-desc">Découvrez en un regard les résultats et l’engagement du CREDS.</p>
+                            <h2 class="section-title rs-split-text-enable split-in-left">{{ $c['stats_title'] }}</h2>
+                            <p class="section-desc">{{ $c['stats_text'] }}</p>
                         </div>
                         <div class="rs-counter-wrapper">
-                            @if ($stats->isNotEmpty())
                             @foreach ($stats as $stat)
-                             <div class="rs-counter-item">
-                                <div class="rs-counter-shape">
-                                    <img src="assets/images/shape/three-line-shape.webp" alt="">
-                                </div>
-                                <div class="rs-counter-icon">
-                                  {{-- <i class="bi bi-briefcase" aria-hidden="true" style="color: var(--rs-theme-green); font-size: 33px; line-height: 1;"></i> --}}
-                               <i class="{{ $stat->icon }}" aria-hidden="true" style="color: var(--rs-theme-green); font-size: 33px; line-height: 1;"></i>
-                                  
-                                </div>
-                                <div class="rs-counter-content">
-                                    <div class="rs-counter-number-wrapper">
-                                        <span class="rs-counter-number odometer" data-count="{{ $stat->number }}">00</span>
-                                        {{-- <span class="prefix">K</span> --}}
+                                <div class="rs-counter-item">
+                                    <div class="rs-counter-shape">
+                                        <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="">
                                     </div>
-                                    <span class="rs-counter-title">{{ $stat->title }}</span>
+                                    <div class="rs-counter-icon">
+                                        <i class="{{ $stat->icon }}" aria-hidden="true" style="color: var(--rs-theme-green); font-size: 33px; line-height: 1;"></i>
+                                    </div>
+                                    <div class="rs-counter-content">
+                                        <div class="rs-counter-number-wrapper">
+                                            <span class="rs-counter-number odometer" data-count="{{ $stat->number }}">00</span>
+                                        </div>
+                                        @if ($stat->link)
+                                            <a class="rs-counter-title" href="{{ $stat->link }}">{{ $stat->title }}</a>
+                                        @else
+                                            <span class="rs-counter-title">{{ $stat->title }}</span>
+                                        @endif
+                                    </div>
                                 </div>
-                            </div>
                             @endforeach
-                           
-                           @endif
                         </div>
+                        @if ($c['stats_note'])
+                            <p class="hm-note text-center">{{ $c['stats_note'] }}</p>
+                        @endif
                     </div>
                 </div>
             </div>
         </div>
         <!-- counter area end -->
+        @endif
 
-       
-        
+        @if ($programs->isNotEmpty())
+        <!-- programmes area start (PAGE 15) -->
+        <section class="section-space cp-band">
+            <div class="container">
+                <div class="hm-head">
+                    <div>
+                        <span class="cp-eyebrow">{{ $c['programs_eyebrow'] }}</span>
+                        <h2 class="cp-title">{{ $c['programs_title'] }}</h2>
+                        <p class="mb-0">{{ $c['programs_text'] }}</p>
+                    </div>
+                    <a class="cp-btn cp-btn-primary" href="{{ route('navigation.programmes') }}">{{ $c['programs_button'] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </div>
+                <div class="row g-3">
+                    @foreach ($programs as $program)
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <a class="hm-prog" href="{{ route('programs.show', $program->slug) }}">
+                                <b>{{ str_pad((string) $program->number, 2, '0', STR_PAD_LEFT) }}</b>
+                                <span>{{ $program->title }}</span>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <!-- programmes area end -->
+        @endif
+
+        @if ($projects->isNotEmpty())
+        <!-- projects area start (PAGE 16) -->
+        <section class="section-space">
+            <div class="container">
+                <div class="hm-head">
+                    <div>
+                        <span class="cp-eyebrow">{{ $c['projects_eyebrow'] }}</span>
+                        <h2 class="cp-title mb-0">{{ $c['projects_title'] }}</h2>
+                    </div>
+                    <a class="cp-btn cp-btn-outline" href="{{ route('navigation.projets') }}">{{ $c['projects_button'] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </div>
+                <div class="row g-4">
+                    @foreach ($projects as $project)
+                        <div class="col-lg-4 col-md-6">
+                            <article class="ct-card">
+                                @if ($project->imageUrl())<img class="ct-thumb" src="{{ $project->imageUrl() }}" alt="{{ $project->title }}" loading="lazy">@endif
+                                <span class="ct-status {{ $project->status === 'completed' ? 'muted' : ($project->status === 'upcoming' ? 'soon' : '') }}">{{ $project->statusLabel() }}</span>
+                                <h3><a href="{{ route('projects.show', $project->slug) }}">{{ $project->title }}</a></h3>
+                                <div class="ct-meta">
+                                    @if ($project->program)<span><i class="ri-stack-line"></i> {{ __('Programme :number', ['number' => $project->program->number]) }}</span>@endif
+                                    @if ($project->location)<span><i class="ri-map-pin-line"></i> {{ $project->location }}</span>@endif
+                                    @if ($project->period())<span><i class="ri-calendar-line"></i> {{ $project->period() }}</span>@endif
+                                </div>
+                                <p style="margin:0;font-size:15px">{{ $project->summaryText(140) }}</p>
+                                <a class="cp-link" href="{{ route('projects.show', $project->slug) }}">{{ __('En savoir plus') }} <i class="ri-arrow-right-line"></i></a>
+                            </article>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <!-- projects area end -->
+        @endif
+
+        @if ($publications->isNotEmpty())
+        <!-- publications area start (PAGE 20) -->
+        <section class="section-space hm-soft">
+            <div class="container">
+                <div class="hm-head">
+                    <div>
+                        <span class="cp-eyebrow">{{ $c['publications_eyebrow'] }}</span>
+                        <h2 class="cp-title mb-0">{{ $c['publications_title'] }}</h2>
+                    </div>
+                    <a class="cp-btn cp-btn-outline" href="{{ route('navigation.articles') }}">{{ $c['publications_button'] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </div>
+                <div class="row g-4">
+                    @foreach ($publications as $item)
+                        <div class="col-lg-4 col-md-6">
+                            <article class="ct-card">
+                                @if ($item->type)<span class="ct-tag">{{ $item->type->name }}</span>@endif
+                                <h3><a href="{{ route('publications.show', $item->slug) }}">{{ $item->title }}</a></h3>
+                                <div class="ct-meta">
+                                    @if ($item->year)<span><i class="ri-calendar-line"></i> {{ $item->year }}</span>@endif
+                                    @if ($item->authors)<span><i class="ri-user-line"></i> {{ \Illuminate\Support\Str::limit($item->authors, 60) }}</span>@endif
+                                </div>
+                                @if ($item->abstract)<p style="margin:0;font-size:15px">{{ \Illuminate\Support\Str::limit(strip_tags($item->abstract), 140) }}</p>@endif
+                                <a class="cp-link" href="{{ route('publications.show', $item->slug) }}">{{ __('Lire la fiche') }} <i class="ri-arrow-right-line"></i></a>
+                            </article>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <!-- publications area end -->
+        @endif
+
+        @if ($events->isNotEmpty())
+        <!-- events area start (PAGE 22) -->
+        <section class="section-space">
+            <div class="container">
+                <div class="hm-head">
+                    <div>
+                        <span class="cp-eyebrow">{{ $c['events_eyebrow'] }}</span>
+                        <h2 class="cp-title mb-0">{{ $c['events_title'] }}</h2>
+                    </div>
+                    <a class="cp-btn cp-btn-outline" href="{{ route('navigation.agenda') }}">{{ $c['events_button'] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </div>
+                <div class="row g-4">
+                    @foreach ($events as $event)
+                        @php($type = $eventTypes[$event->event_type] ?? null)
+                        <div class="col-lg-4 col-md-6">
+                            <article class="hm-event">
+                                <div class="hm-event-date" aria-hidden="true">
+                                    <strong>{{ $event->starts_at->format('d') }}</strong>
+                                    <span>{{ $event->starts_at->translatedFormat('M Y') }}</span>
+                                </div>
+                                <div class="hm-event-body">
+                                    <span class="hm-event-type"><i class="{{ $type->icon ?? 'ri-calendar-event-line' }}"></i> {{ $type->name ?? $event->event_type }}</span>
+                                    <h3><a href="{{ route('events.show', $event->slug) }}">{{ $event->title }}</a></h3>
+                                    <div class="ct-meta">
+                                        <span><i class="ri-time-line"></i> {{ $event->dateRangeLabel() }}@if ($event->timeLabel()) · {{ $event->timeLabel() }}@endif</span>
+                                        <span><i class="{{ $event->is_online ? 'ri-live-line' : 'ri-map-pin-line' }}"></i> {{ $event->is_online ? __('En ligne') : ($event->location ?: __('Lieu à préciser')) }}</span>
+                                    </div>
+                                    @if ($event->registrationOpen())
+                                        <a class="cp-link" href="{{ route('events.show', $event->slug) }}#inscription">{{ __('S’inscrire') }} <i class="ri-arrow-right-line"></i></a>
+                                    @else
+                                        <a class="cp-link" href="{{ route('events.show', $event->slug) }}">{{ __('Détails') }} <i class="ri-arrow-right-line"></i></a>
+                                    @endif
+                                </div>
+                            </article>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <!-- events area end -->
+        @endif
+
+        @if ($articles->isNotEmpty())
+        <!-- news area start (PAGE 29) -->
+        <section class="section-space hm-soft">
+            <div class="container">
+                <div class="hm-head">
+                    <div>
+                        <span class="cp-eyebrow">{{ $c['news_eyebrow'] }}</span>
+                        <h2 class="cp-title mb-0">{{ $c['news_title'] }}</h2>
+                    </div>
+                    <a class="cp-btn cp-btn-outline" href="{{ route('navigation.actualites') }}">{{ $c['news_button'] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </div>
+                <div class="row g-4">
+                    @foreach ($articles as $article)
+                        <div class="col-lg-4 col-md-6">
+                            <article class="ct-card">
+                                @if ($article->imageUrl())<img class="ct-thumb" src="{{ $article->imageUrl() }}" alt="{{ $article->title }}" loading="lazy">@endif
+                                @if ($article->category)<span class="ct-tag">{{ $article->category->name }}</span>@endif
+                                <h3><a href="{{ route('actualites.show', $article->slug) }}">{{ $article->title }}</a></h3>
+                                @if ($article->published_at)
+                                    <div class="ct-meta"><span><i class="ri-calendar-line"></i> {{ $article->published_at->translatedFormat('j F Y') }}</span></div>
+                                @endif
+                                <p style="margin:0;font-size:15px">{{ $article->summary(130) }}</p>
+                                <a class="cp-link" href="{{ route('actualites.show', $article->slug) }}">{{ __('Lire la suite') }} <i class="ri-arrow-right-line"></i></a>
+                            </article>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <!-- news area end -->
+        @endif
+
+        @if ($partners->isNotEmpty())
+        <!-- partners area start (PAGE 27) -->
+        <section class="section-space">
+            <div class="container">
+                <div class="text-center mb-40">
+                    <span class="cp-eyebrow">{{ $c['partners_eyebrow'] }}</span>
+                    <h2 class="cp-title">{{ $c['partners_title'] }}</h2>
+                </div>
+                <div class="hm-partners">
+                    @foreach ($partners as $partner)
+                        @php($label = $partner->name.($partner->acronym ? ' ('.$partner->acronym.')' : ''))
+                        @if ($partner->website)
+                            <a class="hm-partner" href="{{ $partner->website }}" target="_blank" rel="noopener noreferrer" title="{{ $label }}">
+                        @else
+                            <div class="hm-partner" title="{{ $label }}">
+                        @endif
+                            @if ($partner->logoUrl())
+                                <img src="{{ $partner->logoUrl() }}" alt="{{ $label }}" loading="lazy">
+                            @else
+                                <span class="hm-partner-initials" aria-hidden="true">{{ $partner->initials() }}</span>
+                                <span class="hm-partner-name">{{ $partner->acronym ?: $partner->name }}</span>
+                            @endif
+                        @if ($partner->website)</a>@else</div>@endif
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <!-- partners area end -->
+        @endif
+
+        <!-- partnership + newsletter area start -->
+        <section class="section-space-bottom">
+            <div class="container">
+                <div class="cp-cta">
+                    <div class="row g-5 align-items-center">
+                        <div class="col-lg-6">
+                            <h2 class="mb-2">{{ $c['partnership_title'] }}</h2>
+                            <p>{{ $c['partnership_text'] }}</p>
+                            <div class="hm-actions">
+                                <a class="cp-btn cp-btn-primary" href="{{ route('universites') }}#formulaire">{{ $c['partnership_button'] }} <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                                <a class="cp-btn hm-btn-light" href="{{ route('navigation.etudes') }}#formulaire">{{ $c['partnership_button_two'] }}</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="hm-nl-box">
+                                <h3>{{ $c['newsletter_title'] }}</h3>
+                                <p>{{ $c['newsletter_text'] }}</p>
+                                <livewire:newsletter-signup :button="$c['newsletter_button']" :success="$c['newsletter_success']" :privacy="$c['newsletter_privacy']" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- partnership + newsletter area end -->
 
     </main>

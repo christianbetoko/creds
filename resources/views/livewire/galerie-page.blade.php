@@ -54,7 +54,7 @@
                                     <div class="gl-cap">
                                         <h3>{{ $a->title }}</h3>
                                         <span>
-                                            @if ($a->album_date){{ $a->album_date->locale('fr')->translatedFormat('F Y') }} · @endif
+                                            @if ($a->album_date){{ $a->album_date->translatedFormat('F Y') }} · @endif
                                             {{ count($a->photos ?? []) }} photo(s)@if (count($a->videos ?? [])) · {{ count($a->videos) }} vidéo(s)@endif
                                         </span>
                                     </div>
@@ -66,7 +66,7 @@
             @else
                 <button type="button" class="gl-back" wire:click="$set('album','')"><i class="ri-arrow-left-line"></i> {{ $c['all_albums'] }}</button>
                 <h2 class="cp-title">{{ $current->title }}</h2>
-                @if ($current->album_date)<p class="small">{{ $current->album_date->locale('fr')->translatedFormat('j F Y') }}</p>@endif
+                @if ($current->album_date)<p class="small">{{ $current->album_date->translatedFormat('j F Y') }}</p>@endif
                 @if ($current->description)<p>{{ $current->description }}</p>@endif
 
                 @if ($current->photos)
@@ -86,11 +86,11 @@
                             @php($yt = \App\Models\GalleryAlbum::youtubeId($v['url'] ?? null))
                             <div class="col-md-6">
                                 @if ($yt)
-                                    <button type="button" class="gl-vid" @click="video = '{{ $yt }}'" aria-label="{{ $v['title'] ?? 'Vidéo' }}">
+                                    <button type="button" class="gl-vid" @click="video = '{{ $yt }}'" aria-label="{{ $v['title'] ?? __('Vidéo') }}">
                                         <img src="https://img.youtube.com/vi/{{ $yt }}/hqdefault.jpg" alt="" loading="lazy"><i class="ri-play-circle-fill"></i>
                                     </button>
                                 @else
-                                    <a class="cp-btn cp-btn-outline" href="{{ $v['url'] ?? '#' }}" target="_blank" rel="noopener">{{ $v['title'] ?? 'Voir la vidéo' }}</a>
+                                    <a class="cp-btn cp-btn-outline" href="{{ $v['url'] ?? '#' }}" target="_blank" rel="noopener">{{ $v['title'] ?? __('Voir la vidéo') }}</a>
                                 @endif
                                 @if (! empty($v['title']))<p class="mt-2 mb-0">{{ $v['title'] }}</p>@endif
                             </div>
@@ -112,10 +112,10 @@
     </section>
 
     <div class="gl-lb" x-show="i !== null" x-cloak x-transition @click.self="i = null">
-        <button type="button" class="x" @click="i = null" aria-label="Fermer">&times;</button>
-        <button type="button" class="p" @click="i = (i - 1 + photos.length) % photos.length" aria-label="Précédente">&lsaquo;</button>
+        <button type="button" class="x" @click="i = null" aria-label="{{ __('Fermer') }}">{{ __('×') }}</button>
+        <button type="button" class="p" @click="i = (i - 1 + photos.length) % photos.length" aria-label="{{ __('Précédente') }}">{{ __('‹') }}</button>
         <img :src="photos[i]" alt="">
-        <button type="button" class="n" @click="i = (i + 1) % photos.length" aria-label="Suivante">&rsaquo;</button>
+        <button type="button" class="n" @click="i = (i + 1) % photos.length" aria-label="{{ __('Suivante') }}">{{ __('›') }}</button>
         <span class="count" x-text="(i + 1) + ' / ' + photos.length"></span>
     </div>
 

@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Str;
 
 class TeamMember extends Model
 {
+    use HasTranslations;
+
     public const SOCIALS = [
         'linkedin' => ['LinkedIn', 'ri-linkedin-fill'],
         'facebook' => ['Facebook', 'ri-facebook-fill'],
@@ -17,7 +22,7 @@ class TeamMember extends Model
     ];
 
     protected $fillable = [
-        'name', 'group', 'role', 'grade', 'institution', 'expertise', 'bio', 'photo',
+        'name', 'slug', 'group', 'role', 'grade', 'institution', 'expertise', 'qualification', 'bio', 'photo',
         'email', 'phone', 'linkedin', 'facebook', 'twitter', 'orcid', 'google_scholar',
         'researchgate', 'sort_order', 'is_active',
     ];
@@ -26,6 +31,42 @@ class TeamMember extends Model
         'is_active' => 'boolean',
         'sort_order' => 'integer',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (TeamMember $member) {
+            if (! $member->slug) {
+                $base = Str::slug($member->name) ?: 'membre';
+                $slug = $base;
+                $i = 2;
+                while (static::where('slug', $slug)->where('id', '!=', $member->id ?? 0)->exists()) {
+                    $slug = $base.'-'.$i++;
+                }
+                $member->slug = $slug;
+            }
+        });
+    }
+
+    public function programs(): BelongsToMany
+    {
+        return $this->belongsToMany(Program::class);
+    }
+
+    public function projects(): BelongsToMany
+    {
+        return $this->belongsToMany(Project::class);
+    }
+
+    public function publications(): BelongsToMany
+    {
+        return $this->belongsToMany(Publication::class);
+    }
+
+    /** Fiche individuelle publique (PAGES 12, 35 et 36). */
+    public function profileUrl(): string
+    {
+        return $this->slug ? route('researchers.show', $this->slug) : route('equipe');
+    }
 
     public function scopeActive(Builder $query): Builder
     {
@@ -52,7 +93,7 @@ class TeamMember extends Model
 
         foreach (self::SOCIALS as $field => [$label, $icon]) {
             if (filled($this->{$field})) {
-                $links[] = ['label' => $label, 'icon' => $icon, 'url' => $this->{$field}];
+                $links[] = ['label' => __($label), 'icon' => $icon, 'url' => $this->{$field}];
             }
         }
 

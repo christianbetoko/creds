@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\TeamGroups;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\TeamGroups\Pages\ManageTeamGroups;
 use App\Filament\Resources\TeamGroups\Schemas\TeamGroupForm;
 use App\Filament\Resources\TeamGroups\Tables\TeamGroupsTable;
@@ -30,7 +31,7 @@ class TeamGroupResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return TeamGroupForm::configure($schema);
+        return EnglishTranslation::append(TeamGroupForm::configure($schema), 'team_groups');
     }
 
     public static function table(Table $table): Table

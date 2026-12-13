@@ -32,18 +32,18 @@
                             <nav>
                                 <ul>
                                     <li class="rs-breadcumb-item">
-                                        <a href="{{ route('home') }}">Accueil</a>
+                                        <a href="{{ route('home') }}">{{ __('Accueil') }}</a>
                                         <span class="rs-breadcrumb-icon">
                                             <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z"></path></svg>
                                         </span>
                                     </li>
                                     <li class="rs-breadcumb-item">
-                                        <a href="{{ route('navigation.actualites') }}">Actualités &amp; Médias</a>
+                                        <a href="{{ route('navigation.actualites') }}">{{ __('Actualités & Médias') }}</a>
                                         <span class="rs-breadcrumb-icon">
                                             <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z"></path></svg>
                                         </span>
                                     </li>
-                                    <li class="rs-breadcumb-item">{{ $article->category?->name ?? 'Actualité' }}</li>
+                                    <li class="rs-breadcumb-item">{{ $article->category?->name ?? __('Actualité') }}</li>
                                 </ul>
                             </nav>
                         </div>
@@ -73,7 +73,7 @@
                                 <span class="rs-postbox-meta-item"><i class="ri-user-3-line"></i>{{ $article->author }}</span>
                             @endif
                             @if ($article->published_at)
-                                <span class="rs-postbox-meta-item"><i class="ri-calendar-line"></i>{{ $article->published_at->locale('fr')->translatedFormat('j F Y') }}</span>
+                                <span class="rs-postbox-meta-item"><i class="ri-calendar-line"></i>{{ $article->published_at->translatedFormat('j F Y') }}</span>
                             @endif
                             @if ($article->category)
                                 <span class="rs-postbox-meta-item"><i class="ri-price-tag-3-line"></i>{{ $article->category->name }}</span>
@@ -89,36 +89,36 @@
 
                             @if ($article->video_url)
                                 <p class="mt-30">
-                                    <a class="rs-btn has-icon has-text is-text-blue" href="{{ $article->video_url }}" target="_blank" rel="noopener noreferrer">Voir la vidéo / écouter le podcast</a>
+                                    <a class="rs-btn has-icon has-text is-text-blue" href="{{ $article->video_url }}" target="_blank" rel="noopener noreferrer">{{ __('Voir la vidéo / écouter le podcast') }}</a>
                                 </p>
                             @endif
 
                             <div class="rs-postbox-details-social">
                             @if ($article->category)
                                 <div class="rs-postbox-details-tags tagcloud">
-                                    <span>Rubrique :</span>
+                                    <span>{{ __('Rubrique :') }}</span>
                                     <a href="{{ route('navigation.actualites', ['category' => $article->category->slug]) }}">{{ $article->category->name }}</a>
                                 </div>
                             @endif
                             </div>
 
                             <div class="rs-postbox-details-share mt-30" x-data="{ copied: false }">
-                                <strong class="me-2">Partager l’actualité :</strong>
-                                <a class="rs-btn has-text is-text-blue me-2" href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener noreferrer">Facebook</a>
-                                <a class="rs-btn has-text is-text-blue me-2" href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&amp;text={{ urlencode($shareTitle) }}" target="_blank" rel="noopener noreferrer">X</a>
-                                <a class="rs-btn has-text is-text-blue me-2" href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($shareUrl) }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                                <a class="rs-btn has-text is-text-blue me-2" href="https://wa.me/?text={{ urlencode($shareTitle.' '.$shareUrl) }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                                <a class="rs-btn has-text is-text-blue me-2" href="mailto:?subject={{ rawurlencode($shareTitle) }}&amp;body={{ rawurlencode($shareDescription."\n\n".$shareUrl) }}">E-mail</a>
+                                <strong class="me-2">{{ __('Partager l’actualité :') }}</strong>
+                                <a class="rs-btn has-text is-text-blue me-2" href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener noreferrer">{{ __('Facebook') }}</a>
+                                <a class="rs-btn has-text is-text-blue me-2" href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&amp;text={{ urlencode($shareTitle) }}" target="_blank" rel="noopener noreferrer">{{ __('X') }}</a>
+                                <a class="rs-btn has-text is-text-blue me-2" href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($shareUrl) }}" target="_blank" rel="noopener noreferrer">{{ __('LinkedIn') }}</a>
+                                <a class="rs-btn has-text is-text-blue me-2" href="https://wa.me/?text={{ urlencode($shareTitle.' '.$shareUrl) }}" target="_blank" rel="noopener noreferrer">{{ __('WhatsApp') }}</a>
+                                <a class="rs-btn has-text is-text-blue me-2" href="mailto:?subject={{ rawurlencode($shareTitle) }}&amp;body={{ rawurlencode($shareDescription."\n\n".$shareUrl) }}">{{ __('E-mail') }}</a>
                                 <button type="button" class="rs-btn has-text is-text-blue" style="border:0;background:none"
                                     x-on:click="navigator.clipboard.writeText(@js($shareUrl)).then(() => { copied = true; setTimeout(() => copied = false, 2000) })">
-                                    <span x-show="!copied">Copier le lien</span>
-                                    <span x-show="copied" x-cloak>Lien copié ✓</span>
+                                    <span x-show="!copied">{{ __('Copier le lien') }}</span>
+                                    <span x-show="copied" x-cloak>{{ __('Lien copié ✓') }}</span>
                                 </button>
                             </div>
 
                             <livewire:actualite-comments :article="$article" :key="'comments-'.$article->id" />
 
-                            <p class="mt-30"><a href="{{ route('navigation.actualites') }}">← Voir toutes les actualités</a></p>
+                            <p class="mt-30"><a href="{{ route('navigation.actualites') }}">{{ __('← Voir toutes les actualités') }}</a></p>
                         </div>
                     </div>
                 </div>

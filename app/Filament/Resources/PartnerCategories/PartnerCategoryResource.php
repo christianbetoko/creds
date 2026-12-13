@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\PartnerCategories;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\PartnerCategories\Pages\ManagePartnerCategories;
 use App\Filament\Resources\PartnerCategories\Schemas\PartnerCategoryForm;
 use App\Filament\Resources\PartnerCategories\Tables\PartnerCategoriesTable;
@@ -36,7 +37,7 @@ class PartnerCategoryResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return PartnerCategoryForm::configure($schema);
+        return EnglishTranslation::append(PartnerCategoryForm::configure($schema), 'partner_categories');
     }
 
     public static function table(Table $table): Table

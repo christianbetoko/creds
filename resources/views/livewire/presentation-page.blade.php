@@ -8,7 +8,7 @@
                             <nav>
                                 <ul>
                                     <li class="rs-breadcumb-item">
-                                        <a href="{{ route('home') }}">Accueil</a>
+                                        <a href="{{ route('home') }}">{{ __('Accueil') }}</a>
                                         <span class="rs-breadcrumb-icon">
                                             <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34zm192-34l-136-136c-9.4-9.4-24.6-9.4-33.9 0l-22.6 22.6c-9.4 9.4-9.4 24.6 0 33.9l96.4 96.4-96.4 96.4c-9.4 9.4-9.4 24.6 0 33.9l22.6 22.6c9.4 9.4 24.6 9.4 33.9 0l136-136c9.4-9.2 9.4-24.4 0-33.8z"></path></svg>
                                         </span>
@@ -39,7 +39,7 @@
                         <img src="{{ $identityImage }}" alt="{{ $entreprise?->name ?: 'CREDS' }}" loading="lazy">
                         <div class="cp-badge">
                             @if ($entreprise && filled($entreprise->logo))
-                                <img src="{{ asset('storage/'.$entreprise->logo) }}" alt="Logo du CREDS" style="height:44px;width:auto;box-shadow:none;border-radius:0;margin-bottom:8px;filter:brightness(0) invert(1)" loading="lazy">
+                                <img src="{{ asset('storage/'.$entreprise->logo) }}" alt="{{ __('Logo du CREDS') }}" style="height:44px;width:auto;box-shadow:none;border-radius:0;margin-bottom:8px;filter:brightness(0) invert(1)" loading="lazy">
                             @else
                                 <strong>{{ $entreprise?->sigle ?: 'CREDS' }}</strong>
                             @endif
@@ -50,8 +50,8 @@
 
                 <div class="col-lg-6">
                     <span class="cp-eyebrow">{{ $c['identity_eyebrow'] }}</span>
-                    <h2 class="cp-title mb-3">{{ $entreprise?->name ?: 'Centre de Recherche en Environnement et Développement Social' }}</h2>
-                    <p class="mb-2"><strong>Acronyme :</strong> {{ $entreprise?->sigle ?: 'CREDS' }}</p>
+                    <h2 class="cp-title mb-3">{{ $entreprise?->name ?: __('Centre de Recherche en Environnement et Développement Social') }}</h2>
+                    <p class="mb-2"><strong>{{ __('Acronyme :') }}</strong> {{ $entreprise?->sigle ?: 'CREDS' }}</p>
                     <p>{{ $c['intro'] }}</p>
 
                     <div class="row g-3 mt-1">
@@ -59,7 +59,7 @@
                             <div class="col-sm-6">
                                 <div class="cp-info">
                                     <span class="cp-icon"><i class="ri-map-pin-2-line"></i></span>
-                                    <div><h3>Adresse</h3><p>{{ $entreprise->address }}</p></div>
+                                    <div><h3>{{ __('Adresse') }}</h3><p>{{ $entreprise->address }}</p></div>
                                 </div>
                             </div>
                         @endif
@@ -67,7 +67,7 @@
                             <div class="col-sm-6">
                                 <div class="cp-info">
                                     <span class="cp-icon"><i class="ri-phone-line"></i></span>
-                                    <div><h3>Téléphone</h3><p><a href="tel:{{ $entreprise->phone }}">{{ $entreprise->phone }}</a></p></div>
+                                    <div><h3>{{ __('Téléphone') }}</h3><p><a href="tel:{{ $entreprise->phone }}">{{ $entreprise->phone }}</a></p></div>
                                 </div>
                             </div>
                         @endif
@@ -75,7 +75,7 @@
                             <div class="col-sm-6">
                                 <div class="cp-info">
                                     <span class="cp-icon"><i class="ri-mail-line"></i></span>
-                                    <div><h3>Courriel</h3><p><a href="mailto:{{ $entreprise->email }}">{{ $entreprise->email }}</a></p></div>
+                                    <div><h3>{{ __('Courriel') }}</h3><p><a href="mailto:{{ $entreprise->email }}">{{ $entreprise->email }}</a></p></div>
                                 </div>
                             </div>
                         @endif
@@ -83,14 +83,14 @@
                             <div class="col-sm-6">
                                 <div class="cp-info">
                                     <span class="cp-icon"><i class="ri-compass-3-line"></i></span>
-                                    <div><h3>Coordonnées</h3><p>{{ $entreprise->latitude }}, {{ $entreprise->longitude }}</p></div>
+                                    <div><h3>{{ __('Coordonnées') }}</h3><p>{{ $entreprise->latitude }}, {{ $entreprise->longitude }}</p></div>
                                 </div>
                             </div>
                         @endif
                     </div>
 
                     @unless ($entreprise)
-                        <p class="text-muted mt-3">Les informations de présentation ne sont pas encore renseignées.</p>
+                        <p class="text-muted mt-3">{{ __('Les informations de présentation ne sont pas encore renseignées.') }}</p>
                     @endunless
 
                     <div class="mt-4 d-flex flex-wrap gap-3">
@@ -185,7 +185,7 @@
                     </div>
                     <div class="col-lg-8">
                         <div class="row g-3">
-                            @foreach ([['navigation.chercheurs', 'Chercheurs', 'ri-user-search-line'], ['navigation.projets', 'Projets', 'ri-flask-line'], ['navigation.articles', 'Publications', 'ri-book-open-line'], ['navigation.formations', 'Formations', 'ri-graduation-cap-line'], ['universites', 'Partenaires', 'ri-community-line'], ['contact', 'Contact', 'ri-mail-send-line']] as [$r, $label, $icon])
+                            @foreach ([['navigation.chercheurs', __('Chercheurs'), 'ri-user-search-line'], ['navigation.projets', __('Projets'), 'ri-flask-line'], ['navigation.articles', __('Publications'), 'ri-book-open-line'], ['navigation.formations', __('Formations'), 'ri-graduation-cap-line'], ['universites', __('Partenaires'), 'ri-community-line'], ['contact', __('Contact'), 'ri-mail-send-line']] as [$r, $label, $icon])
                                 <div class="col-6 col-md-4">
                                     <a class="cp-link" href="{{ route($r) }}"><span><i class="{{ $icon }}"></i> {{ $label }}</span><i class="ri-arrow-right-line"></i></a>
                                 </div>

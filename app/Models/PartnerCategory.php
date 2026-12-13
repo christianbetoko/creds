@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PartnerCategory extends Model
 {
+    use HasTranslations;
+
     protected $fillable = ['name', 'slug', 'description', 'sort_order', 'is_active'];
 
     protected $casts = [

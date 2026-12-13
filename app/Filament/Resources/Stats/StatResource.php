@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Stats;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Stats\Pages\CreateStat;
 use App\Filament\Resources\Stats\Pages\EditStat;
 use App\Filament\Resources\Stats\Pages\ListStats;
@@ -32,7 +33,7 @@ class StatResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             Section::make('Détails de la statistique')
                 ->schema([
                     Forms\Components\TextInput::make('title')
@@ -61,7 +62,7 @@ class StatResource extends Resource
                         ->required(),
                 ])
                 ->columns(2),
-        ]);
+        ]), 'stats');
     }
 
     public static function table(Table $table): Table

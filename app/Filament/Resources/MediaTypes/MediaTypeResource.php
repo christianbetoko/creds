@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\MediaTypes;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\MediaTypes\Pages\ManageMediaTypes;
 use App\Models\MediaType;
 use BackedEnum;
@@ -37,7 +38,7 @@ class MediaTypeResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('name')->label('Nom')->required()->maxLength(100),
             TextInput::make('slug')->label('Identifiant')->required()->maxLength(100)
                 ->unique(ignoreRecord: true)->alphaDash()
@@ -47,7 +48,7 @@ class MediaTypeResource extends Resource
                 ->helperText('Ex. ri-movie-line, ri-mic-line. Voir remixicon.com.'),
             TextInput::make('sort_order')->label('Ordre')->numeric()->default(0),
             Toggle::make('is_active')->label('Actif (filtre affiché sur le site)')->default(true),
-        ])->columns(2);
+        ])->columns(2), 'media_types');
     }
 
     public static function table(Table $table): Table

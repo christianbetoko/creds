@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class MediaItem extends Model
 {
+    use HasTranslations;
+
     protected $fillable = [
         'type', 'title', 'summary', 'source', 'url', 'file', 'image',
         'published_at', 'is_featured', 'is_published',

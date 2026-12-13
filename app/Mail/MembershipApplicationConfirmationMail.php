@@ -21,7 +21,7 @@ class MembershipApplicationConfirmationMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Confirmation de votre demande d’adhésion - CREDS');
+        return new Envelope(subject: __('Confirmation de votre demande d’adhésion').' - CREDS');
     }
 
     public function content(): Content
@@ -61,10 +61,10 @@ class MembershipApplicationConfirmationMail extends Mailable
 
         return Pdf::loadView('emails.membership-application-confirmation-pdf', [
             'application' => $this->application,
-            'candidateTypeLabel' => MembershipApplication::CANDIDATE_TYPES[$candidateType] ?? $candidateType,
-            'membershipCategoryLabel' => MembershipApplication::MEMBERSHIP_CATEGORIES[$membershipCategory] ?? $membershipCategory,
+            'candidateTypeLabel' => __(MembershipApplication::CANDIDATE_TYPES[$candidateType] ?? (string) $candidateType),
+            'membershipCategoryLabel' => __(MembershipApplication::MEMBERSHIP_CATEGORIES[$membershipCategory] ?? (string) $membershipCategory),
             'expertiseAreaLabels' => array_map(
-                static fn (string $area): string => MembershipApplication::EXPERTISE_AREAS[$area] ?? $area,
+                static fn (string $area): string => __(MembershipApplication::EXPERTISE_AREAS[$area] ?? $area),
                 \is_array($expertiseAreas) ? $expertiseAreas : [],
             ),
             'createdAt' => $createdAt instanceof DateTimeInterface ? $createdAt->format('d/m/Y à H:i') : null,

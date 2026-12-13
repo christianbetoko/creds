@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Partners;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Partners\Pages\ManagePartners;
 use App\Filament\Resources\Partners\Schemas\PartnerForm;
 use App\Filament\Resources\Partners\Tables\PartnersTable;
@@ -30,7 +31,7 @@ class PartnerResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return PartnerForm::configure($schema);
+        return EnglishTranslation::append(PartnerForm::configure($schema), 'partners');
     }
 
     public static function table(Table $table): Table

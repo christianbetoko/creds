@@ -51,7 +51,7 @@ class EventRegistrationForm extends Component
         }
 
         if (! $this->event->registrationOpen() || $this->event->isFull()) {
-            $this->addError('email', 'Les inscriptions sont closes pour cet événement.');
+            $this->addError('email', __('Les inscriptions sont closes pour cet événement.'));
 
             return;
         }
@@ -59,7 +59,7 @@ class EventRegistrationForm extends Component
         $key = 'event-registration:'.request()->ip();
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            $this->addError('email', 'Trop de tentatives. Veuillez réessayer dans quelques minutes.');
+            $this->addError('email', __('Trop de tentatives. Veuillez réessayer dans quelques minutes.'));
 
             return;
         }
@@ -69,7 +69,7 @@ class EventRegistrationForm extends Component
         $exists = EventRegistration::where('event_id', $this->event->id)->where('email', $this->email)->exists();
 
         if ($exists) {
-            $this->addError('email', 'Cette adresse e-mail est déjà inscrite à cet événement.');
+            $this->addError('email', __('Cette adresse e-mail est déjà inscrite à cet événement.'));
 
             return;
         }
@@ -89,18 +89,18 @@ class EventRegistrationForm extends Component
 
         $title = $this->event->title;
         $when = $this->event->dateRangeLabel().($this->event->timeLabel() ? ', '.$this->event->timeLabel() : '');
-        $where = $this->event->is_online ? 'En ligne' : (string) $this->event->location;
+        $where = $this->event->is_online ? __('En ligne') : (string) $this->event->location;
 
         $this->sendSubmissionMails(
             $registration->email,
-            'Inscription reçue - CREDS',
-            'Bonjour '.$registration->name.',',
+            __('Inscription reçue').' - CREDS',
+            __('Bonjour :name,', ['name' => $registration->name]),
             array_filter([
-                'Nous avons bien reçu votre inscription à « '.$title.' ».',
-                'Date : '.$when,
-                $where !== '' ? 'Lieu : '.$where : null,
-                'L’équipe du CREDS vous contactera pour la confirmer.',
-                'Détails : '.route('events.show', $this->event->slug),
+                __('Nous avons bien reçu votre inscription à « :title ».', ['title' => $title]),
+                __('Date : :date', ['date' => $when]),
+                $where !== '' ? __('Lieu : :place', ['place' => $where]) : null,
+                __('L’équipe du CREDS vous contactera pour la confirmer.'),
+                __('Détails : :url', ['url' => route('events.show', $this->event->slug)]),
             ]),
             'Nouvelle inscription : '.$title,
             'Nouvelle inscription : '.$title,

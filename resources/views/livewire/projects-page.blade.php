@@ -15,15 +15,15 @@
 
             <div class="ct-bar gap-2 flex-wrap">
                 <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ $c['search_placeholder'] }}" aria-label="{{ $c['search_placeholder'] }}">
-                <select wire:model.live="program" class="ct-bar-select form-select" style="max-width:260px;border-radius:999px" aria-label="Programme">
-                    <option value="">Tous les programmes</option>
+                <select wire:model.live="program" class="ct-bar-select form-select" style="max-width:260px;border-radius:999px" aria-label="{{ __('Programme') }}">
+                    <option value="">{{ __('Tous les programmes') }}</option>
                     @foreach ($programs as $pr)<option value="{{ $pr->id }}">{{ $pr->title }}</option>@endforeach
                 </select>
             </div>
             <div class="ct-nav">
                 <button type="button" wire:click="$set('status','')" class="{{ $status === '' ? 'active' : '' }}">{{ $c['filter_all'] }}</button>
                 @foreach (\App\Models\Project::STATUSES as $key => $label)
-                    <button type="button" wire:click="$set('status','{{ $key }}')" class="{{ $status === $key ? 'active' : '' }}">{{ $label }}</button>
+                    <button type="button" wire:click="$set('status','{{ $key }}')" class="{{ $status === $key ? 'active' : '' }}">{{ __($label) }}</button>
                 @endforeach
             </div>
 
@@ -38,12 +38,12 @@
                                 <span class="ct-status {{ $project->status === 'completed' ? 'muted' : ($project->status === 'upcoming' ? 'soon' : '') }}">{{ $project->statusLabel() }}</span>
                                 <h3><a href="{{ route('projects.show', $project->slug) }}">{{ $project->title }}</a></h3>
                                 <div class="ct-meta">
-                                    @if ($project->program)<span><i class="ri-stack-line"></i> Programme {{ $project->program->number }}</span>@endif
+                                    @if ($project->program)<span><i class="ri-stack-line"></i> {{ __('Programme :number', ['number' => $project->program->number]) }}</span>@endif
                                     @if ($project->location)<span><i class="ri-map-pin-line"></i> {{ $project->location }}</span>@endif
                                     @if ($project->period())<span><i class="ri-calendar-line"></i> {{ $project->period() }}</span>@endif
                                 </div>
                                 <p style="margin:0;font-size:15px">{{ $project->summaryText(150) }}</p>
-                                <a class="cp-link" href="{{ route('projects.show', $project->slug) }}">En savoir plus <i class="ri-arrow-right-line"></i></a>
+                                <a class="cp-link" href="{{ route('projects.show', $project->slug) }}">{{ __('En savoir plus') }} <i class="ri-arrow-right-line"></i></a>
                             </article>
                         </div>
                     @endforeach

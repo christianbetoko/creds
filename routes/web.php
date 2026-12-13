@@ -37,6 +37,8 @@ use Illuminate\Support\Facades\Storage;
 
 Route::get('/', HomePage::class)->name('home');
 Route::get('/contact', ContactPage::class)->name('contact');
+Route::get('/recherche', \App\Livewire\SearchPage::class)->name('search');
+Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->name('sitemap');
 Route::get('/newsletter/desabonnement/{token}', function (string $token) {
     $subscriber = App\Models\NewsletterSubscriber::where('unsubscribe_token', $token)->first();
     $subscriber?->update(['status' => 'unsubscribed', 'unsubscribed_at' => now()]);
@@ -48,6 +50,9 @@ Route::get('/admin/membership-applications/{application}/documents/{document}', 
     if (! auth()->check()) {
         return redirect()->guest(route('filament.admin.auth.login'));
     }
+
+    // Pièces d'identité, CV… : réservé aux rôles ayant accès aux adhésions (config/roles.php).
+    abort_unless(auth()->user()->can('view', $application), 403);
 
     abort_unless(ctype_digit($document), 404);
 
@@ -88,6 +93,11 @@ Route::get('/ong', ONGPage::class)->defaults('slug', 'ong')->name('ong');
 Route::get('/bailleurs', BailleursPage::class)->defaults('slug', 'bailleurs')->name('bailleurs');
 Route::get('/secteur-prive', SecteurPrivePage::class)->defaults('slug', 'secteur-prive')->name('secteur-prive');
 Route::get('/reseaux', ReseauxPage::class)->defaults('slug', 'reseaux')->name('reseaux');
+foreach (\App\Livewire\InstitutionalPage::PAGES as $institutionalSlug) {
+    Route::get("/$institutionalSlug", \App\Livewire\InstitutionalPage::class)->defaults('slug', $institutionalSlug)->name($institutionalSlug);
+}
+Route::get('/mentions-legales', \App\Livewire\LegalPage::class)->defaults('slug', 'mentions-legales')->name('mentions-legales');
+Route::get('/politique-confidentialite', \App\Livewire\LegalPage::class)->defaults('slug', 'politique-confidentialite')->name('politique-confidentialite');
 
 Route::get('/actualites', ActualitesPage::class)->defaults('slug', 'actualites')->name('navigation.actualites');
 Route::get('/actualites/{slug}', ActualiteDetailPage::class)->name('actualites.show');
@@ -117,6 +127,8 @@ Route::get('/admin/opportunity-applications/{application}/{kind}', function (\Ap
         return redirect()->guest(route('filament.admin.auth.login'));
     }
 
+    abort_unless(auth()->user()->can('view', $application), 403);
+
     abort_unless(in_array($kind, ['cv', 'document'], true), 404);
 
     $path = $application->{$kind.'_path'};
@@ -124,6 +136,18 @@ Route::get('/admin/opportunity-applications/{application}/{kind}', function (\Ap
 
     return Storage::disk('local')->download($path, $application->{$kind.'_name'} ?: basename($path));
 })->name('admin.opportunity-applications.file');
+Route::get('/admin/collaboration-requests/{collaborationRequest}/fichier', function (\App\Models\CollaborationRequest $collaborationRequest) {
+    if (! auth()->check()) {
+        return redirect()->guest(route('filament.admin.auth.login'));
+    }
+
+    abort_unless(auth()->user()->can('view', $collaborationRequest), 403);
+
+    $path = $collaborationRequest->attachment_path;
+    abort_unless($path && str_starts_with($path, 'collaboration-requests/'.$collaborationRequest->id.'/') && Storage::disk('local')->exists($path), 404);
+
+    return Storage::disk('local')->download($path, $collaborationRequest->attachment_name ?: basename($path));
+})->name('admin.collaboration-requests.file');
 Route::get('/publication/{slug}', \App\Livewire\PublicationDetailPage::class)->name('publications.show');
 Route::get('/opportunite/{slug}', \App\Livewire\OpportunityDetailPage::class)->name('opportunities.show');
 Route::get('/publication/{publication}/telecharger', [\App\Http\Controllers\PublicationFileController::class, 'download'])->name('publications.download');
@@ -143,6 +167,7 @@ foreach (['axes-recherche', 'equipes-recherche', 'observatoires'] as $resInfoSlu
 Route::get('/programmes', \App\Livewire\ProgramsPage::class)->defaults('slug', 'programmes')->name('navigation.programmes');
 Route::get('/projets', \App\Livewire\ProjectsPage::class)->defaults('slug', 'projets')->name('navigation.projets');
 Route::get('/chercheurs', \App\Livewire\ResearchersPage::class)->defaults('slug', 'chercheurs')->name('navigation.chercheurs');
+Route::get('/chercheur/{slug}', \App\Livewire\ResearcherDetailPage::class)->name('researchers.show');
 Route::get('/programme/{slug}', \App\Livewire\ProgramDetailPage::class)->name('programs.show');
 Route::get('/projet/{slug}', \App\Livewire\ProjectDetailPage::class)->name('projects.show');
 foreach (['formations', 'certificats', 'mentorat', 'ateliers', 'seminaires', 'ecoles-terrain', 'webinaires'] as $trainingSlug) {

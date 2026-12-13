@@ -36,7 +36,7 @@
     <section class="section-space pt-0" id="catalogue">
         <div class="container">
             <div class="ct-nav">
-                <a href="{{ route('navigation.formations') }}" @class(['active' => $slug === 'formations'])>Tout le catalogue</a>
+                <a href="{{ route('navigation.formations') }}" @class(['active' => $slug === 'formations'])>{{ __('Tout le catalogue') }}</a>
                 @foreach ($siblings as $s)
                     <a href="{{ route('navigation.'.$s->page) }}" @class(['active' => $s->slug === $slug])><i class="{{ $s->icon }}"></i> {{ $s->name }}</a>
                 @endforeach

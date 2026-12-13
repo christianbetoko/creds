@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Opportunities;
 
+use App\Filament\Support\UploadTypes;
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Opportunities\Pages\ManageOpportunities;
 use App\Models\Opportunity;
 use App\Models\OpportunityType;
@@ -43,7 +45,7 @@ class OpportunityResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             Select::make('opportunity_type_id')->label('Type')
                 ->options(fn () => OpportunityType::orderBy('sort_order')->pluck('name', 'id')->all())
                 ->required()->native(false)
@@ -60,11 +62,11 @@ class OpportunityResource extends Resource
             TextInput::make('apply_email')->label('E-mail de candidature')->email()->maxLength(255),
             Toggle::make('accepts_applications')->label('Recevoir les candidatures sur le site')->default(true)
                 ->helperText('Affiche le formulaire de candidature (CV + lettre) ; les dossiers sont visibles dans « Candidatures ».'),
-            FileUpload::make('file')->label('Document de l’appel (PDF…)')->disk('public')->directory('opportunities')->maxSize(20480),
+            FileUpload::make('file')->acceptedFileTypes(UploadTypes::DOCUMENTS)->label('Document de l’appel (PDF…)')->disk('public')->directory('opportunities')->maxSize(20480),
             FileUpload::make('image')->label('Image')->image()->disk('public')->directory('opportunity-images')->imageEditor(),
             Toggle::make('is_featured')->label('À la une'),
             Toggle::make('is_published')->label('Publié')->default(false),
-        ])->columns(2);
+        ])->columns(2), 'opportunities');
     }
 
     public static function table(Table $table): Table

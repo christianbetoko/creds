@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Publications;
 
+use App\Filament\Support\UploadTypes;
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Publications\Pages\ManagePublications;
 use App\Models\Publication;
 use App\Models\PublicationType;
@@ -42,7 +44,7 @@ class PublicationResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             Select::make('publication_type_id')->label('Type')
                 ->options(fn () => PublicationType::orderBy('sort_order')->pluck('name', 'id')->all())
                 ->required()->native(false)
@@ -52,17 +54,23 @@ class PublicationResource extends Resource
             TextInput::make('year')->label('Année')->numeric()->minValue(1900)->maxValue(2100),
             DatePicker::make('published_at')->label('Date de publication'),
             TextInput::make('source')->label('Revue / ouvrage / collection')->maxLength(255),
-            TextInput::make('programme')->label('Programme scientifique / projet')->maxLength(255),
+            Select::make('program_id')->label('Programme scientifique')
+                ->relationship('program', 'title')->searchable()->preload()
+                ->helperText('Permet le filtre par programme et l’affichage sur la page du programme.'),
+            Select::make('members')->label('Chercheurs du CREDS (auteurs)')
+                ->relationship('members', 'name')->multiple()->searchable()->preload()
+                ->helperText('Relie la publication aux fiches des chercheurs. Le champ « Auteur(s) » reste le texte affiché.'),
+            TextInput::make('programme')->label('Projet / précision (texte libre)')->maxLength(255),
             TextInput::make('keywords')->label('Mots-clés')->maxLength(255)->helperText('Séparés par des virgules.'),
             Textarea::make('abstract')->label('Résumé')->rows(5)->columnSpanFull(),
             TextInput::make('doi')->label('DOI')->maxLength(255),
             TextInput::make('identifier')->label('ISSN / ISBN / ORCID')->maxLength(255),
-            FileUpload::make('file')->label('Fichier PDF')->disk('public')->directory('publications')->maxSize(51200),
+            FileUpload::make('file')->acceptedFileTypes(UploadTypes::PDF)->label('Fichier PDF')->disk('public')->directory('publications')->maxSize(51200),
             TextInput::make('url')->label('Lien externe (si pas de fichier)')->url()->maxLength(255),
             FileUpload::make('cover')->label('Couverture')->image()->disk('public')->directory('publication-covers')->imageEditor(),
             Toggle::make('is_featured')->label('À la une'),
             Toggle::make('is_published')->label('Publié')->default(false),
-        ])->columns(2);
+        ])->columns(2), 'publications');
     }
 
     public static function table(Table $table): Table

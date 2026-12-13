@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Partner extends Model
 {
+    use HasTranslations;
+
     protected $fillable = [
         'name', 'acronym', 'category', 'partnership_type', 'country', 'description',
         'website', 'logo', 'logo_authorized', 'sort_order', 'is_active',

@@ -23,7 +23,7 @@ class OpportunityApplicationMail extends Mailable
         return new Envelope(
             subject: $this->forTeam
                 ? 'Nouvelle candidature : '.$title
-                : 'Candidature reçue - CREDS',
+                : __('Candidature reçue').' - CREDS',
             replyTo: $this->forTeam ? [$this->application->email] : [],
         );
     }

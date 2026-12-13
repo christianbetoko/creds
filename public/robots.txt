@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /backoffice
+Disallow: /recherche
+
+Sitemap: https://creds.cd/sitemap.xml

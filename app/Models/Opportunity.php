@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,8 @@ use Illuminate\Support\Str;
 
 class Opportunity extends Model
 {
+    use HasTranslations;
+
     protected $fillable = [
         'opportunity_type_id', 'title', 'slug', 'organisation', 'location', 'summary', 'description', 'eligibility',
         'how_to_apply', 'deadline', 'apply_url', 'apply_email', 'accepts_applications', 'file', 'image', 'is_featured', 'is_published',

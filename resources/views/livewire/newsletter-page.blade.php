@@ -35,9 +35,9 @@
                             <div class="cp-soft" role="status"><i class="ri-checkbox-circle-line"></i> {{ $c['success'] }}</div>
                         @else
                             <form wire:submit="subscribe">
-                                <input type="text" wire:model="name" placeholder="Votre nom (facultatif)" aria-label="Nom">
+                                <input type="text" wire:model="name" placeholder="{{ __('Votre nom (facultatif)') }}" aria-label="{{ __('Nom') }}">
                                 @error('name')<span class="nl-err">{{ $message }}</span>@enderror
-                                <input type="email" wire:model="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail" required>
+                                <input type="email" wire:model="email" placeholder="{{ __('Votre adresse e-mail') }}" aria-label="{{ __('Adresse e-mail') }}" required>
                                 @error('email')<span class="nl-err">{{ $message }}</span>@enderror
                                 <input type="text" wire:model="website" class="nl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                                 <button type="submit" class="cp-btn cp-btn-primary" wire:loading.attr="disabled">{{ $c['button'] }}</button>

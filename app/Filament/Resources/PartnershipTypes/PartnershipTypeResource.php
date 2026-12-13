@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\PartnershipTypes;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\PartnershipTypes\Pages\ManagePartnershipTypes;
 use App\Filament\Resources\PartnershipTypes\Schemas\PartnershipTypeForm;
 use App\Filament\Resources\PartnershipTypes\Tables\PartnershipTypesTable;
@@ -30,7 +31,7 @@ class PartnershipTypeResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return PartnershipTypeForm::configure($schema);
+        return EnglishTranslation::append(PartnershipTypeForm::configure($schema), 'partnership_types');
     }
 
     public static function table(Table $table): Table

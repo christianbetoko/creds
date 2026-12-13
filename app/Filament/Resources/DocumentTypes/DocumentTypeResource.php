@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\DocumentTypes;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\DocumentTypes\Pages\ManageDocumentTypes;
 use App\Models\DocumentType;
 use BackedEnum;
@@ -38,7 +39,7 @@ class DocumentTypeResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('name')->label('Nom')->required()->maxLength(100),
             TextInput::make('slug')->label('Identifiant')->required()->maxLength(100)
                 ->unique(ignoreRecord: true)->alphaDash()
@@ -53,7 +54,7 @@ class DocumentTypeResource extends Resource
                 ->helperText('La Bibliothèque affiche toujours tous les types.'),
             TextInput::make('sort_order')->label('Ordre')->numeric()->default(0),
             Toggle::make('is_active')->label('Actif')->default(true),
-        ])->columns(2);
+        ])->columns(2), 'document_types');
     }
 
     public static function table(Table $table): Table

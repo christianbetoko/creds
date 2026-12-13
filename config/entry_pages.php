@@ -16,20 +16,20 @@ $pages = [
         $t('ri-file-search-line', 'Études d’impact environnemental et social'),
         $t('ri-home-heart-line', 'Plans de réinstallation des populations'),
         $t('ri-file-shield-2-line', 'Plans de gestion environnementale'),
-    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/contact']]],
+    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/universites#formulaire']]],
     'audits' => [$expertise, 'Audits', 'Audits environnementaux et sociaux', 'Des audits rigoureux fondés sur la recherche.', 'Le CREDS réalise des audits environnementaux et sociaux pour les institutions publiques, les ONG et les entreprises.', 'Notre offre', [
         $t('ri-shield-check-line', 'Audits environnementaux et sociaux'),
         $t('ri-scales-3-line', 'Conseil aux institutions publiques, ONG et entreprises'),
-    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/contact']]],
+    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/universites#formulaire']]],
     'evaluation' => [$expertise, 'Évaluation', 'Évaluation', 'Valoriser l’expertise sans confondre activité commerciale et mission scientifique.', 'Évaluation environnementale et sociale des projets, programmes et politiques, appuyée sur les méthodes de recherche du CREDS.', 'Notre offre', [
         $t('ri-bar-chart-box-line', 'Évaluation de projets et programmes'),
         $t('ri-customer-service-2-line', 'Conseil aux institutions publiques, ONG et entreprises'),
-    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/contact']]],
+    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/universites#formulaire']]],
     'appui-technique' => [$expertise, 'Appui technique', 'Appui technique', 'Formation professionnelle et accompagnement technique.', 'Le CREDS accompagne les institutions publiques, les ONG et les entreprises par du conseil, de la formation et de l’accompagnement technique.', 'Notre offre', [
         $t('ri-customer-service-2-line', 'Conseil aux institutions publiques, ONG et entreprises'),
         $t('ri-graduation-cap-line', 'Formation professionnelle et accompagnement technique'),
         $t('ri-chat-check-line', 'Mécanismes de gestion des plaintes'),
-    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/contact']]],
+    ], 'expertise', [['Demander une expertise', '#formulaire'], ['Devenir partenaire', '/universites#formulaire']]],
     'sauvegardes' => [$expertise, 'Sauvegardes', 'Sauvegardes environnementales et sociales', 'Gestion sociale des projets et sauvegardes environnementales.', 'Expertise et recherche sur la gestion sociale des projets et les sauvegardes environnementales, portées par le programme 5 du CREDS.', 'Notre offre', [
         $t('ri-shield-star-line', 'Sauvegardes environnementales et sociales'),
         $t('ri-chat-check-line', 'Mécanismes de gestion des plaintes'),

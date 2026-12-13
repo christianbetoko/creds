@@ -3,7 +3,7 @@
         $shareUrl = route('projects.show', $project->slug);
         $shareDescription = $project->summaryText(200) ?: $project->title;
         $c = [
-            'breadcrumb_label' => 'Projets',
+            'breadcrumb_label' => __('Projets'),
             'title' => $project->title,
             'subtitle' => trim($project->statusLabel().($project->program ? ' · '.$project->program->title : '')),
         ];
@@ -44,15 +44,16 @@
                 <div class="col-lg-4">
                     <aside class="ct-side">
                         <ul>
-                            <li><i class="ri-flag-line"></i><span><strong>Statut</strong><br>{{ $project->statusLabel() }}</span></li>
-                            @if ($project->program)<li><i class="ri-stack-line"></i><span><strong>Programme</strong><br><a href="{{ route('programs.show', $project->program->slug) }}">{{ $project->program->title }}</a></span></li>@endif
-                            @if ($project->location)<li><i class="ri-map-pin-line"></i><span><strong>Localisation</strong><br>{{ $project->location }}</span></li>@endif
-                            @if ($project->period())<li><i class="ri-calendar-line"></i><span><strong>Période</strong><br>{{ $project->period() }}</span></li>@endif
-                            @if ($project->team)<li><i class="ri-team-line"></i><span><strong>Équipe</strong><br><span style="white-space:pre-line">{{ $project->team }}</span></span></li>@endif
-                            @if ($project->partners)<li><i class="ri-hand-heart-line"></i><span><strong>Partenaires</strong><br><span style="white-space:pre-line">{{ $project->partners }}</span></span></li>@endif
-                            @if ($project->funding)<li><i class="ri-coin-line"></i><span><strong>Financement</strong><br>{{ $project->funding }}</span></li>@endif
+                            <li><i class="ri-flag-line"></i><span><strong>{{ __('Statut') }}</strong><br>{{ $project->statusLabel() }}</span></li>
+                            @if ($project->program)<li><i class="ri-stack-line"></i><span><strong>{{ __('Programme') }}</strong><br><a href="{{ route('programs.show', $project->program->slug) }}">{{ $project->program->title }}</a></span></li>@endif
+                            @if ($project->location)<li><i class="ri-map-pin-line"></i><span><strong>{{ __('Localisation') }}</strong><br>{{ $project->location }}</span></li>@endif
+                            @if ($project->period())<li><i class="ri-calendar-line"></i><span><strong>{{ __('Période') }}</strong><br>{{ $project->period() }}</span></li>@endif
+                            @if ($project->team)<li><i class="ri-team-line"></i><span><strong>{{ __('Équipe') }}</strong><br><span style="white-space:pre-line">{{ $project->team }}</span></span></li>@endif
+                            @if ($project->partners)<li><i class="ri-hand-heart-line"></i><span><strong>{{ __('Partenaires') }}</strong><br><span style="white-space:pre-line">{{ $project->partners }}</span></span></li>@endif
+                            @if ($project->funding)<li><i class="ri-coin-line"></i><span><strong>{{ __('Financement') }}</strong><br>{{ $project->funding }}</span></li>@endif
                         </ul>
-                        <a class="cp-btn cp-btn-primary w-100 justify-content-center" href="{{ route('navigation.projets') }}">Tous les projets</a>
+                        @include('partials.member-list', ['members' => $project->members, 'title' => __('Chercheurs du CREDS')])
+                        <a class="cp-btn cp-btn-primary w-100 justify-content-center" href="{{ route('navigation.projets') }}">{{ __('Tous les projets') }}</a>
                     </aside>
                 </div>
             </div>

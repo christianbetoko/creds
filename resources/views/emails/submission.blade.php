@@ -8,6 +8,6 @@
     @foreach ($lines as $line)
         <p style="white-space:pre-line">{{ $line }}</p>
     @endforeach
-    <p>Cordialement,<br>CREDS</p>
+    <p>{{ __('Cordialement,') }}<br>{{ __('CREDS') }}</p>
 </body>
 </html>

@@ -377,8 +377,8 @@
     <section class="creds-worksite-hero">
         <div class="creds-worksite-caution" aria-hidden="true"></div>
         <div class="container">
-            <nav aria-label="Fil d’Ariane" class="creds-worksite-breadcrumb">
-                <a href="{{ route('home') }}">Accueil</a>
+            <nav aria-label="{{ __('Fil d’Ariane') }}" class="creds-worksite-breadcrumb">
+                <a href="{{ route('home') }}">{{ __('Accueil') }}</a>
                 <span aria-hidden="true"> / </span>
                 <span>{{ $page['category'] }}</span>
                 <span aria-hidden="true"> / </span>
@@ -390,40 +390,39 @@
                     <div class="creds-worksite-copy">
                         <div class="creds-worksite-status">
                             <span aria-hidden="true"></span>
-                            Chantier numérique en cours
+                            {{ __('Chantier numérique en cours') }}
                         </div>
 
-                        <p class="creds-worksite-kicker">CREDS <span aria-hidden="true">/</span> {{ $page['category'] }}</p>
+                        <p class="creds-worksite-kicker">{{ __('CREDS') }} <span aria-hidden="true">/</span> {{ $page['category'] }}</p>
                         <h1 class="creds-worksite-title">
                             {{ $page['title'] }}
-                            <span>prend forme.</span>
+                            <span>{{ __('prend forme.') }}</span>
                         </h1>
                         <p class="creds-worksite-intro">
-                            Nous préparons cette rubrique pour vous présenter les activités, les ressources et les projets du CREDS.
-                            Revenez bientôt découvrir son contenu.
+                            {{ __('Nous préparons cette rubrique pour vous présenter les activités, les ressources et les projets du CREDS. Revenez bientôt découvrir son contenu.') }}
                         </p>
 
-                        <div class="creds-worksite-steps" aria-label="Étapes de réalisation">
-                            <span class="creds-worksite-step is-complete"><i class="ri-check-line" aria-hidden="true"></i> Conception</span>
-                            <span class="creds-worksite-step is-current" aria-current="step"><i class="ri-tools-line" aria-hidden="true"></i> Mise en place</span>
-                            <span class="creds-worksite-step"><i class="ri-flag-line" aria-hidden="true"></i> Publication</span>
+                        <div class="creds-worksite-steps" aria-label="{{ __('Étapes de réalisation') }}">
+                            <span class="creds-worksite-step is-complete"><i class="ri-check-line" aria-hidden="true"></i> {{ __('Conception') }}</span>
+                            <span class="creds-worksite-step is-current" aria-current="step"><i class="ri-tools-line" aria-hidden="true"></i> {{ __('Mise en place') }}</span>
+                            <span class="creds-worksite-step"><i class="ri-flag-line" aria-hidden="true"></i> {{ __('Publication') }}</span>
                         </div>
 
                         <div class="creds-worksite-buttons">
                             <a class="creds-worksite-button" href="{{ route('home') }}">
-                                Retour à l’accueil
+                                {{ __('Retour à l’accueil') }}
                                 <i class="ri-arrow-right-line" aria-hidden="true"></i>
                             </a>
                             <a class="creds-worksite-button is-secondary" href="{{ route('contact') }}">
-                                Nous contacter
+                                {{ __('Nous contacter') }}
                             </a>
                         </div>
 
                         <div class="creds-worksite-brand">
-                            <img src="{{ asset('creds.png') }}" alt="Logo du CREDS">
+                            <img src="{{ asset('creds.png') }}" alt="{{ __('Logo du CREDS') }}">
                             <div>
-                                <strong>CREDS</strong>
-                                Recherche · Formation · Expertise
+                                <strong>{{ __('CREDS') }}</strong>
+                                {{ __('Recherche · Formation · Expertise') }}
                             </div>
                         </div>
                     </div>
@@ -433,13 +432,13 @@
                     <div class="creds-worksite-visual">
                         <img
                             src="{{ asset('assets/images/construction-site.svg') }}"
-                            alt="Illustration d’un bâtiment en construction, d’une grue et de barrières de chantier"
+                            alt="{{ __('Illustration d’un bâtiment en construction, d’une grue et de barrières de chantier') }}"
                             width="900"
                             height="640"
                         >
                         <div class="creds-worksite-visual-caption">
-                            <span>Votre espace CREDS</span>
-                            <strong>En préparation</strong>
+                            <span>{{ __('Votre espace CREDS') }}</span>
+                            <strong>{{ __('En préparation') }}</strong>
                         </div>
                     </div>
                 </div>
@@ -450,31 +449,31 @@
     <section class="creds-worksite-info">
         <div class="container">
             <div class="creds-worksite-info-heading">
-                <span>Le projet avance</span>
-                <h2>Un espace utile se prépare</h2>
-                <p>Cette page accueillera bientôt les informations et les ressources liées à « {{ $page['title'] }} ».</p>
+                <span>{{ __('Le projet avance') }}</span>
+                <h2>{{ __('Un espace utile se prépare') }}</h2>
+                <p>{{ __('Cette page accueillera bientôt les informations et les ressources liées à « :title ».', ['title' => $page['title']]) }}</p>
             </div>
 
             <div class="row g-3 g-lg-4">
                 <div class="col-md-4">
                     <article class="creds-worksite-card">
                         <div class="creds-worksite-card-icon"><i class="ri-draft-line" aria-hidden="true"></i></div>
-                        <h3>Contenus en préparation</h3>
-                        <p>Les informations de cette rubrique sont en cours de structuration.</p>
+                        <h3>{{ __('Contenus en préparation') }}</h3>
+                        <p>{{ __('Les informations de cette rubrique sont en cours de structuration.') }}</p>
                     </article>
                 </div>
                 <div class="col-md-4">
                     <article class="creds-worksite-card">
                         <div class="creds-worksite-card-icon"><i class="ri-seedling-line" aria-hidden="true"></i></div>
-                        <h3>Recherche en action</h3>
-                        <p>Le CREDS poursuit ses activités de recherche, de formation et d’expertise.</p>
+                        <h3>{{ __('Recherche en action') }}</h3>
+                        <p>{{ __('Le CREDS poursuit ses activités de recherche, de formation et d’expertise.') }}</p>
                     </article>
                 </div>
                 <div class="col-md-4">
                     <article class="creds-worksite-card">
                         <div class="creds-worksite-card-icon"><i class="ri-chat-3-line" aria-hidden="true"></i></div>
-                        <h3>Une question ?</h3>
-                        <p><a href="{{ route('contact') }}">Contactez l’équipe du CREDS</a> pour toute demande d’information.</p>
+                        <h3>{{ __('Une question ?') }}</h3>
+                        <p><a href="{{ route('contact') }}">{{ __('Contactez l’équipe du CREDS') }}</a> {{ __('pour toute demande d’information.') }}</p>
                     </article>
                 </div>
             </div>

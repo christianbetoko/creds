@@ -118,64 +118,63 @@
 </head>
 <body>
     <div class="header">
-        <div class="brand">CREDS/ASBL</div>
-        <div class="subtitle">Centre de Recherche en Environnement et Développement Social</div>
+        <div class="brand">{{ __('CREDS/ASBL') }}</div>
+        <div class="subtitle">{{ __('Centre de Recherche en Environnement et Développement Social') }}</div>
     </div>
 
     <div class="reference">
-        <div class="reference-label">NUMÉRO DE SUIVI DU DOSSIER</div>
+        <div class="reference-label">{{ __('NUMÉRO DE SUIVI DU DOSSIER') }}</div>
         <div class="reference-number">{{ $trackingNumber }}</div>
     </div>
 
-    <h1>Confirmation de réception de votre demande</h1>
-    <p>Bonjour {{ $application->first_name }},</p>
+    <h1>{{ __('Confirmation de réception de votre demande') }}</h1>
+    <p>{{ __('Bonjour :name,', ['name' => $application->first_name]) }}</p>
     <p>
-        Le CREDS confirme la réception de votre demande d’affiliation. Ce document récapitule
-        quelques éléments de votre candidature ; il ne vaut pas acceptation de celle-ci.
+        {{ __('Le CREDS confirme la réception de votre demande d’affiliation. Ce document récapitule quelques éléments de votre candidature ; il ne vaut pas acceptation de celle-ci.') }}
     </p>
 
     <div class="notice">
-        Conservez ce reçu et votre numéro de suivi pour toute correspondance concernant votre dossier.
+        {{ __('Conservez ce reçu et votre numéro de suivi pour toute correspondance concernant votre dossier.') }}
     </div>
 
-    <h2>Récapitulatif de la candidature</h2>
+    <h2>{{ __('Récapitulatif de la candidature') }}</h2>
     <table class="summary">
         <tbody>
             <tr>
-                <th scope="row">Nom du candidat</th>
+                <th scope="row">{{ __('Nom du candidat') }}</th>
                 <td>{{ $application->full_name }}</td>
             </tr>
             @if ($application->candidate_type === 'organization' && $application->organization_name)
                 <tr>
-                    <th scope="row">Organisation</th>
+                    <th scope="row">{{ __('Organisation') }}</th>
                     <td>{{ $application->organization_name }}</td>
                 </tr>
             @endif
             <tr>
-                <th scope="row">Type de candidat</th>
+                <th scope="row">{{ __('Type de candidat') }}</th>
                 <td>{{ $candidateTypeLabel }}</td>
             </tr>
             <tr>
-                <th scope="row">Catégorie d’affiliation</th>
+                <th scope="row">{{ __('Catégorie d’affiliation') }}</th>
                 <td>{{ $membershipCategoryLabel }}</td>
             </tr>
             <tr>
-                <th scope="row">Profession</th>
+                <th scope="row">{{ __('Profession') }}</th>
                 <td>{{ $application->profession }}</td>
             </tr>
             <tr>
-                <th scope="row">Adresse e-mail</th>
+                <th scope="row">{{ __('Adresse e-mail') }}</th>
                 <td>{{ $application->email }}</td>
             </tr>
             <tr>
-                <th scope="row">Date de réception</th>
+                <th scope="row">{{ __('Date de réception') }}</th>
                 <td>{{ $createdAt ?? '—' }}</td>
             </tr>
         </tbody>
     </table>
 
     @if ($expertiseAreaLabels !== [])
-        <h2>Domaines d’intérêt déclarés</h2>
+        <h2>{{ __('Domaines d’intérêt déclarés') }}</h2>
         <p>{{ implode(', ', $expertiseAreaLabels) }}</p>
     @endif
 
@@ -183,11 +182,11 @@
         <tbody>
             <tr>
                 <td class="qr-cell">
-                    <img class="qr-code" src="{{ $qrCodeDataUri }}" alt="QR code du numéro de suivi">
-                    <div class="qr-description">Ce QR code contient uniquement le numéro de suivi.</div>
+                    <img class="qr-code" src="{{ $qrCodeDataUri }}" alt="{{ __('QR code du numéro de suivi') }}">
+                    <div class="qr-description">{{ __('Ce QR code contient uniquement le numéro de suivi.') }}</div>
                 </td>
                 <td>
-                    <strong>Suivi de votre demande</strong>
+                    <strong>{{ __('Suivi de votre demande') }}</strong>
                     <p>
                         Indiquez la référence {{ $trackingNumber }} lorsque vous contactez
                         l’administration du CREDS au sujet de votre candidature.

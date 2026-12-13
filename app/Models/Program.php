@@ -2,15 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\HasUniqueSlug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class Program extends Model
 {
-    use HasUniqueSlug;
+    use HasUniqueSlug, HasTranslations;
 
     protected $fillable = [
         'number', 'slug', 'title', 'summary', 'problematic', 'leader', 'team', 'results',
@@ -22,6 +24,16 @@ class Program extends Model
     public function projects(): HasMany
     {
         return $this->hasMany(Project::class);
+    }
+
+    public function publications(): HasMany
+    {
+        return $this->hasMany(Publication::class);
+    }
+
+    public function members(): BelongsToMany
+    {
+        return $this->belongsToMany(TeamMember::class);
     }
 
     public function scopePublished(Builder $query): Builder

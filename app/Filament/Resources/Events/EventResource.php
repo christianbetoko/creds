@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Events;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Events\Pages\CreateEvent;
 use App\Filament\Resources\Events\Pages\EditEvent;
 use App\Filament\Resources\Events\Pages\ListEvents;
@@ -32,7 +33,7 @@ class EventResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return EventForm::configure($schema);
+        return EnglishTranslation::append(EventForm::configure($schema), 'events');
     }
 
     public static function table(Table $table): Table

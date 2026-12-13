@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Filament\Resources\Entreprises;
+use App\Filament\Support\EnglishTranslation;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Schemas\Components\Section;
@@ -30,7 +31,7 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
     protected static ?string $modelLabel = 'Entreprise';
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
 
                Section::make('Identité & Présentation')
                 ->schema([
@@ -115,7 +116,7 @@ protected static string | UnitEnum | null $navigationGroup = 'Informations & Par
         
 
 
-        ]);
+        ]), 'entreprises');
     }
 
     public static function table(Table $table): Table

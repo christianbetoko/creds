@@ -27,7 +27,7 @@
                     <span class="cp-eyebrow">{{ $c['intro_eyebrow'] }}</span>
                     <h2 class="cp-title">{{ $c['intro_title'] }}</h2>
                     <p>{{ $c['intro_text'] }}</p>
-                    <div class="mt-20"><a class="cp-btn cp-btn-primary" href="#opportunites-liste">Voir les opportunités</a></div>
+                    <div class="mt-20"><a class="cp-btn cp-btn-primary" href="#opportunites-liste">{{ __('Voir les opportunités') }}</a></div>
                 </div>
             </div>
 

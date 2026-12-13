@@ -35,9 +35,9 @@
                     <h2 class="cp-title">{{ $c['intro_title'] }}</h2>
                     <p>{{ $c['intro_text'] }}</p>
                     <div class="mt-20">
-                        <a class="cp-btn cp-btn-primary" href="#catalogue-liste">{{ $slug === 'revue' ? ($c['btn_issues'] ?? 'Consulter les numéros') : 'Rechercher une publication' }}</a>
+                        <a class="cp-btn cp-btn-primary" href="#catalogue-liste">{{ $slug === 'revue' ? ($c['btn_issues'] ?? __('Consulter les numéros')) : __('Rechercher une publication') }}</a>
                         @if ($slug === 'revue')
-                            <a class="cp-btn cp-btn-outline" href="{{ route('contact') }}">{{ $c['btn_submit'] ?? 'Soumettre un article' }}</a>
+                            <a class="cp-btn cp-btn-outline" href="#soumission">{{ $c['btn_submit'] ?? __('Soumettre un article') }}</a>
                         @endif
                     </div>
                 </div>
@@ -48,7 +48,7 @@
                     <div class="col-xl-8">
                         <div class="cp-card cp-card-light text-center">
                             <h4 style="margin-bottom:6px">{{ $c['journal_name'] }}</h4>
-                            <p style="margin:0">ISSN : {{ $c['journal_issn'] }}</p>
+                            <p style="margin:0">{{ __('ISSN :') }} {{ $c['journal_issn'] }}</p>
                         </div>
                     </div>
                 </div>
@@ -80,9 +80,21 @@
             <div class="pb-bar">
                 <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ $c['search_placeholder'] }}" aria-label="{{ $c['search_placeholder'] }}">
                 @if ($years->isNotEmpty())
-                    <select wire:model.live="year" aria-label="Année">
-                        <option value="">Toutes les années</option>
+                    <select wire:model.live="year" aria-label="{{ __('Année') }}">
+                        <option value="">{{ __('Toutes les années') }}</option>
                         @foreach ($years as $y)<option value="{{ $y }}">{{ $y }}</option>@endforeach
+                    </select>
+                @endif
+                @if ($programs->isNotEmpty())
+                    <select wire:model.live="program" aria-label="{{ __('Programme') }}">
+                        <option value="">{{ __('Tous les programmes') }}</option>
+                        @foreach ($programs as $pr)<option value="{{ $pr->id }}">{{ $pr->number }}. {{ \Illuminate\Support\Str::limit($pr->title, 45) }}</option>@endforeach
+                    </select>
+                @endif
+                @if ($authors->isNotEmpty())
+                    <select wire:model.live="author" aria-label="{{ __('Auteur') }}">
+                        <option value="">{{ __('Tous les auteurs') }}</option>
+                        @foreach ($authors as $au)<option value="{{ $au->id }}">{{ $au->name }}</option>@endforeach
                     </select>
                 @endif
             </div>
@@ -102,15 +114,16 @@
                                 <div class="pb-meta">
                                     @if ($item->year)<span><i class="ri-calendar-line"></i> {{ $item->year }}</span>@endif
                                     @if ($item->authors)<span><i class="ri-user-line"></i> {{ $item->authors }}</span>@endif
+                                    @if ($item->program)<span><i class="ri-stack-line"></i> {{ __('Programme :number', ['number' => $item->program->number]) }}</span>@endif
                                 </div>
                                 @if ($item->abstract)<p style="margin:0;font-size:15px">{{ \Illuminate\Support\Str::limit($item->abstract, 150) }}</p>@endif
                                 <div class="pb-actions">
-                                    <a class="cp-link" href="{{ route('publications.show', $item->slug) }}">Détails <i class="ri-arrow-right-line"></i></a>
+                                    <a class="cp-link" href="{{ route('publications.show', $item->slug) }}">{{ __('Détails') }} <i class="ri-arrow-right-line"></i></a>
                                     @if ($item->isReadable())
-                                        <button type="button" class="cp-link" @click="doc = '{{ route('publications.read', $item) }}'; title = @js($item->title)"><i class="ri-book-open-line"></i> Lire en ligne</button>
+                                        <button type="button" class="cp-link" @click="doc = '{{ route('publications.read', $item) }}'; title = @js($item->title)"><i class="ri-book-open-line"></i> {{ __('Lire en ligne') }}</button>
                                     @endif
                                     @if ($item->file || $item->url)
-                                        <a class="cp-link" href="{{ route('publications.download', $item) }}" @if (! $item->file) target="_blank" rel="noopener" @endif>{{ $item->file ? 'Télécharger' : 'Consulter' }}</a>
+                                        <a class="cp-link" href="{{ route('publications.download', $item) }}" @if (! $item->file) target="_blank" rel="noopener" @endif>{{ $item->file ? __('Télécharger') : __('Consulter') }}</a>
                                     @endif
                                 </div>
                             </article>
@@ -120,6 +133,22 @@
             @endif
         </div>
     </section>
+
+    @if ($slug === 'revue')
+        <section class="section-space-bottom" id="soumission">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-8">
+                        <h2 class="cp-title text-center">{{ $c['submit_title'] ?? __('Soumettre un article') }}</h2>
+                        <p class="text-center">{{ $c['submit_text'] ?? '' }}</p>
+                        <div style="background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px">
+                            <livewire:collaboration-form kind="article" page="revue" :key="'collab-revue'" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
 
     <section class="section-space-bottom">
         <div class="container">
@@ -133,8 +162,8 @@
 
     <div class="rs-modal" x-show="doc" x-cloak x-transition @click.self="doc = null">
         <div class="box">
-            <div class="head"><strong x-text="title"></strong><button type="button" class="close" @click="doc = null" aria-label="Fermer">&times;</button></div>
-            <template x-if="doc"><iframe :src="doc" title="Lecteur de document"></iframe></template>
+            <div class="head"><strong x-text="title"></strong><button type="button" class="close" @click="doc = null" aria-label="{{ __('Fermer') }}">{{ __('×') }}</button></div>
+            <template x-if="doc"><iframe :src="doc" title="{{ __('Lecteur de document') }}"></iframe></template>
         </div>
     </div>
 </main>

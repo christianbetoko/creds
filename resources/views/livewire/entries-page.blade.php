@@ -65,7 +65,7 @@
                                     @if ($entry->location)<span><i class="ri-map-pin-line"></i> {{ $entry->location }}</span>@endif
                                 </div>
                                 <p style="margin:0;font-size:15px">{{ $entry->summaryText(140) }}</p>
-                                <a class="cp-link" href="{{ route('entries.show', $entry->slug) }}">En savoir plus <i class="ri-arrow-right-line"></i></a>
+                                <a class="cp-link" href="{{ route('entries.show', $entry->slug) }}">{{ __('En savoir plus') }} <i class="ri-arrow-right-line"></i></a>
                             </article>
                         </div>
                     @endforeach

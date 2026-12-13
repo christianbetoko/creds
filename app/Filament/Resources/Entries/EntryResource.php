@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Entries;
 
+use App\Filament\Support\UploadTypes;
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Entries\Pages\ManageEntries;
 use App\Models\Entry;
 use App\Models\EntryType;
@@ -42,7 +44,7 @@ class EntryResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('title')->label('Titre')->required()->maxLength(255)->columnSpanFull(),
             Select::make('entry_type_id')->label('Catégorie')
                 ->options(fn () => EntryType::orderBy('sort_order')->pluck('name', 'id')->all())
@@ -56,11 +58,11 @@ class EntryResource extends Resource
             TextInput::make('url')->label('Lien externe')->url()->maxLength(255),
             Textarea::make('summary')->label('Résumé')->rows(3)->columnSpanFull(),
             Textarea::make('body')->label('Contenu')->rows(8)->columnSpanFull(),
-            FileUpload::make('file')->label('Document (PDF…)')->disk('public')->directory('entries')->maxSize(20480),
+            FileUpload::make('file')->acceptedFileTypes(UploadTypes::DOCUMENTS)->label('Document (PDF…)')->disk('public')->directory('entries')->maxSize(20480),
             FileUpload::make('image')->label('Image')->image()->disk('public')->directory('entry-images')->imageEditor(),
             Toggle::make('is_featured')->label('À la une'),
             Toggle::make('is_published')->label('Publié')->default(false),
-        ])->columns(2);
+        ])->columns(2), 'entries');
     }
 
     public static function table(Table $table): Table

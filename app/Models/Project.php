@@ -2,15 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\HasUniqueSlug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
 class Project extends Model
 {
-    use HasUniqueSlug;
+    use HasUniqueSlug, HasTranslations;
 
     public const STATUSES = [
         'ongoing' => 'En cours',
@@ -36,6 +38,11 @@ class Project extends Model
         return $this->belongsTo(Program::class);
     }
 
+    public function members(): BelongsToMany
+    {
+        return $this->belongsToMany(TeamMember::class);
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
@@ -43,7 +50,7 @@ class Project extends Model
 
     public function statusLabel(): string
     {
-        return self::STATUSES[$this->status] ?? $this->status;
+        return __(self::STATUSES[$this->status] ?? (string) $this->status);
     }
 
     public function imageUrl(): ?string

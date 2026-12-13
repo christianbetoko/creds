@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\EventTypes;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\EventTypes\Pages\ManageEventTypes;
 use App\Models\EventType;
 use BackedEnum;
@@ -41,7 +42,7 @@ class EventTypeResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('name')
                 ->label('Nom')
                 ->required()
@@ -66,7 +67,7 @@ class EventTypeResource extends Resource
             Textarea::make('description')->label('Description')->rows(2),
             Toggle::make('in_conferences')->label('Afficher dans la page Conférences')->default(false),
             Toggle::make('is_active')->label('Actif')->default(true),
-        ]);
+        ]), 'event_types');
     }
 
     public static function table(Table $table): Table

@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class GalleryAlbum extends Model
 {
+    use HasTranslations;
+
     protected $fillable = [
         'title', 'slug', 'description', 'cover', 'album_date', 'photos', 'videos', 'sort_order', 'is_published',
     ];

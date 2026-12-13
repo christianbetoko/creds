@@ -34,6 +34,8 @@ foreach ($categories as $slug => [$title, $eyebrow, $introTitle]) {
             ['key' => 'cta_title', 'label' => 'Titre de l’appel à l’action', 'type' => 'text', 'group' => 'Appel à l’action', 'default' => 'Devenir partenaire'],
             ['key' => 'cta_text', 'label' => 'Texte de l’appel à l’action', 'type' => 'textarea', 'group' => 'Appel à l’action', 'default' => 'Recherche collaborative, partenariats techniques et financiers, prestations d’expertise : construisons ensemble une coopération durable.'],
             ['key' => 'cta_button', 'label' => 'Bouton', 'type' => 'text', 'group' => 'Appel à l’action', 'default' => 'Devenir partenaire'],
+            ['key' => 'form_title', 'label' => 'Titre du formulaire', 'type' => 'text', 'group' => 'Formulaire de partenariat', 'default' => 'Proposer un partenariat'],
+            ['key' => 'form_text', 'label' => 'Texte du formulaire', 'type' => 'textarea', 'group' => 'Formulaire de partenariat', 'default' => 'Présentez votre institution et la coopération envisagée. L’Unité partenariats et mobilisation des ressources vous recontactera.'],
         ],
     ];
 }

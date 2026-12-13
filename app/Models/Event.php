@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
+    use HasTranslations;
+
     protected $fillable = [
         'title', 'slug', 'event_type', 'summary', 'description', 'image', 'starts_at', 'ends_at',
         'location', 'is_online', 'online_url', 'speakers', 'program', 'registration_enabled',
@@ -106,8 +109,8 @@ class Event extends Model
 
     public function dateRangeLabel(): string
     {
-        $start = $this->starts_at->locale('fr');
-        $end = $this->ends_at?->locale('fr');
+        $start = $this->starts_at;
+        $end = $this->ends_at;
 
         if (! $end || $end->isSameDay($start)) {
             return $start->translatedFormat('l j F Y');
@@ -142,7 +145,7 @@ class Event extends Model
             'text' => $this->title,
             'dates' => $this->starts_at->utc()->format('Ymd\THis\Z').'/'.$end->copy()->utc()->format('Ymd\THis\Z'),
             'details' => $this->summaryText(300),
-            'location' => $this->is_online ? ($this->online_url ?: 'En ligne') : (string) $this->location,
+            'location' => $this->is_online ? ($this->online_url ?: __('En ligne')) : (string) $this->location,
         ]);
     }
 
@@ -162,7 +165,7 @@ class Event extends Model
             'DTEND:'.$end->copy()->utc()->format('Ymd\THis\Z'),
             'SUMMARY:'.$escape($this->title),
             'DESCRIPTION:'.$escape($this->summaryText(300)),
-            'LOCATION:'.$escape($this->is_online ? 'En ligne' : (string) $this->location),
+            'LOCATION:'.$escape($this->is_online ? __('En ligne') : (string) $this->location),
             'URL:'.route('events.show', $this->slug),
             'END:VEVENT',
             'END:VCALENDAR',

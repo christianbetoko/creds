@@ -103,7 +103,20 @@
                         <p class="mb-0">{{ $c['cta_text'] }}</p>
                     </div>
                     <div class="col-lg-4 d-flex justify-content-lg-end">
-                        <a class="cp-btn cp-btn-primary" href="{{ route('contact') }}">{{ $c['cta_button'] }} <i class="ri-arrow-right-line"></i></a>
+                        <a class="cp-btn cp-btn-primary" href="#formulaire">{{ $c['cta_button'] }} <i class="ri-arrow-right-line"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section-space-bottom" id="formulaire">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-8">
+                    <h2 class="cp-title text-center">{{ $c['form_title'] }}</h2>
+                    <p class="text-center">{{ $c['form_text'] }}</p>
+                    <div style="background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px">
+                        <livewire:collaboration-form kind="partnership" :page="$slug" :key="'collab-partner-'.$slug" />
                     </div>
                 </div>
             </div>

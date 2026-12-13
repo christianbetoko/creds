@@ -1,6 +1,6 @@
 @if ($paginator->hasPages())
     <div class="common-pagination text-start">
-        <nav aria-label="Pagination">
+        <nav aria-label="{{ __('Pagination') }}">
             <ul>
                 @foreach ($elements as $element)
                     @if (is_array($element))
@@ -18,7 +18,7 @@
 
                 @if ($paginator->hasMorePages())
                     <li>
-                        <a class="is-next" href="{{ $paginator->nextPageUrl() }}" wire:click.prevent="nextPage('{{ $paginator->getPageName() }}')" rel="next" aria-label="Page suivante"></a>
+                        <a class="is-next" href="{{ $paginator->nextPageUrl() }}" wire:click.prevent="nextPage('{{ $paginator->getPageName() }}')" rel="next" aria-label="{{ __('Page suivante') }}"></a>
                     </li>
                 @endif
             </ul>

@@ -2,13 +2,13 @@
     @if($entreprise && $entreprise->is_maintenance)
    <div class="alert alert-danger alert-dismissible fade show rounded-0 border-0 m-0 py-2 text-white bg-danger" role="alert" style="z-index: 1060; relative: position;">
     <div class="container d-flex align-items-center justify-content-center text-center font-weight-bold">
-        <svg class="bi flex-shrink-0 me-2" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="Danger:">
+        <svg class="bi flex-shrink-0 me-2" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" role="img" aria-label="{{ __('Danger:') }}">
             <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
         </svg>
         <div class="small sm:text-base fw-semibold">
-            <strong>Maintenance en cours :</strong> Ce site est actuellement en cours de développement. Certains liens et fonctionnalités peuvent ne pas fonctionner pour le moment.
+            <strong>{{ __('Maintenance en cours :') }}</strong> {{ __('Ce site est actuellement en cours de développement. Certains liens et fonctionnalités peuvent ne pas fonctionner pour le moment.') }}
         </div>
-        <button type="button" class="btn-close btn-close-white p-2.5" data-bs-dismiss="alert" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white p-2.5" data-bs-dismiss="alert" aria-label="{{ __('Close') }}"></button>
     </div>
 </div>
 @endif
@@ -35,8 +35,14 @@
                         <div class="header-top-menu-wrapper gap-3">
                             
                             <div class="d-flex align-items-center flex-nowrap gap-3">
+                                <a class="d-flex align-items-center gap-1" href="{{ route('universites') }}#formulaire" style="color: var(--rs-white)">
+                                    <i class="ri-shake-hands-line" aria-hidden="true"></i>{{ __('Devenir partenaire') }}
+                                </a>
+                                <a class="d-flex align-items-center gap-1" href="{{ route('contact') }}" style="color: var(--rs-white)">
+                                    <i class="ri-mail-line" aria-hidden="true"></i>{{ __('Contact') }}
+                                </a>
                                 <a class="d-flex align-items-center gap-1" href="{{ route('adhesion') }}" style="color: var(--rs-white)">
-                                    <i class="ri-user-add-line" aria-hidden="true"></i>Adhérer
+                                    <i class="ri-user-add-line" aria-hidden="true"></i>{{ __('Adhérer') }}
                                 </a>
                                
                             </div>
@@ -69,10 +75,10 @@
                                     <i class="ri-close-fill has-close"></i>
                                     <i class="ri-search-line has-search"></i>
                                 </div>
-                                <form class="header-search-inner rs-stickys-form" action="#">
+                                <form class="header-search-inner rs-stickys-form" action="{{ route('search') }}" method="GET" role="search">
                                     <div class="header-search">
-                                        <input type="text" placeholder="Searching...">
-                                        <button type="submit"><i class="ri-search-line"></i></button>
+                                        <input type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" placeholder="{{ __('Rechercher sur le site…') }}" aria-label="{{ __('Rechercher sur le site') }}" minlength="2" maxlength="100" required>
+                                        <button type="submit" aria-label="{{ __('Lancer la recherche') }}"><i class="ri-search-line" aria-hidden="true"></i></button>
                                     </div>
                                 </form>
                             </div>
@@ -80,7 +86,7 @@
                             <!-- hamburger start -->
                             <div class="header-hamburger">
                                 <div class="sidebar-toggle">
-                                    <button class="header-bar-icon creds-menu-toggle" type="button" aria-label="Ouvrir le menu">
+                                    <button class="header-bar-icon creds-menu-toggle" type="button" aria-label="{{ __('Ouvrir le menu') }}">
                                         <span aria-hidden="true"></span>
                                         <span aria-hidden="true"></span>
                                         <span aria-hidden="true"></span>
@@ -93,8 +99,8 @@
                         <div class="header-btn">
                             <a class="rs-btn has-icon" href="{{ route('adhesion') }}">
                                 <span class="btn-text-wrap">
-                                <span class="text-default">Adhérer</span>
-                                <span class="text-hover">Adhérer</span>
+                                <span class="text-default">{{ __('Adhérer') }}</span>
+                                <span class="text-hover">{{ __('Adhérer') }}</span>
                                 </span>
                                 <span class="icon-box">
                                 <svg class="icon-first" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 17">
@@ -153,10 +159,10 @@
                                     <i class="ri-close-fill has-close"></i>
                                     <i class="ri-search-line has-search"></i>
                                 </div>
-                                <form class="header-search-inner rs-stickys-form" action="#">
+                                <form class="header-search-inner rs-stickys-form" action="{{ route('search') }}" method="GET" role="search">
                                     <div class="header-search">
-                                        <input type="text" placeholder="Searching...">
-                                        <button type="submit"><i class="ri-search-line"></i></button>
+                                        <input type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" placeholder="{{ __('Rechercher sur le site…') }}" aria-label="{{ __('Rechercher sur le site') }}" minlength="2" maxlength="100" required>
+                                        <button type="submit" aria-label="{{ __('Lancer la recherche') }}"><i class="ri-search-line" aria-hidden="true"></i></button>
                                     </div>
                                 </form>
                             </div>
@@ -164,7 +170,7 @@
                             <!-- hamburger start -->
                             <div class="header-hamburger">
                                 <div class="sidebar-toggle">
-                                    <button class="header-bar-icon creds-menu-toggle" type="button" aria-label="Ouvrir le menu">
+                                    <button class="header-bar-icon creds-menu-toggle" type="button" aria-label="{{ __('Ouvrir le menu') }}">
                                         <span aria-hidden="true"></span>
                                         <span aria-hidden="true"></span>
                                         <span aria-hidden="true"></span>
@@ -177,8 +183,8 @@
                     <div class="header-btn">
                             <a class="rs-btn has-icon" href="{{ route('adhesion') }}">
                                 <span class="btn-text-wrap">
-                                <span class="text-default">Adhérer</span>
-                                <span class="text-hover">Adhérer</span>
+                                <span class="text-default">{{ __('Adhérer') }}</span>
+                                <span class="text-hover">{{ __('Adhérer') }}</span>
                                 </span>
                                 <span class="icon-box">
                                 <svg class="icon-first" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 17">
@@ -237,7 +243,7 @@
                     </div>
                     <div class="offcanvas-about mb-30 d-none d-xl-block">
                         <p>
-                            {{ $entreprise?->name ?? 'CREDS' }} mène des activités de recherche, de formation et d’expertise pour contribuer au développement social et environnemental.
+                            {{ __(':name mène des activités de recherche, de formation et d’expertise pour contribuer au développement social et environnemental.', ['name' => $entreprise?->name ?? 'CREDS']) }}
                         </p>
                     </div>
                     <div class="mobile-menu">
@@ -246,7 +252,7 @@
                         </div>
                     </div>
                     <div class="offcanvas-contact has-theme-green-two mb-30">
-                        <h4 class="offcanvas-title-meta">Coordonnées du CREDS</h4>
+                        <h4 class="offcanvas-title-meta">{{ __('Coordonnées du CREDS') }}</h4>
                         <ul>
                             @if (filled($entreprise?->address))
                             <li class="d-flex gap-15">
@@ -289,10 +295,16 @@
                             @endif
                         </ul>
                     </div>
+                    @include('partials.social-links', ['class' => 'offcanvas-social creds-offcanvas-social mb-30', 'linkClass' => ''])
                 </div>
             </div>
         </div>
     </div>
+    <style>
+        .creds-offcanvas-social{display:flex;flex-wrap:wrap;gap:10px}
+        .creds-offcanvas-social a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--rs-theme-green-two);color:#fff;font-size:18px;transition:.25s}
+        .creds-offcanvas-social a:hover{background:var(--rs-theme-blue);color:#fff;transform:translateY(-3px)}
+    </style>
     <div class="offcanvas-overlay"></div>
     <div class="offcanvas-overlay-white"></div>
     <!-- Offcanvas area start -->

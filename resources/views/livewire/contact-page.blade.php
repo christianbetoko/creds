@@ -11,7 +11,7 @@
                                     <ul>
                                         <li class="rs-breadcumb-item">
                                             <a href="{{ route('home') }}">
-                                                Accueil
+                                                {{ __('Accueil') }}
                                             </a>
                                             <span class="rs-breadcrumb-icon">
                                     <svg class="e-font-icon-svg e-fas-angle-double-right" viewBox="0 0 448 512"
@@ -23,16 +23,16 @@
                                  </span>
                                         </li>
                                         <li class="rs-breadcumb-item">
-                                            Contact
+                                            {{ __('Contact') }}
                                         </li>
                                     </ul>
                                 </nav>
                             </div>
                             <div class="rs-breadcrumb-title-wrapper">
-                                <h1 class="rs-breadcrumb-title">Contact</h1>
+                                <h1 class="rs-breadcrumb-title">{{ __('Contact') }}</h1>
                                 <span class="rs-breadcrumb-line"></span>
                             </div>
-                            <p class="rs-breadcrumb-desc">Une question ? L’équipe du CREDS est à votre écoute.</p>
+                            <p class="rs-breadcrumb-desc">{{ __('Une question ? L’équipe du CREDS est à votre écoute.') }}</p>
                         </div>
                     </div>
                 </div>
@@ -48,7 +48,7 @@
                         <div class="rs-contact-wrapper">
                             <div class="rs-contact-item">
                                 <div class="rs-contact-shape">
-                                    <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="image">
+                                    <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="{{ __('image') }}">
                                 </div>
                                 <div class="rs-contact-icon">
                                     <span>
@@ -60,7 +60,7 @@
                            </span>
                                 </div>
                                 <div class="rs-contact-content">
-                                    <h5 class="rs-contact-title">Adresse e-mail</h5>
+                                    <h5 class="rs-contact-title">{{ __('Adresse e-mail') }}</h5>
                                     <div class="rs-contact-links">
                                         <a href="mailto:{{ $entreprise?->email }}">{{ $entreprise?->email }}</a>
                                     </div>
@@ -68,7 +68,7 @@
                             </div>
                             <div class="rs-contact-item">
                                 <div class="rs-contact-shape">
-                                    <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="image">
+                                    <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="{{ __('image') }}">
                                 </div>
                                 <div class="rs-contact-icon">
                                     <span>
@@ -107,7 +107,7 @@
                            </span>
                                 </div>
                                 <div class="rs-contact-content">
-                                    <h5 class="rs-contact-title">Téléphone</h5>
+                                    <h5 class="rs-contact-title">{{ __('Téléphone') }}</h5>
                                     <div class="rs-contact-links">
                                         <a href="tel:{{ $entreprise?->phone }}">{{ $entreprise?->phone }}</a>
                                         
@@ -116,7 +116,7 @@
                             </div>
                             <div class="rs-contact-item">
                                 <div class="rs-contact-shape">
-                                    <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="image">
+                                    <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="{{ __('image') }}">
                                 </div>
                                 <div class="rs-contact-icon">
                                     <span>
@@ -131,7 +131,7 @@
                            </span>
                                 </div>
                                 <div class="rs-contact-content">
-                                    <h5 class="rs-contact-title">Adresse</h5>
+                                    <h5 class="rs-contact-title">{{ __('Adresse') }}</h5>
                                     <div class="rs-contact-links">
                                         <p>{{ $entreprise?->address }}</p>
                                     </div>
@@ -145,6 +145,50 @@
         </div>
         <!-- contact area end -->
 
+        <!-- autres demandes (cahier des charges, PAGE 34) -->
+        <div class="pb-30">
+            <style>
+                .creds-contact-social{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:22px 26px}
+                .creds-contact-social h5{margin:0 0 4px}
+                .creds-contact-social p{margin:0;font-size:15px}
+                .creds-contact-social-list{display:flex;flex-wrap:wrap;gap:10px}
+                .creds-contact-social-list a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rs-border-primary);border-radius:50px;padding:9px 18px;font-weight:600;font-size:14px;color:var(--rs-title-primary);transition:.25s}
+                .creds-contact-social-list a i{font-size:18px;color:var(--rs-theme-green-two);transition:.25s}
+                .creds-contact-social-list a:hover{background:var(--rs-theme-blue);border-color:var(--rs-theme-blue);color:#fff}
+                .creds-contact-social-list a:hover i{color:#fff}
+            </style>
+            <div class="container">
+                <div class="creds-contact-social">
+                    <div>
+                        <h5>{{ __('Proposer une collaboration') }}</h5>
+                        <p>{{ __('Des formulaires dédiés pour transmettre votre demande au bon service.') }}</p>
+                    </div>
+                    <div class="creds-contact-social-list">
+                        <a href="{{ route('navigation.projets') }}#formulaire"><i class="ri-lightbulb-line" aria-hidden="true"></i><span>{{ __('Proposer un projet') }}</span></a>
+                        <a href="{{ route('navigation.etudes') }}#formulaire"><i class="ri-briefcase-4-line" aria-hidden="true"></i><span>{{ __('Demander une expertise') }}</span></a>
+                        <a href="{{ route('universites') }}#formulaire"><i class="ri-shake-hands-line" aria-hidden="true"></i><span>{{ __('Proposer un partenariat') }}</span></a>
+                        <a href="{{ route('mobilisation-ressources') }}#formulaire"><i class="ri-hand-coin-line" aria-hidden="true"></i><span>{{ __('Proposer un financement') }}</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @php($socialLinks = \App\Models\SocialLink::forSite())
+        @if ($socialLinks->isNotEmpty())
+        <!-- réseaux sociaux officiels (cahier des charges, PAGE 34) -->
+        <div class="pb-30">
+            <div class="container">
+                <div class="creds-contact-social">
+                    <div>
+                        <h5>{{ __('Réseaux sociaux officiels') }}</h5>
+                        <p>{{ __('Suivez l’actualité scientifique du CREDS.') }}</p>
+                    </div>
+                    @include('partials.social-links', ['socialLinks' => $socialLinks, 'class' => 'creds-contact-social-list', 'withLabel' => true])
+                </div>
+            </div>
+        </div>
+        @endif
+
         <!-- contact area start -->
         <section class="rs-contact-area rs-contact-four section-space-bottom">
             <div class="container">
@@ -153,10 +197,13 @@
                         <div class="rs-contact-wrapper">
                             <div class="rs-contact-form">
                                 <div class="section-title-wrapper mb-30">
-                                    <h3 class="rs-contact-form-title rs-split-text-enable split-in-left mb-10">Nous contacter
+                                    <h3 class="rs-contact-form-title rs-split-text-enable split-in-left mb-10">{{ __('Nous contacter') }}
                                     </h3>
                                 </div>
                                 <form id="livewire-contact-form" wire:submit="envoyer">
+                                    <div style="position:absolute;left:-9999px" aria-hidden="true">
+                                        <input type="text" wire:model="website" tabindex="-1" autocomplete="off">
+                                    </div>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box">
@@ -165,7 +212,7 @@
                                                         id="first_name"
                                                         name="first_name"
                                                         type="text"
-                                                        placeholder="Prénom*"
+                                                        placeholder="{{ __('Prénom*') }}"
                                                         autocomplete="given-name"
                                                         wire:model.blur="first_name"
                                                         maxlength="255"
@@ -186,7 +233,7 @@
                                                         id="last_name"
                                                         name="last_name"
                                                         type="text"
-                                                        placeholder="Nom*"
+                                                        placeholder="{{ __('Nom*') }}"
                                                         autocomplete="family-name"
                                                         wire:model.blur="last_name"
                                                         maxlength="255"
@@ -207,7 +254,7 @@
                                                         id="email"
                                                         name="email"
                                                         type="email"
-                                                        placeholder="Adresse e-mail*"
+                                                        placeholder="{{ __('Adresse e-mail*') }}"
                                                         autocomplete="email"
                                                         wire:model.blur="email"
                                                         maxlength="255"
@@ -227,7 +274,7 @@
                                                     <textarea
                                                         id="message"
                                                         name="message"
-                                                        placeholder="Message*"
+                                                        placeholder="{{ __('Message*') }}"
                                                         wire:model.blur="message"
                                                         maxlength="255"
                                                         required
@@ -243,7 +290,7 @@
                                         <div class="col-md-12">
                                             <div class="rs-form-check">
                                                 <input id="terms" name="terms" type="checkbox" wire:model="terms" required>
-                                                <label for="terms">J’ai lu et j’accepte les conditions générales.</label>
+                                                <label for="terms">{{ __('J’ai lu et j’accepte les conditions générales.') }}</label>
                                                 @error('terms')
                                                     <p class="text-danger small mt-1" role="alert">{{ $message }}</p>
                                                 @enderror
@@ -257,8 +304,8 @@
                                                     wire:loading.attr="disabled"
                                                     wire:target="envoyer"
                                                 >
-                                                    <span wire:loading.remove wire:target="envoyer">Envoyer le message</span>
-                                                    <span wire:loading wire:target="envoyer" role="status">Envoi en cours…</span>
+                                                    <span wire:loading.remove wire:target="envoyer">{{ __('Envoyer le message') }}</span>
+                                                    <span wire:loading wire:target="envoyer" role="status">{{ __('Envoi en cours…') }}</span>
                                                 </button>
                                             </div>
                                         </div>

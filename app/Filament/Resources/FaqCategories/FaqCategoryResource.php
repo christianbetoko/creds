@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\FaqCategories;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\FaqCategories\Pages\ManageFaqCategories;
 use App\Models\FaqCategory;
 use BackedEnum;
@@ -36,11 +37,11 @@ class FaqCategoryResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('name')->label('Nom')->required()->maxLength(100),
             TextInput::make('sort_order')->label('Ordre')->numeric()->default(0),
             Toggle::make('is_active')->label('Active')->default(true),
-        ])->columns(2);
+        ])->columns(2), 'faq_categories');
     }
 
     public static function table(Table $table): Table

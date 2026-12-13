@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Projects;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Projects\Pages\ManageProjects;
 use App\Models\Program;
 use App\Models\Project;
@@ -42,10 +43,13 @@ class ProjectResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('title')->label('Titre')->required()->maxLength(255)->columnSpanFull(),
             Select::make('program_id')->label('Programme')
                 ->options(fn () => Program::orderBy('sort_order')->pluck('title', 'id')->all())->native(false),
+            Select::make('members')->label('Chercheurs du CREDS')
+                ->relationship('members', 'name')->multiple()->searchable()->preload()
+                ->helperText('Affichés avec leur fiche sur la page du projet.'),
             Select::make('status')->label('Statut')->options(Project::STATUSES)->default('ongoing')->required()->native(false),
             TextInput::make('location')->label('Localisation')->maxLength(255),
             TextInput::make('funding')->label('Financement')->maxLength(255),
@@ -62,7 +66,7 @@ class ProjectResource extends Resource
             FileUpload::make('image')->label('Image')->image()->disk('public')->directory('projects')->imageEditor(),
             Toggle::make('is_featured')->label('À la une'),
             Toggle::make('is_published')->label('Publié')->default(false),
-        ])->columns(2);
+        ])->columns(2), 'projects');
     }
 
     public static function table(Table $table): Table

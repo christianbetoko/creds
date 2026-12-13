@@ -4,7 +4,7 @@
         $shareDescription = $opportunity->summaryText(200) ?: $opportunity->title;
         $shareImage = $opportunity->imageUrl() ?? asset('creds.png');
         $c = [
-            'breadcrumb_label' => 'Opportunités & Carrières',
+            'breadcrumb_label' => __('Opportunités & Carrières'),
             'title' => $opportunity->title,
             'subtitle' => trim(($opportunity->type?->name ?? '').($opportunity->organisation ? ' · '.$opportunity->organisation : '')),
         ];
@@ -47,34 +47,34 @@
                     <span class="cp-eyebrow">{{ $opportunity->type?->name }}</span>
                     <h2 class="cp-title">{{ $opportunity->title }}</h2>
                     @if ($opportunity->summary)<p style="font-size:18px">{{ $opportunity->summary }}</p>@endif
-                    @if ($opportunity->description)<div class="mb-30">{!! $opportunity->description !!}</div>@endif
+                    @if ($opportunity->description)<div class="mb-30">{!! str((string) $opportunity->description)->sanitizeHtml() !!}</div>@endif
 
                     @if ($opportunity->eligibility)
-                        <h3 class="cp-title" style="font-size:24px">Conditions d’éligibilité</h3>
+                        <h3 class="cp-title" style="font-size:24px">{{ __('Conditions d’éligibilité') }}</h3>
                         <p class="mb-30" style="white-space:pre-line">{{ $opportunity->eligibility }}</p>
                     @endif
                     @if ($opportunity->how_to_apply)
-                        <h3 class="cp-title" style="font-size:24px">Comment postuler</h3>
+                        <h3 class="cp-title" style="font-size:24px">{{ __('Comment postuler') }}</h3>
                         <p class="mb-30" style="white-space:pre-line">{{ $opportunity->how_to_apply }}</p>
                     @endif
 
                     @unless ($opportunity->isClosed())
                         @if ($opportunity->apply_url)
-                            <a class="cp-btn cp-btn-primary" href="{{ $opportunity->apply_url }}" target="_blank" rel="noopener">Postuler en ligne (site externe)</a>
+                            <a class="cp-btn cp-btn-primary" href="{{ $opportunity->apply_url }}" target="_blank" rel="noopener">{{ __('Postuler en ligne (site externe)') }}</a>
                         @elseif ($opportunity->apply_email && ! $opportunity->accepts_applications)
-                            <a class="cp-btn cp-btn-primary" href="mailto:{{ $opportunity->apply_email }}">Postuler par e-mail</a>
+                            <a class="cp-btn cp-btn-primary" href="mailto:{{ $opportunity->apply_email }}">{{ __('Postuler par e-mail') }}</a>
                         @endif
                         @if ($opportunity->accepts_applications)
-                            <a class="cp-btn cp-btn-primary" href="#candidature">Postuler</a>
+                            <a class="cp-btn cp-btn-primary" href="#candidature">{{ __('Postuler') }}</a>
                         @endif
                     @endunless
                     @if ($opportunity->fileUrl())
-                        <a class="cp-btn cp-btn-outline" href="{{ $opportunity->fileUrl() }}" target="_blank" rel="noopener">Télécharger l’appel</a>
+                        <a class="cp-btn cp-btn-outline" href="{{ $opportunity->fileUrl() }}" target="_blank" rel="noopener">{{ __('Télécharger l’appel') }}</a>
                     @endif
 
                     @if ($opportunity->accepts_applications)
                         <div class="cp-card cp-card-light mt-40">
-                            <h3 class="cp-title" style="font-size:24px">Déposer ma candidature</h3>
+                            <h3 class="cp-title" style="font-size:24px">{{ __('Déposer ma candidature') }}</h3>
                             <livewire:opportunity-application-form :opportunity="$opportunity" :key="'apply-'.$opportunity->id" />
                         </div>
                     @endif
@@ -82,25 +82,25 @@
 
                 <div class="col-lg-4">
                     <aside class="opd-side">
-                        @if ($opportunity->isClosed())<p class="cp-badge mb-3"><span>Clôturé</span></p>@endif
+                        @if ($opportunity->isClosed())<p class="cp-badge mb-3"><span>{{ __('Clôturé') }}</span></p>@endif
                         <ul>
-                            @if ($opportunity->deadline)<li><i class="ri-calendar-line"></i><span>Date limite : {{ $opportunity->deadline->translatedFormat('j F Y') }}</span></li>@endif
+                            @if ($opportunity->deadline)<li><i class="ri-calendar-line"></i><span>{{ __('Date limite : :date', ['date' => $opportunity->deadline->translatedFormat(__('j F Y'))]) }}</span></li>@endif
                             @if ($opportunity->organisation)<li><i class="ri-building-line"></i><span>{{ $opportunity->organisation }}</span></li>@endif
                             @if ($opportunity->location)<li><i class="ri-map-pin-line"></i><span>{{ $opportunity->location }}</span></li>@endif
                         </ul>
                         <div class="opd-share">
-                            <strong class="d-block mb-2">Partager</strong>
-                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="ri-facebook-fill"></i></a>
-                            <a href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&text={{ urlencode($opportunity->title) }}" target="_blank" rel="noopener" aria-label="X"><i class="ri-twitter-x-fill"></i></a>
-                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a>
-                            <a href="https://wa.me/?text={{ urlencode($opportunity->title.' '.$shareUrl) }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ri-whatsapp-fill"></i></a>
+                            <strong class="d-block mb-2">{{ __('Partager') }}</strong>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="{{ __('Facebook') }}"><i class="ri-facebook-fill"></i></a>
+                            <a href="https://twitter.com/intent/tweet?url={{ urlencode($shareUrl) }}&text={{ urlencode($opportunity->title) }}" target="_blank" rel="noopener" aria-label="{{ __('X') }}"><i class="ri-twitter-x-fill"></i></a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($shareUrl) }}" target="_blank" rel="noopener" aria-label="{{ __('LinkedIn') }}"><i class="ri-linkedin-fill"></i></a>
+                            <a href="https://wa.me/?text={{ urlencode($opportunity->title.' '.$shareUrl) }}" target="_blank" rel="noopener" aria-label="{{ __('WhatsApp') }}"><i class="ri-whatsapp-fill"></i></a>
                         </div>
                     </aside>
                 </div>
             </div>
 
             @if ($related->isNotEmpty())
-                <h3 class="cp-title mt-50" style="font-size:24px">Autres opportunités ouvertes</h3>
+                <h3 class="cp-title mt-50" style="font-size:24px">{{ __('Autres opportunités ouvertes') }}</h3>
                 <div class="row g-3">
                     @foreach ($related as $r)
                         <div class="col-md-4">

@@ -25,11 +25,25 @@ class TeamMemberForm
                     TextInput::make('role')->label('Fonction / rôle')->maxLength(255),
                     TextInput::make('grade')->label('Grade / diplôme')->maxLength(255),
                     TextInput::make('institution')->label('Institution')->maxLength(255),
-                    TextInput::make('expertise')->label('Domaine d’expertise')->maxLength(255),
+                    TextInput::make('expertise')->label('Domaine(s) d’expertise')->maxLength(255),
+                    TextInput::make('slug')->label('Adresse de la fiche')->prefix('/chercheur/')->alphaDash()->maxLength(255)
+                        ->unique(ignoreRecord: true)->helperText('Générée automatiquement à partir du nom si vide.'),
                     FileUpload::make('photo')->label('Photo')->image()->imageEditor()
                         ->disk('public')->directory('team')->columnSpanFull(),
+                    Textarea::make('qualification')->label('Synthèse de qualification (diplômes, parcours)')->rows(3)->columnSpanFull(),
                     Textarea::make('bio')->label('Courte biographie')->rows(4)->columnSpanFull(),
                 ])->columns(2),
+
+            Section::make('Rattachements scientifiques')
+                ->description('Liens affichés sur la fiche du chercheur et sur les pages des programmes, projets et publications.')
+                ->schema([
+                    Select::make('programs')->label('Programme(s) scientifique(s)')
+                        ->relationship('programs', 'title')->multiple()->preload()->searchable(),
+                    Select::make('projects')->label('Projets')
+                        ->relationship('projects', 'title')->multiple()->preload()->searchable(),
+                    Select::make('publications')->label('Publications (auteur ou co-auteur)')
+                        ->relationship('publications', 'title')->multiple()->searchable()->columnSpanFull(),
+                ])->columns(2)->collapsible(),
 
             Section::make('Contact et réseaux sociaux')
                 ->description('Seuls les champs renseignés sont affichés sur le site.')

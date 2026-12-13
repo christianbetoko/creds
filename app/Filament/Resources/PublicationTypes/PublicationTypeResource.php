@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\PublicationTypes;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\PublicationTypes\Pages\ManagePublicationTypes;
 use App\Models\PublicationType;
 use BackedEnum;
@@ -44,7 +45,7 @@ class PublicationTypeResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('name')->label('Nom')->required()->maxLength(100),
             TextInput::make('slug')->label('Identifiant')->required()->maxLength(100)
                 ->unique(ignoreRecord: true)->alphaDash()
@@ -55,7 +56,7 @@ class PublicationTypeResource extends Resource
                 ->options(fn () => static::pageOptions())->native(false)->required(),
             TextInput::make('sort_order')->label('Ordre')->numeric()->default(0),
             Toggle::make('is_active')->label('Actif')->default(true),
-        ])->columns(2);
+        ])->columns(2), 'publication_types');
     }
 
     public static function table(Table $table): Table

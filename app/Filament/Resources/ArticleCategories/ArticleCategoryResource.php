@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ArticleCategories;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\ArticleCategories\Pages\ManageArticleCategories;
 use App\Filament\Resources\ArticleCategories\Schemas\ArticleCategoryForm;
 use App\Filament\Resources\ArticleCategories\Tables\ArticleCategoriesTable;
@@ -30,7 +31,7 @@ class ArticleCategoryResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return ArticleCategoryForm::configure($schema);
+        return EnglishTranslation::append(ArticleCategoryForm::configure($schema), 'article_categories');
     }
 
     public static function table(Table $table): Table

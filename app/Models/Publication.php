@@ -2,15 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
 class Publication extends Model
 {
+    use HasTranslations;
+
     protected $fillable = [
-        'publication_type_id', 'title', 'slug', 'authors', 'year', 'published_at', 'abstract', 'keywords',
+        'publication_type_id', 'program_id', 'title', 'slug', 'authors', 'year', 'published_at', 'abstract', 'keywords',
         'source', 'programme', 'doi', 'identifier', 'file', 'url', 'cover', 'is_featured', 'is_published', 'downloads',
     ];
 
@@ -39,6 +43,23 @@ class Publication extends Model
     public function type(): BelongsTo
     {
         return $this->belongsTo(PublicationType::class, 'publication_type_id');
+    }
+
+    public function program(): BelongsTo
+    {
+        return $this->belongsTo(Program::class);
+    }
+
+    /** Chercheurs du CREDS auteurs ou co-auteurs (fiches liées). */
+    public function members(): BelongsToMany
+    {
+        return $this->belongsToMany(TeamMember::class);
+    }
+
+    /** Programme affiché : le programme lié, sinon le texte libre historique. */
+    public function programmeLabel(): ?string
+    {
+        return $this->program?->title ?: $this->programme;
     }
 
     public function scopePublished(Builder $query): Builder
@@ -77,7 +98,7 @@ class Publication extends Model
             $this->year ? '('.$this->year.')' : null,
             $this->title.'.',
             $this->source ? $this->source.'.' : null,
-            $this->doi ? 'DOI : '.$this->doi : null,
+            $this->doi ? __('DOI :').' '.$this->doi : null,
         ])->filter()->implode(' '));
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Trainings;
 
+use App\Filament\Support\UploadTypes;
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\Trainings\Pages\ManageTrainings;
 use App\Models\Training;
 use App\Models\TrainingType;
@@ -42,7 +44,7 @@ class TrainingResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             TextInput::make('title')->label('Titre')->required()->maxLength(255)->columnSpanFull(),
             Select::make('training_type_id')->label('Type')
                 ->options(fn () => TrainingType::orderBy('sort_order')->pluck('name', 'id')->all())
@@ -65,12 +67,12 @@ class TrainingResource extends Resource
             Textarea::make('objectives')->label('Objectifs')->rows(4)->columnSpanFull(),
             Textarea::make('audience')->label('Public cible')->rows(3)->columnSpanFull(),
             Textarea::make('prerequisites')->label('Prérequis')->rows(3)->columnSpanFull(),
-            FileUpload::make('file')->label('Programme (PDF…)')->disk('public')->directory('trainings')->maxSize(20480),
+            FileUpload::make('file')->acceptedFileTypes(UploadTypes::DOCUMENTS)->label('Programme (PDF…)')->disk('public')->directory('trainings')->maxSize(20480),
             FileUpload::make('image')->label('Image')->image()->disk('public')->directory('training-images')->imageEditor(),
             Toggle::make('accepts_registrations')->label('Recevoir les inscriptions sur le site')->default(true),
             Toggle::make('is_featured')->label('À la une'),
             Toggle::make('is_published')->label('Publié')->default(false),
-        ])->columns(2);
+        ])->columns(2), 'trainings');
     }
 
     public static function table(Table $table): Table

@@ -53,6 +53,6 @@ class ActualitesPage extends Component
             'articles' => $articles,
             'activeCategory' => $category,
             ...ActualitesSidebar::data(),
-        ])->title('Actualités & Médias - CREDS');
+        ])->title(__('Actualités & Médias').' - CREDS');
     }
 }

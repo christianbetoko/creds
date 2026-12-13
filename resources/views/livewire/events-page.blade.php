@@ -56,14 +56,14 @@
                 <div class="ev-hero mt-40" wire:key="next-{{ $next->id }}">
                     <div class="big">
                         <strong>{{ $next->starts_at->format('d') }}</strong>
-                        <span>{{ $next->starts_at->locale('fr')->translatedFormat('F Y') }}</span>
+                        <span>{{ $next->starts_at->translatedFormat('F Y') }}</span>
                     </div>
                     <div>
                         <span style="text-transform:uppercase;letter-spacing:.08em;font-size:13px;opacity:.85">{{ $c['next_label'] }}</span>
                         <h3>{{ $next->title }}</h3>
                         <div class="ev-meta" style="color:#fff">
                             <span><i class="ri-time-line"></i>{{ $next->dateRangeLabel() }}@if ($next->timeLabel()) · {{ $next->timeLabel() }}@endif</span>
-                            <span><i class="ri-map-pin-line"></i>{{ $next->is_online ? 'En ligne' : ($next->location ?: 'Lieu à préciser') }}</span>
+                            <span><i class="ri-map-pin-line"></i>{{ $next->is_online ? __('En ligne') : ($next->location ?: __('Lieu à préciser')) }}</span>
                         </div>
                     </div>
                     <div class="d-flex flex-column gap-2">
@@ -110,15 +110,15 @@
         <div class="container">
             <div class="ev-cal">
                 <div class="ev-cal-head">
-                    <button type="button" wire:click="shiftMonth(-1)" aria-label="Mois précédent"><i class="ri-arrow-left-s-line"></i></button>
+                    <button type="button" wire:click="shiftMonth(-1)" aria-label="{{ __('Mois précédent') }}"><i class="ri-arrow-left-s-line"></i></button>
                     <div class="text-center">
-                        <h4>{{ $c['calendar_title'] }} · {{ $monthStart->copy()->locale('fr')->translatedFormat('F Y') }}</h4>
-                        <button type="button" wire:click="today" style="width:auto;padding:0 14px;height:30px;border-radius:999px;margin-top:6px;font-size:13px">Aujourd’hui</button>
+                        <h4>{{ $c['calendar_title'] }} · {{ $monthStart->copy()->translatedFormat('F Y') }}</h4>
+                        <button type="button" wire:click="today" style="width:auto;padding:0 14px;height:30px;border-radius:999px;margin-top:6px;font-size:13px">{{ __('Aujourd’hui') }}</button>
                     </div>
-                    <button type="button" wire:click="shiftMonth(1)" aria-label="Mois suivant"><i class="ri-arrow-right-s-line"></i></button>
+                    <button type="button" wire:click="shiftMonth(1)" aria-label="{{ __('Mois suivant') }}"><i class="ri-arrow-right-s-line"></i></button>
                 </div>
                 <div class="ev-grid">
-                    @foreach (['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'] as $d)
+                    @foreach ([__('Lun'),__('Mar'),__('Mer'),__('Jeu'),__('Ven'),__('Sam'),__('Dim')] as $d)
                         <div class="ev-dow">{{ $d }}</div>
                     @endforeach
                     @for ($i = 1; $i < $monthStart->dayOfWeekIso; $i++)

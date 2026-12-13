@@ -20,6 +20,8 @@ public $contactMessage;
     public function __construct(ContactMessage $message)
     {
         $this->contactMessage = $message;
+        // Mail en file d'attente : on garde la langue du visiteur au moment de l'envoi du formulaire.
+        $this->locale(app()->getLocale());
     }
 
     /**
@@ -28,7 +30,7 @@ public $contactMessage;
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Confirmation de votre message - CREDS',
+            subject: __('Confirmation de votre message').' - CREDS',
         );
     }
 

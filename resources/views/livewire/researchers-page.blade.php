@@ -29,11 +29,12 @@
                                 @else
                                     <div style="width:110px;height:110px;border-radius:50%;background:var(--rs-theme-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700">{{ $m->initials() }}</div>
                                 @endif
-                                <h3>{{ $m->name }}</h3>
+                                <h3><a href="{{ $m->profileUrl() }}">{{ $m->name }}</a></h3>
                                 @if ($m->grade)<span class="ct-tag">{{ $m->grade }}</span>@endif
                                 @if ($m->institution)<div class="ct-meta justify-content-center">{{ $m->institution }}</div>@endif
                                 @if ($m->expertise)<p style="margin:0;font-size:14px">{{ $m->expertise }}</p>@endif
-                                <div class="ct-share mt-auto">
+                                <a class="cp-link justify-content-center" href="{{ $m->profileUrl() }}">{{ __('Voir le profil') }} <i class="ri-arrow-right-line"></i></a>
+                                <div class="ct-share">
                                     @foreach ($m->socialLinks() as $l)
                                         <a href="{{ $l['url'] }}" @if (! str_starts_with($l['url'], 'mailto:')) target="_blank" rel="noopener" @endif aria-label="{{ $l['label'] }}" title="{{ $l['label'] }}"><i class="{{ $l['icon'] }}"></i></a>
                                     @endforeach

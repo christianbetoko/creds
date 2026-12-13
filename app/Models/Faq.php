@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Faq extends Model
 {
+    use HasTranslations;
+
     protected $fillable = ['faq_category_id', 'question', 'answer', 'sort_order', 'is_published'];
 
     protected $casts = ['is_published' => 'boolean', 'sort_order' => 'integer'];

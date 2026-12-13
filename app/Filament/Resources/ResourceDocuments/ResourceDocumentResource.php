@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\ResourceDocuments;
 
+use App\Filament\Support\UploadTypes;
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\ResourceDocuments\Pages\ManageResourceDocuments;
 use App\Models\DocumentType;
 use App\Models\ResourceDocument;
@@ -41,7 +43,7 @@ class ResourceDocumentResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
             Select::make('type')->label('Type')
                 ->options(DocumentType::orderBy('sort_order')->pluck('name', 'slug')->all())
                 ->required()->native(false)
@@ -50,12 +52,12 @@ class ResourceDocumentResource extends Resource
             TextInput::make('author')->label('Auteur(s)')->maxLength(255),
             TextInput::make('year')->label('Année')->numeric()->minValue(1900)->maxValue(2100),
             Textarea::make('description')->label('Description')->rows(3)->maxLength(1000)->columnSpanFull(),
-            FileUpload::make('file')->label('Fichier (PDF…)')->disk('public')->directory('library')->maxSize(51200),
+            FileUpload::make('file')->acceptedFileTypes(UploadTypes::DOCUMENTS)->label('Fichier (PDF…)')->disk('public')->directory('library')->maxSize(51200),
             TextInput::make('url')->label('Lien externe (si pas de fichier)')->url()->maxLength(255),
             FileUpload::make('cover')->label('Couverture')->image()->disk('public')->directory('library-covers')->imageEditor(),
             Toggle::make('is_featured')->label('À la une'),
             Toggle::make('is_published')->label('Publié')->default(false),
-        ])->columns(2);
+        ])->columns(2), 'resource_documents');
     }
 
     public static function table(Table $table): Table

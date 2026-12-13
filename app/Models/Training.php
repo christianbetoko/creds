@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\HasUniqueSlug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Illuminate\Support\Str;
 
 class Training extends Model
 {
-    use HasUniqueSlug;
+    use HasUniqueSlug, HasTranslations;
 
     public const FORMATS = [
         'presentiel' => 'Présentiel',
@@ -95,7 +96,7 @@ class Training extends Model
 
     public function formatLabel(): ?string
     {
-        return self::FORMATS[$this->format] ?? $this->format;
+        return $this->format ? __(self::FORMATS[$this->format] ?? $this->format) : null;
     }
 
     public function dates(): ?string

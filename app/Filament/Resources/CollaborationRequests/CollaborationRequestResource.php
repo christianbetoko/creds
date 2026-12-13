@@ -59,6 +59,11 @@ class CollaborationRequestResource extends Resource
             TextInput::make('organisation')->label('Organisation')->disabled()->dehydrated(false),
             TextInput::make('subject')->label('Objet')->disabled()->dehydrated(false)->columnSpanFull(),
             Textarea::make('message')->label('Message')->rows(6)->disabled()->dehydrated(false)->columnSpanFull(),
+            \Filament\Forms\Components\Placeholder::make('attachment')->label('Pièce jointe')
+                ->content(fn (?CollaborationRequest $record) => $record?->attachment_path
+                    ? new \Illuminate\Support\HtmlString('<a href="'.e(route('admin.collaboration-requests.file', $record)).'" class="text-primary-600 underline">'.e($record->attachment_name ?: 'Télécharger').'</a>')
+                    : 'Aucune')
+                ->columnSpanFull(),
             Select::make('status')->label('Statut')->options(CollaborationRequest::STATUSES)->required(),
             Textarea::make('admin_note')->label('Note interne')->rows(3)->columnSpanFull(),
         ])->columns(2);
@@ -74,6 +79,9 @@ class CollaborationRequestResource extends Resource
                 TextColumn::make('kind')->label('Type')->badge()
                     ->formatStateUsing(fn (string $state) => CollaborationRequest::KINDS[$state] ?? $state),
                 TextColumn::make('page')->label('Page')->color('gray'),
+                \Filament\Tables\Columns\IconColumn::make('has_attachment')->label('PJ')
+                    ->state(fn (CollaborationRequest $r) => filled($r->attachment_path))->boolean()
+                    ->trueIcon('heroicon-o-paper-clip')->falseIcon('heroicon-o-minus'),
                 TextColumn::make('status')->label('Statut')->badge()
                     ->formatStateUsing(fn (string $state) => CollaborationRequest::STATUSES[$state] ?? $state)
                     ->color(fn (string $state) => match ($state) {

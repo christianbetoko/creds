@@ -1,11 +1,11 @@
-<div class="d-inline-flex gap-1" role="group" aria-label="Language switcher">
+<div class="d-inline-flex gap-1" role="group" aria-label="{{ __('Language switcher') }}">
     <button
         type="button"
         wire:click="setLanguage('fr')"
         aria-pressed="{{ $locale === 'fr' ? 'true' : 'false' }}"
         class="btn btn-sm {{ $locale === 'fr' ? 'btn-primary active' : 'btn-outline-secondary' }}"
     >
-        FR
+        {{ __('FR') }}
     </button>
     <button
         type="button"
@@ -13,6 +13,6 @@
         aria-pressed="{{ $locale === 'en' ? 'true' : 'false' }}"
         class="btn btn-sm {{ $locale === 'en' ? 'btn-primary active' : 'btn-outline-secondary' }}"
     >
-        EN
+        {{ __('EN') }}
     </button>
 </div>

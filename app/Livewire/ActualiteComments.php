@@ -38,7 +38,7 @@ class ActualiteComments extends Component
         }
 
         if (RateLimiter::tooManyAttempts($key, 3)) {
-            $this->addError('body', 'Trop de commentaires envoyés. Veuillez réessayer dans quelques minutes.');
+            $this->addError('body', __('Trop de commentaires envoyés. Veuillez réessayer dans quelques minutes.'));
 
             return;
         }

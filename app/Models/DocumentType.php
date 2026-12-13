@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class DocumentType extends Model
 {
+    use HasTranslations;
+
     public const SECTIONS = [
         'rapports-annuels' => 'Page Rapports annuels',
         'documents' => 'Page Documents',

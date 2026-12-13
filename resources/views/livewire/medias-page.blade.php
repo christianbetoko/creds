@@ -54,22 +54,22 @@
                                         <i class="{{ $item->typeIcon() }}"></i>
                                     @endif
                                     @if ($yt)
-                                        <button type="button" class="md-play" @click="video = '{{ $yt }}'" aria-label="Lire la vidéo"><i class="ri-play-circle-fill"></i></button>
+                                        <button type="button" class="md-play" @click="video = '{{ $yt }}'" aria-label="{{ __('Lire la vidéo') }}"><i class="ri-play-circle-fill"></i></button>
                                     @endif
                                     <span class="md-badge"><i class="{{ $item->typeIcon() }}"></i>{{ $item->typeLabel() }}@if ($item->is_featured) · {{ $c['featured_label'] }}@endif</span>
                                 </div>
                                 <div class="md-body">
                                     <h3>{{ $item->title }}</h3>
                                     <div class="md-meta">
-                                        @if ($item->published_at){{ $item->published_at->locale('fr')->translatedFormat('j F Y') }}@endif
+                                        @if ($item->published_at){{ $item->published_at->translatedFormat('j F Y') }}@endif
                                         @if ($item->source) · {{ $item->source }}@endif
                                     </div>
                                     @if ($item->summary)<p style="margin:0;font-size:15px">{{ \Illuminate\Support\Str::limit($item->summary, 150) }}</p>@endif
                                     @if ($yt)
-                                        <a href="#" class="cp-link" @click.prevent="video = '{{ $yt }}'">Regarder <i class="ri-arrow-right-line"></i></a>
+                                        <a href="#" class="cp-link" @click.prevent="video = '{{ $yt }}'">{{ __('Regarder') }} <i class="ri-arrow-right-line"></i></a>
                                     @elseif ($item->targetUrl())
                                         <a href="{{ $item->targetUrl() }}" class="cp-link" target="_blank" rel="noopener">
-                                            {{ $item->file && ! $item->url ? 'Télécharger' : ($item->type === 'podcast' ? 'Écouter' : 'Consulter') }} <i class="ri-arrow-right-line"></i>
+                                            {{ $item->file && ! $item->url ? __('Télécharger') : ($item->type === 'podcast' ? __('Écouter') : __('Consulter')) }} <i class="ri-arrow-right-line"></i>
                                         </a>
                                     @endif
                                 </div>
@@ -94,7 +94,7 @@
 
     <div class="md-modal" x-show="video" x-cloak x-transition @click.self="video = null">
         <div class="box">
-            <button type="button" class="close" @click="video = null" aria-label="Fermer">&times;</button>
+            <button type="button" class="close" @click="video = null" aria-label="{{ __('Fermer') }}">{{ __('×') }}</button>
             <template x-if="video">
                 <iframe :src="'https://www.youtube-nocookie.com/embed/' + video + '?autoplay=1'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
             </template>

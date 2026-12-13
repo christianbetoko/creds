@@ -74,8 +74,8 @@
             <div class="rs-bar">
                 <input type="search" wire:model.live.debounce.300ms="search" placeholder="{{ $c['search_placeholder'] }}" aria-label="{{ $c['search_placeholder'] }}">
                 @if ($years->isNotEmpty())
-                    <select wire:model.live="year" aria-label="Année">
-                        <option value="">Toutes les années</option>
+                    <select wire:model.live="year" aria-label="{{ __('Année') }}">
+                        <option value="">{{ __('Toutes les années') }}</option>
                         @foreach ($years as $y)<option value="{{ $y }}">{{ $y }}</option>@endforeach
                     </select>
                 @endif
@@ -113,10 +113,10 @@
                                 @if ($item->targetUrl())
                                     <div class="rs-actions">
                                         @if ($item->isReadable())
-                                            <button type="button" class="cp-link" @click="doc = '{{ route('resources.read', $item) }}'; title = @js($item->title)"><i class="ri-book-open-line"></i> Lire en ligne</button>
+                                            <button type="button" class="cp-link" @click="doc = '{{ route('resources.read', $item) }}'; title = @js($item->title)"><i class="ri-book-open-line"></i> {{ __('Lire en ligne') }}</button>
                                         @endif
                                         <a class="cp-link" href="{{ route('resources.download', $item) }}" @if (! $item->file) target="_blank" rel="noopener" @endif>
-                                            {{ $item->file ? 'Télécharger' : 'Consulter' }} <i class="ri-arrow-right-line"></i>
+                                            {{ $item->file ? __('Télécharger') : __('Consulter') }} <i class="ri-arrow-right-line"></i>
                                         </a>
                                     </div>
                                 @endif
@@ -134,14 +134,14 @@
                 <h2>{{ $c['cta_title'] }}</h2>
                 <p>{{ $c['cta_text'] }}</p>
                 <a class="cp-btn cp-btn-primary" href="{{ route('contact') }}">{{ $c['cta_button'] }}</a>
-                <a class="cp-btn" style="border:2px solid #fff;color:#fff" href="{{ route('navigation.faq') }}">FAQ</a>
+                <a class="cp-btn" style="border:2px solid #fff;color:#fff" href="{{ route('navigation.faq') }}">{{ __('FAQ') }}</a>
             </div>
         </div>
     </section>
     <div class="rs-modal" x-show="doc" x-cloak x-transition @click.self="doc = null">
         <div class="box">
-            <div class="head"><strong x-text="title"></strong><button type="button" class="close" @click="doc = null" aria-label="Fermer">&times;</button></div>
-            <template x-if="doc"><iframe :src="doc" title="Lecteur de document"></iframe></template>
+            <div class="head"><strong x-text="title"></strong><button type="button" class="close" @click="doc = null" aria-label="{{ __('Fermer') }}">{{ __('×') }}</button></div>
+            <template x-if="doc"><iframe :src="doc" title="{{ __('Lecteur de document') }}"></iframe></template>
         </div>
     </div>
 </main>

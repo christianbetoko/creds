@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\TeamMembers;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\TeamMembers\Pages\ManageTeamMembers;
 use App\Filament\Resources\TeamMembers\Schemas\TeamMemberForm;
 use App\Filament\Resources\TeamMembers\Tables\TeamMembersTable;
@@ -30,7 +31,7 @@ class TeamMemberResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return TeamMemberForm::configure($schema);
+        return EnglishTranslation::append(TeamMemberForm::configure($schema), 'team_members');
     }
 
     public static function table(Table $table): Table

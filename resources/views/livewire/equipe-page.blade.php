@@ -40,7 +40,7 @@
                                         @endif
                                     </div>
                                     <div class="cp-member-body">
-                                        <h3>{{ $m->name }}</h3>
+                                        <h3><a href="{{ $m->profileUrl() }}" style="color:inherit">{{ $m->name }}</a></h3>
                                         @if ($m->role)<span class="cp-member-role">{{ $m->role }}</span>@endif
                                         @if ($m->grade)<p class="cp-member-meta">{{ $m->grade }}</p>@endif
                                         @if ($m->institution)<p class="cp-member-meta">{{ $m->institution }}</p>@endif

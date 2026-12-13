@@ -116,6 +116,9 @@
                                     <li>{{ $line }}</li>
                                 @endforeach
                             </ul>
+                            @if (\Illuminate\Support\Str::contains(\Illuminate\Support\Str::lower($organ['name'] ?? ''), 'conseil'))
+                                <a class="cp-btn cp-btn-outline mt-2" href="{{ route('conseil-scientifique') }}">{{ __('Mandat et membres du Conseil') }} <i class="ri-arrow-right-line"></i></a>
+                            @endif
                         </div>
                     </div>
                 @endforeach

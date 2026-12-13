@@ -14,7 +14,7 @@ class NavigationPage extends Component
 
         abort_unless(\is_array($page), 404);
 
-        $this->page = $page;
+        $this->page = \App\Support\Locale::translateArray($page);
     }
 
     public function render()

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Slides;
 
+use App\Filament\Support\EnglishTranslation;
 use App\Filament\Resources\SlideResource\Pages;
 
 use Filament\Forms;
@@ -41,7 +42,7 @@ class SlideResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return $schema->components([
+        return EnglishTranslation::append($schema->components([
                 Section::make('Détails du Slide')
                     ->schema([
                         Forms\Components\TextInput::make('name')
@@ -74,7 +75,7 @@ class SlideResource extends Resource
                             ->default(true)
                             ->required(),
                     ])->columns(1),
-            ]);
+            ]), 'slides');
     }
 
     public static function table(Table $table): Table

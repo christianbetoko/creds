@@ -11,7 +11,7 @@ class PublicationDetailPage extends Component
 
     public function mount(string $slug): void
     {
-        $this->publication = Publication::published()->where('slug', $slug)->firstOrFail();
+        $this->publication = Publication::published()->with(['type', 'program', 'members' => fn ($q) => $q->where('is_active', true)])->where('slug', $slug)->firstOrFail();
     }
 
     public function render()
