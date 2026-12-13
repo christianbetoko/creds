@@ -98,6 +98,7 @@ foreach (\App\Livewire\InstitutionalPage::PAGES as $institutionalSlug) {
 }
 Route::get('/mentions-legales', \App\Livewire\LegalPage::class)->defaults('slug', 'mentions-legales')->name('mentions-legales');
 Route::get('/politique-confidentialite', \App\Livewire\LegalPage::class)->defaults('slug', 'politique-confidentialite')->name('politique-confidentialite');
+Route::get('/plan-du-site', \App\Livewire\SitemapPage::class)->name('plan-du-site');
 
 Route::get('/actualites', ActualitesPage::class)->defaults('slug', 'actualites')->name('navigation.actualites');
 Route::get('/actualites/{slug}', ActualiteDetailPage::class)->name('actualites.show');

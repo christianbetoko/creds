@@ -110,6 +110,7 @@
             <ul>
                 <li><a href="{{ route('mentions-legales') }}">{{ __('Mentions légales') }}</a></li>
                 <li><a href="{{ route('politique-confidentialite') }}">{{ __('Politique de confidentialité') }}</a></li>
+                <li><a href="{{ route('plan-du-site') }}">{{ __('Plan du site') }}</a></li>
                 <li><a href="{{ route('contact') }}">{{ __('Contact') }}</a></li>
             </ul>
         </div>

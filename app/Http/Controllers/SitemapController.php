@@ -31,7 +31,7 @@ class SitemapController extends Controller
         $urls = [['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'daily']];
 
         // Pages de menu et pages institutionnelles.
-        $slugs = array_merge(array_keys(config('navigation', [])), InstitutionalPage::PAGES, LegalPage::PAGES, ['contact', 'adhesion']);
+        $slugs = array_merge(array_keys(config('navigation', [])), InstitutionalPage::PAGES, LegalPage::PAGES, ['contact', 'adhesion', 'plan-du-site']);
         foreach (array_unique($slugs) as $slug) {
             $name = Route::has($slug) ? $slug : (Route::has('navigation.'.$slug) ? 'navigation.'.$slug : null);
             if ($name) {
