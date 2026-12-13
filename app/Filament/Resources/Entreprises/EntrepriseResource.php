@@ -57,6 +57,11 @@ class EntrepriseResource extends Resource
                         ->helperText('Active le mode maintenance pour le site.')
                         ->default(false)
                         ->required(),
+
+                    Forms\Components\Toggle::make('show_developer_credit')
+                        ->label('Afficher le crédit du développeur')
+                        ->helperText('Mention « Développé par Christian Betoko » en bas du pied de page. Elle reste toujours indiquée dans les mentions légales.')
+                        ->default(true),
                 ]),
 
             Section::make('Contacts & Localisation')

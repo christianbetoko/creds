@@ -37,6 +37,7 @@ class EntrepriseForm
                 ])->columns(2),
 
                 Toggle::make('is_maintenance')->label('Mode maintenance'),
+                Toggle::make('show_developer_credit')->label('Afficher le crédit du développeur')->default(true),
             ]);
     }
 }

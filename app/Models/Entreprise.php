@@ -24,12 +24,14 @@ class Entreprise extends Model
         'logo2_white',
         'presentation_file',
         'is_maintenance',
+        'show_developer_credit',
     ];
 
     protected function casts(): array
     {
         return [
             'is_maintenance' => 'boolean',
+            'show_developer_credit' => 'boolean',
         ];
     }
 }

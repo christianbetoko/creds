@@ -24,6 +24,8 @@
         .lg-contact li{display:flex;gap:10px;font-size:15px;color:#000;word-break:break-word}
         .lg-contact i{color:var(--rs-theme-blue);font-size:18px}
         @media (max-width:991px){.lg-toc{position:static}}
+        .lg-link{color:var(--rs-theme-green-two,#1f9d55);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .lg-link:hover{color:var(--rs-theme-blue,#0d3b66)}
     </style>
 
     <section class="section-space">
@@ -65,6 +67,9 @@
                             @foreach ($section['paragraphs'] as $paragraph)
                                 <p>{{ $paragraph }}</p>
                             @endforeach
+                            @if (! empty($section['link']))
+                                <p><a class="lg-link" href="{{ $section['link']['url'] }}" target="_blank" rel="noopener">{{ $section['link']['label'] }} <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
+                            @endif
                         </article>
                     @endforeach
                 </div>

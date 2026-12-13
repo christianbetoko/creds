@@ -103,7 +103,9 @@
         {{-- Barre du bas --}}
         <div class="cf-bottom">
             <p>© {{ now()->year }} {{ $shortName }} · {{ __('Université de Kinshasa') }}. {{ __('Tous droits réservés.') }}
+                @if ($entreprise?->show_developer_credit ?? true)
                 <span class="cf-credit">{{ __('Développé par') }} <a href="https://www.christianbetoko.dev" target="_blank" rel="noopener">Christian Betoko</a></span>
+                @endif
             </p>
             <ul>
                 <li><a href="{{ route('mentions-legales') }}">{{ __('Mentions légales') }}</a></li>
