@@ -6,6 +6,36 @@
     @include('partials.page-styles')
     @include('partials.catalog-styles')
     <style>
+        /* Chiffres clés */
+        .hm-stats{padding:20px 0 110px}
+        .hm-stats__panel{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:56px;border-radius:28px;background:radial-gradient(120% 140% at 0% 0%,#eaf7f0 0%,#f6faf8 45%,#fff 100%);border:1px solid #e3eee8;overflow:hidden}
+        .hm-stats__panel::before{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(21,166,86,.14),transparent 70%);pointer-events:none}
+        .hm-stats__eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:50px;background:#fff;border:1px solid #d6ebdf;color:var(--rs-theme-green-two);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+        .hm-stats__title{font-size:clamp(32px,3.4vw,48px);line-height:1.1;color:var(--rs-theme-blue);margin:18px 0 14px}
+        .hm-stats__text{font-size:17px;line-height:1.7;color:var(--rs-text-primary);margin:0 0 26px;max-width:420px}
+        .hm-stats__note{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--rs-text-secondary)}
+        .hm-stats__note i{color:var(--rs-theme-green-two);font-size:16px}
+        .hm-stats__grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+        .hm-stats__grid--1{grid-template-columns:1fr}
+        .hm-stat{position:relative;display:flex;flex-direction:column;padding:26px 26px 24px;border-radius:20px;background:#fff;border:1px solid #e6ecef;box-shadow:0 18px 40px -30px rgba(0,58,101,.45);color:inherit;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+        .hm-stat::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:36%;background:var(--rs-theme-green-two);border-radius:0 4px 0 0;transition:width .4s}
+        .hm-stat:nth-child(4n+1),.hm-stat:nth-child(4n+4){background:linear-gradient(150deg,var(--rs-theme-blue) 0%,#0b4f7d 100%);border-color:transparent}
+        .hm-stat:nth-child(4n+1) .hm-stat__number,.hm-stat:nth-child(4n+4) .hm-stat__number,.hm-stat:nth-child(4n+1) .hm-stat__label,.hm-stat:nth-child(4n+4) .hm-stat__label{color:#fff}
+        .hm-stat:nth-child(4n+1) .hm-stat__icon,.hm-stat:nth-child(4n+4) .hm-stat__icon{background:rgba(255,255,255,.12);color:#7fe0a8}
+        .hm-stat:nth-child(4n+1) .hm-stat__more,.hm-stat:nth-child(4n+4) .hm-stat__more{color:#7fe0a8}
+        .hm-stat:nth-child(4n+1)::after,.hm-stat:nth-child(4n+4)::after{background:var(--rs-theme-yellow,#f5b301)}
+        a.hm-stat:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(0,58,101,.6)}
+        a.hm-stat:hover::after{width:100%}
+        .hm-stat__icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(21,166,86,.1);color:var(--rs-theme-green-two);font-size:24px;margin-bottom:22px}
+        .hm-stat__number{font-family:var(--rs-ff-title);font-size:clamp(42px,4.2vw,60px);font-weight:700;line-height:1;color:var(--rs-theme-blue);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+        .hm-stat__label{margin-top:8px;font-size:16px;font-weight:600;color:var(--rs-title-primary)}
+        .hm-stat__more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600;color:var(--rs-theme-green-two)}
+        .hm-stat__more i{transition:transform .25s}
+        a.hm-stat:hover .hm-stat__more i{transform:translateX(4px)}
+        @media (max-width:1199px){.hm-stats__panel{padding:44px;gap:36px}}
+        @media (max-width:991px){.hm-stats__panel{grid-template-columns:1fr;padding:36px 28px}.hm-stats__text{max-width:none}}
+        @media (max-width:575px){.hm-stats{padding-bottom:70px}.hm-stats__panel{padding:28px 18px;border-radius:22px}.hm-stats__grid{gap:12px}.hm-stat{padding:20px 18px}.hm-stat__icon{width:44px;height:44px;font-size:20px;margin-bottom:16px}.hm-stat__label{font-size:14px}}
+
         /* Slider : casse naturelle du texte et titre réduit pour laisser voir l'image */
         .rs-banner-seven .rs-banner-title,.rs-banner-seven .rs-banner-subtitle{text-transform:none}
         .rs-banner-seven .rs-banner-bg-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,18,.55) 0%,rgba(6,24,18,.25) 40%,rgba(6,24,18,0) 65%);pointer-events:none}
@@ -339,47 +369,52 @@
 
         @if ($stats->isNotEmpty())
         <!-- counter area start -->
-        <div class="rs-counter-area section-space-bottom rs-counter-one">
+        <section class="hm-stats" aria-labelledby="hm-stats-title">
             <div class="container">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="section-title-wrapper section-title-space text-center">
-                            <span class="section-subtitle has-theme-green-two is-uppercase justify-content-center">
-                                <i class="bi bi-bar-chart-line" aria-hidden="true" style="font-size: 20px;"></i>
-                                {{ $c['stats_eyebrow'] }}
-                            </span>
-                            <h2 class="section-title rs-split-text-enable split-in-left">{{ $c['stats_title'] }}</h2>
-                            <p class="section-desc">{{ $c['stats_text'] }}</p>
-                        </div>
-                        <div class="rs-counter-wrapper">
-                            @foreach ($stats as $stat)
-                                <div class="rs-counter-item">
-                                    <div class="rs-counter-shape">
-                                        <img src="{{ asset('assets/images/shape/three-line-shape.webp') }}" alt="">
-                                    </div>
-                                    <div class="rs-counter-icon">
-                                        <i class="{{ $stat->icon }}" aria-hidden="true" style="color: var(--rs-theme-green); font-size: 33px; line-height: 1;"></i>
-                                    </div>
-                                    <div class="rs-counter-content">
-                                        <div class="rs-counter-number-wrapper">
-                                            <span class="rs-counter-number odometer" data-count="{{ $stat->display_value }}">00</span>
-                                        </div>
-                                        @if ($stat->link)
-                                            <a class="rs-counter-title" href="{{ $stat->link }}">{{ $stat->title }}</a>
-                                        @else
-                                            <span class="rs-counter-title">{{ $stat->title }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
+                <div class="hm-stats__panel">
+                    <div class="hm-stats__intro">
+                        <span class="hm-stats__eyebrow"><i class="bi bi-bar-chart-line" aria-hidden="true"></i>{{ $c['stats_eyebrow'] }}</span>
+                        <h2 id="hm-stats-title" class="hm-stats__title">{{ $c['stats_title'] }}</h2>
+                        <p class="hm-stats__text">{{ $c['stats_text'] }}</p>
                         @if ($c['stats_note'])
-                            <p class="hm-note text-center">{{ $c['stats_note'] }}</p>
+                            <p class="hm-stats__note"><i class="ri-shield-check-line" aria-hidden="true"></i>{{ $c['stats_note'] }}</p>
                         @endif
+                    </div>
+                    <div class="hm-stats__grid hm-stats__grid--{{ min($stats->count(), 4) }}">
+                        @foreach ($stats as $stat)
+                            @php $tag = $stat->link ? 'a' : 'div'; @endphp
+                            <{{ $tag }} class="hm-stat" @if ($stat->link) href="{{ $stat->link }}" @endif style="--i: {{ $loop->index }}">
+                                <span class="hm-stat__icon"><i class="{{ $stat->icon }}" aria-hidden="true"></i></span>
+                                <span class="hm-stat__number" data-count="{{ $stat->display_value }}">{{ $stat->display_value }}</span>
+                                <span class="hm-stat__label">{{ $stat->title }}</span>
+                                @if ($stat->link)
+                                    <span class="hm-stat__more">{{ __('Découvrir') }} <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+                                @endif
+                            </{{ $tag }}>
+                        @endforeach
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
+        <script>
+            (function () {
+                const nums = document.querySelectorAll('.hm-stat__number[data-count]');
+                if (!nums.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const run = el => {
+                    const target = parseInt(el.dataset.count, 10) || 0, t0 = performance.now(), dur = 1400;
+                    const step = now => {
+                        const k = Math.min((now - t0) / dur, 1);
+                        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString(document.documentElement.lang || 'fr');
+                        if (k < 1) requestAnimationFrame(step);
+                    };
+                    requestAnimationFrame(step);
+                };
+                const io = new IntersectionObserver(entries => entries.forEach(e => {
+                    if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+                }), { threshold: .4 });
+                nums.forEach(el => { el.textContent = '0'; io.observe(el); });
+            })();
+        </script>
         <!-- counter area end -->
         @endif
 
