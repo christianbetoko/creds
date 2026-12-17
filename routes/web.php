@@ -218,3 +218,6 @@ foreach (array_diff(array_keys(config('navigation')), [
         ->defaults('slug', $slug)
         ->name("navigation.{$slug}");
 }
+
+// Adresse inconnue : passe par le groupe « web » (session, langue choisie) avant d'afficher la page 404.
+Route::fallback(fn () => abort(404));
