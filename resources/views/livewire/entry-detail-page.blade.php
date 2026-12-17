@@ -27,7 +27,7 @@
             <div class="row g-5">
                 <div class="col-lg-8 ct-prose">
                     @if ($entry->imageUrl())
-                        <img src="{{ $entry->imageUrl() }}" alt="{{ $entry->title }}" class="w-100 mb-30" style="border-radius:16px;max-height:420px;object-fit:cover">
+                        <img src="{{ $entry->imageUrl() }}" alt="{{ $entry->title }}" class="w-100 mb-30" style="border-radius:var(--cx-r-md);max-height:420px;object-fit:cover">
                     @endif
                     @if ($entry->summary)<p style="font-size:18px">{{ $entry->summary }}</p>@endif
                     @if ($entry->body)<p>{{ $entry->body }}</p>@endif

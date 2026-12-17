@@ -24,7 +24,7 @@
     <section class="cp-band section-space">
         <div class="container position-relative" style="z-index:1">
             <div class="text-center mb-5">
-                <span class="cp-eyebrow" style="color:#7fe0a8">{{ $c['axes_eyebrow'] }}</span>
+                <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ $c['axes_eyebrow'] }}</span>
                 <h2 class="cp-title">{{ $c['axes_title'] }}</h2>
             </div>
             <div class="row g-4 justify-content-center">

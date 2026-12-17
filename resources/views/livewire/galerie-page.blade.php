@@ -5,7 +5,7 @@
     @include('partials.page-styles')
 
     <style>
-        .gl-album{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--rs-theme-blue),var(--rs-theme-cyan));color:#fff;cursor:pointer;border:0;width:100%;text-align:left;padding:0}
+        .gl-album{position:relative;display:block;border-radius:var(--cx-r-md);overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--rs-theme-blue),var(--rs-theme-cyan));color:#fff;cursor:pointer;border:0;width:100%;text-align:left;padding:0}
         .gl-album img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
         .gl-album:hover img{transform:scale(1.08)}
         .gl-album:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(7,25,70,.9))}
@@ -15,10 +15,10 @@
         .gl-masonry{column-count:3;column-gap:16px}
         @media(max-width:991px){.gl-masonry{column-count:2}}
         @media(max-width:575px){.gl-masonry{column-count:1}}
-        .gl-masonry button{display:block;width:100%;margin:0 0 16px;border:0;padding:0;border-radius:14px;overflow:hidden;break-inside:avoid;cursor:zoom-in;position:relative}
+        .gl-masonry button{display:block;width:100%;margin:0 0 16px;border:0;padding:0;border-radius:var(--cx-r-sm);overflow:hidden;break-inside:avoid;cursor:zoom-in;position:relative}
         .gl-masonry img{width:100%;display:block;transition:transform .4s}
         .gl-masonry button:hover img{transform:scale(1.04)}
-        .gl-vid{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:16/9;width:100%;background:#0b2a6b;cursor:pointer}
+        .gl-vid{position:relative;border:0;padding:0;border-radius:var(--cx-r-sm);overflow:hidden;aspect-ratio:16/9;width:100%;background:#0b2a6b;cursor:pointer}
         .gl-vid img{width:100%;height:100%;object-fit:cover}
         .gl-vid i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:60px;color:#fff;background:rgba(7,25,70,.35)}
         .gl-lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;padding:30px}
@@ -28,7 +28,7 @@
         .gl-lb .count{position:absolute;bottom:20px;color:#fff;font-size:14px}
         .gl-vm{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
         .gl-vm .box{width:min(960px,100%);aspect-ratio:16/9}
-        .gl-vm iframe{width:100%;height:100%;border:0;border-radius:12px}
+        .gl-vm iframe{width:100%;height:100%;border:0;border-radius:var(--cx-r-sm)}
         .gl-back{border:0;background:none;color:var(--rs-theme-blue);font-weight:600;cursor:pointer;padding:0;margin-bottom:18px}
     </style>
 

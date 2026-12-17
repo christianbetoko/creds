@@ -29,14 +29,14 @@
     @include('partials.page-styles')
 
     <style>
-        .pbd-side{background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px;position:sticky;top:100px}
+        .pbd-side{background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:24px;position:sticky;top:100px}
         .pbd-side ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:14px}
         .pbd-side li{display:flex;gap:12px;font-size:15px}
         .pbd-side li i{color:var(--rs-theme-blue);font-size:20px}
         .pbd-share a{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--rs-theme-blue);color:#fff;align-items:center;justify-content:center;margin-right:8px;font-size:18px}
-        .pbd-kw{display:inline-block;background:rgba(7,40,100,.08);color:var(--rs-theme-blue);border-radius:999px;padding:3px 12px;font-size:13px;margin:0 6px 6px 0}
+        .pbd-kw{display:inline-block;background:rgba(7,40,100,.08);color:var(--rs-theme-blue);border-radius:var(--cx-r-pill);padding:3px 12px;font-size:13px;margin:0 6px 6px 0}
         .rs-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-        .rs-modal .box{width:min(1100px,100%);height:90vh;background:#fff;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+        .rs-modal .box{width:min(1100px,100%);height:90vh;background:#fff;border-radius:var(--cx-r-sm);display:flex;flex-direction:column;overflow:hidden}
         .rs-modal .head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--rs-border-primary)}
         .rs-modal .head strong{color:#000}
         .rs-modal iframe{flex:1;width:100%;border:0}
@@ -48,7 +48,7 @@
             <div class="row g-5">
                 <div class="col-lg-8">
                     @if ($publication->coverUrl())
-                        <img src="{{ $publication->coverUrl() }}" alt="{{ $publication->title }}" class="mb-30" style="border-radius:16px;max-height:420px;max-width:100%;object-fit:cover">
+                        <img src="{{ $publication->coverUrl() }}" alt="{{ $publication->title }}" class="mb-30" style="border-radius:var(--cx-r-md);max-height:420px;max-width:100%;object-fit:cover">
                     @endif
 
                     <span class="cp-eyebrow">{{ $publication->type?->name }}</span>

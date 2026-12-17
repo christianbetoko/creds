@@ -81,7 +81,7 @@
                     <div class="col-xl-8">
                         <h2 class="text-center">{{ $c['form_title'] }}</h2>
                         <p class="text-center">{{ $c['form_text'] }}</p>
-                        <div style="background:#fff;color:#000;border-radius:16px;padding:24px">
+                        <div style="background:#fff;color:#000;border-radius:var(--cx-r-md);padding:24px">
                             <livewire:collaboration-form :kind="$formKind" :page="$slug" :key="'collab-'.$slug" />
                         </div>
                     </div>

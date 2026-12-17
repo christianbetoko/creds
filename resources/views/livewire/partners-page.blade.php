@@ -3,7 +3,7 @@
     @include('partials.page-styles')
 
     <style>
-        .cp-partner { background:#fff; border:1px solid var(--rs-border-primary); border-radius:18px; padding:28px 24px; height:100%; text-align:center; transition:.25s; display:flex; flex-direction:column; align-items:center; }
+        .cp-partner { background:#fff; border:1px solid var(--rs-border-primary); border-radius:var(--cx-r-md); padding:28px 24px; height:100%; text-align:center; transition:.25s; display:flex; flex-direction:column; align-items:center; }
         .cp-partner:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(14,56,120,.12); border-color:var(--rs-theme-blue); }
         .cp-partner-logo { width:120px; height:120px; border-radius:50%; background:var(--rs-theme-light-cyan); display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:16px; padding:14px; }
         .cp-partner-logo img { max-width:100%; max-height:100%; object-fit:contain; }
@@ -11,10 +11,10 @@
         .cp-partner h3 { font-size:20px; margin:0 0 4px; font-family:var(--rs-ff-title); }
         .cp-partner .country { font-size:14px; color:var(--rs-text-secondary); margin-bottom:10px; }
         .cp-partner p { font-size:15px; }
-        .cp-tag { display:inline-block; background:var(--rs-theme-light-cyan); color:var(--rs-theme-blue); border-radius:50px; padding:5px 14px; font-size:13px; font-weight:600; margin-bottom:12px; }
+        .cp-tag { display:inline-block; background:var(--rs-theme-light-cyan); color:var(--rs-theme-blue); border-radius:var(--cx-r-pill); padding:5px 14px; font-size:13px; font-weight:600; margin-bottom:12px; }
         .cp-partner a.site { margin-top:auto; font-weight:600; color:var(--rs-theme-blue); }
         .cp-catnav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-        .cp-catnav a { border:2px solid var(--rs-theme-blue); color:var(--rs-theme-blue); border-radius:50px; padding:9px 20px; font-weight:600; transition:.25s; }
+        .cp-catnav a { border:2px solid var(--rs-theme-blue); color:var(--rs-theme-blue); border-radius:var(--cx-r-pill); padding:9px 20px; font-weight:600; transition:.25s; }
         .cp-catnav a:hover, .cp-catnav a.active { background:var(--rs-theme-blue); color:#fff; }
     </style>
 
@@ -115,7 +115,7 @@
                 <div class="col-xl-8">
                     <h2 class="cp-title text-center">{{ $c['form_title'] }}</h2>
                     <p class="text-center">{{ $c['form_text'] }}</p>
-                    <div style="background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px">
+                    <div style="background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:24px">
                         <livewire:collaboration-form kind="partnership" :page="$slug" :key="'collab-partner-'.$slug" />
                     </div>
                 </div>

@@ -148,11 +148,11 @@
         <!-- autres demandes (cahier des charges, PAGE 34) -->
         <div class="pb-30">
             <style>
-                .creds-contact-social{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:22px 26px}
+                .creds-contact-social{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:22px 26px}
                 .creds-contact-social h5{margin:0 0 4px}
                 .creds-contact-social p{margin:0;font-size:15px}
                 .creds-contact-social-list{display:flex;flex-wrap:wrap;gap:10px}
-                .creds-contact-social-list a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rs-border-primary);border-radius:50px;padding:9px 18px;font-weight:600;font-size:14px;color:var(--rs-title-primary);transition:.25s}
+                .creds-contact-social-list a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-pill);padding:9px 18px;font-weight:600;font-size:14px;color:var(--rs-title-primary);transition:.25s}
                 .creds-contact-social-list a i{font-size:18px;color:var(--rs-theme-green-two);transition:.25s}
                 .creds-contact-social-list a:hover{background:var(--rs-theme-blue);border-color:var(--rs-theme-blue);color:#fff}
                 .creds-contact-social-list a:hover i{color:#fff}

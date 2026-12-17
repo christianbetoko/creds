@@ -108,14 +108,14 @@
     <section class="cp-band section-space">
         <div class="container position-relative" style="z-index:1">
             <div class="text-center mb-5">
-                <span class="cp-eyebrow" style="color:#7fe0a8">{{ $c['band_eyebrow'] }}</span>
+                <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ $c['band_eyebrow'] }}</span>
                 <h2 class="cp-title">{{ $c['band_title'] }}</h2>
             </div>
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="cp-card">
                         <span class="cp-icon"><i class="ri-eye-line"></i></span>
-                        <span class="cp-eyebrow" style="color:#7fe0a8">{{ $c['vision_label'] }}</span>
+                        <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ $c['vision_label'] }}</span>
                         <p>{{ $c['vision_text'] }}</p>
                         <a href="{{ route('vision') }}">{{ $c['vision_link'] }}</a>
                     </div>
@@ -123,7 +123,7 @@
                 <div class="col-lg-6">
                     <div class="cp-card">
                         <span class="cp-icon"><i class="ri-focus-3-line"></i></span>
-                        <span class="cp-eyebrow" style="color:#7fe0a8">{{ $c['mission_label'] }}</span>
+                        <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ $c['mission_label'] }}</span>
                         <p>{{ $c['mission_text'] }}</p>
                         <a href="{{ route('mission') }}">{{ $c['mission_link'] }}</a>
                     </div>

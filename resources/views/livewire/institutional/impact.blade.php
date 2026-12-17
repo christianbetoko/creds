@@ -4,15 +4,15 @@
     @include('partials.catalog-styles')
 
     <style>
-        .im-stat{height:100%;background:#fff;border:1px solid #e6ebf0;border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center;transition:.25s}
+        .im-stat{height:100%;background:#fff;border:1px solid var(--cx-border);border-radius:var(--cx-r-md);padding:22px;display:flex;gap:16px;align-items:center;transition:.25s}
         a.im-stat:hover{border-color:var(--rs-theme-green-two);transform:translateY(-4px)}
         .im-stat strong{display:block;font-family:var(--rs-ff-title);font-size:34px;line-height:1;color:var(--rs-theme-blue)}
         .im-stat span{font-size:14px;color:var(--rs-text-secondary)}
-        .im-table{width:100%;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e6ebf0}
+        .im-table{width:100%;background:#fff;border-radius:var(--cx-r-sm);overflow:hidden;border:1px solid var(--cx-border)}
         .im-table th{background:var(--rs-theme-blue);color:#fff;font-weight:600;padding:12px 16px;font-size:14px}
-        .im-table td{padding:12px 16px;border-top:1px solid #eef2f5;color:#000;font-size:15px}
+        .im-table td{padding:12px 16px;border-top:1px solid var(--cx-soft);color:#000;font-size:15px}
         .im-table td.v{font-weight:700;color:var(--rs-theme-blue);white-space:nowrap}
-        .im-domain{display:inline-block;background:rgba(21,166,86,.12);color:var(--rs-theme-green-two);font-weight:600;font-size:12px;border-radius:50px;padding:3px 12px}
+        .im-domain{display:inline-block;background:rgba(21,166,86,.12);color:var(--rs-theme-green-two);font-weight:600;font-size:12px;border-radius:var(--cx-r-pill);padding:3px 12px}
     </style>
 
     <section class="section-space">
@@ -29,7 +29,7 @@
         </div>
     </section>
 
-    <section class="section-space hm-soft" style="background:#f4f8fb">
+    <section class="section-space hm-soft" style="background:var(--cx-soft)">
         <div class="container">
             <h2 class="cp-title text-center">{{ $c['live_title'] }}</h2>
             <p class="text-center small mb-40" style="color:var(--rs-text-secondary)"><i class="ri-time-line"></i> {{ $c['live_note'] }} {{ __('Situation au :date.', ['date' => now()->translatedFormat(__('j F Y'))]) }}</p>

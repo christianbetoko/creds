@@ -34,7 +34,7 @@
             <div class="row g-5">
                 <div class="col-lg-8 ct-prose">
                     @if ($project->imageUrl())
-                        <img src="{{ $project->imageUrl() }}" alt="{{ $project->title }}" class="w-100 mb-30" style="border-radius:16px;max-height:420px;object-fit:cover">
+                        <img src="{{ $project->imageUrl() }}" alt="{{ $project->title }}" class="w-100 mb-30" style="border-radius:var(--cx-r-md);max-height:420px;object-fit:cover">
                     @endif
                     @if ($project->summary)<p style="font-size:18px">{{ $project->summary }}</p>@endif
                     @foreach ($sections as $label => $text)

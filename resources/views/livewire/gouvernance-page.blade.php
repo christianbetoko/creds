@@ -3,22 +3,22 @@
     @include('partials.page-styles')
 
     <style>
-        .cp-orgimg { background:#fff; border:1px solid var(--rs-border-primary); border-radius:18px; padding:14px; box-shadow:0 14px 40px rgba(14,56,120,.08); }
-        .cp-orgimg img { width:100%; height:auto; border-radius:10px; display:block; }
+        .cp-orgimg { background:#fff; border:1px solid var(--rs-border-primary); border-radius:var(--cx-r-md); padding:14px; box-shadow:0 14px 40px rgba(14,56,120,.08); }
+        .cp-orgimg img { width:100%; height:auto; border-radius:var(--cx-r-sm); display:block; }
         .cp-orgimg a.zoom { display:block; cursor:zoom-in; }
-        .cp-note { display:flex; gap:14px; background:#fff8e6; border:1px solid #f1d48a; border-radius:14px; padding:16px 20px; margin-top:22px; }
+        .cp-note { display:flex; gap:14px; background:#fff8e6; border:1px solid #f1d48a; border-radius:var(--cx-r-sm); padding:16px 20px; margin-top:22px; }
         .cp-note i { font-size:24px; color:#c98a00; }
         .cp-note strong { display:block; font-family:var(--rs-ff-title); }
         .cp-note p { margin:0; font-size:15px; }
-        .cp-dir { background:#fff; border:1px solid var(--rs-border-primary); border-top:4px solid var(--rs-theme-blue); border-radius:16px; padding:28px; height:100%; }
-        .cp-dir h3 { font-size:21px; margin:14px 0 8px; font-family:var(--rs-ff-title); }
+        .cp-dir { background:#fff; border:1px solid var(--rs-border-primary); border-top:4px solid var(--rs-theme-blue); border-radius:var(--cx-r-md); padding:28px; height:100%; }
+        .cp-dir h3 { font-size:22px; margin:14px 0 8px; font-family:var(--rs-ff-title); }
         .cp-dir p { margin:0; }
-        .cp-organ { background:#fff; border-radius:18px; padding:32px; height:100%; border:1px solid var(--rs-border-primary); }
+        .cp-organ { background:#fff; border-radius:var(--cx-r-md); padding:32px; height:100%; border:1px solid var(--rs-border-primary); }
         .cp-organ.is-1 { border-top:5px solid var(--rs-theme-blue); }
         .cp-organ.is-2 { border-top:5px solid var(--rs-theme-green-two); }
         .cp-organ h3 { font-size:26px; margin:0; font-family:var(--rs-ff-title); }
         .cp-organ .role { color:var(--rs-theme-blue); font-weight:600; margin:2px 0 14px; }
-        .cp-unit { background:#fff; border:1px solid var(--rs-border-primary); border-radius:14px; overflow:hidden; height:100%; }
+        .cp-unit { background:#fff; border:1px solid var(--rs-border-primary); border-radius:var(--cx-r-sm); overflow:hidden; height:100%; }
         .cp-unit summary { list-style:none; cursor:pointer; display:flex; gap:14px; align-items:center; padding:18px 20px; font-family:var(--rs-ff-title); font-weight:600; }
         .cp-unit summary::-webkit-details-marker { display:none; }
         .cp-unit summary .chev { margin-left:auto; transition:transform .2s; color:var(--rs-theme-blue); }
@@ -163,7 +163,7 @@
 
     <section class="cp-band section-space">
         <div class="container position-relative text-center" style="z-index:1">
-            <span class="cp-eyebrow" style="color:#7fe0a8">{{ $c['programmes_eyebrow'] }}</span>
+            <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ $c['programmes_eyebrow'] }}</span>
             <h2 class="cp-title">{{ $c['programmes_title'] }}</h2>
             <p class="mx-auto" style="max-width:780px">{{ $c['programmes_text'] }}</p>
             <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">

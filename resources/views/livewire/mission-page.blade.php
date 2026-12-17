@@ -23,7 +23,7 @@
     <section class="cp-band section-space">
         <div class="container position-relative" style="z-index:1">
             <div class="text-center mb-5">
-                <span class="cp-eyebrow" style="color:#7fe0a8">{{ $c['pillars_eyebrow'] }}</span>
+                <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ $c['pillars_eyebrow'] }}</span>
                 <h2 class="cp-title">{{ $c['pillars_title'] }}</h2>
             </div>
             @php($pillarIcons = ['ri-microscope-line', 'ri-graduation-cap-line', 'ri-government-line', 'ri-leaf-line'])
@@ -32,7 +32,7 @@
                     <div class="col-md-6 col-lg-3">
                         <div class="cp-card">
                             <span class="cp-icon"><i class="{{ $pillarIcons[$loop->index] ?? 'ri-star-line' }}"></i></span>
-                            <h3 class="cp-title" style="font-size:21px">{{ $pillar['name'] ?? '' }}</h3>
+                            <h3 class="cp-title" style="font-size:22px">{{ $pillar['name'] ?? '' }}</h3>
                         </div>
                     </div>
                 @endforeach

@@ -3,19 +3,19 @@
     @include('partials.page-styles')
 
     <style>
-        .lg-toc{background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px;position:sticky;top:110px}
+        .lg-toc{background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:24px;position:sticky;top:110px}
         .lg-toc h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--rs-text-secondary);margin:0 0 14px}
         .lg-toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
         .lg-toc li{counter-increment:toc}
-        .lg-toc a{display:flex;gap:10px;padding:7px 0;font-size:15px;color:var(--rs-title-primary);border-bottom:1px dashed #e6ebf0;transition:.2s}
+        .lg-toc a{display:flex;gap:10px;padding:7px 0;font-size:15px;color:var(--rs-title-primary);border-bottom:1px dashed var(--cx-border);transition:.2s}
         .lg-toc li:last-child a{border-bottom:0}
         .lg-toc a::before{content:counter(toc, decimal-leading-zero);font-weight:700;color:var(--rs-theme-green-two);flex:0 0 22px}
         .lg-toc a:hover{color:var(--rs-theme-green-two)}
-        .lg-other{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding:14px 16px;border-radius:12px;background:rgba(21,166,86,.1);color:var(--rs-theme-blue);font-weight:600}
+        .lg-other{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding:14px 16px;border-radius:var(--cx-r-sm);background:rgba(21,166,86,.1);color:var(--rs-theme-blue);font-weight:600}
         .lg-other:hover{background:var(--rs-theme-blue);color:#fff}
-        .lg-updated{display:inline-flex;align-items:center;gap:8px;background:rgba(21,166,86,.12);color:var(--rs-theme-green-two);font-weight:600;font-size:14px;border-radius:50px;padding:6px 16px;margin-bottom:18px}
+        .lg-updated{display:inline-flex;align-items:center;gap:8px;background:rgba(21,166,86,.12);color:var(--rs-theme-green-two);font-weight:600;font-size:14px;border-radius:var(--cx-r-pill);padding:6px 16px;margin-bottom:18px}
         .lg-intro{font-size:18px;color:var(--rs-title-primary);margin-bottom:34px}
-        .lg-section{background:#fff;border:1px solid #e6ebf0;border-radius:16px;padding:28px 30px;margin-bottom:20px;scroll-margin-top:120px}
+        .lg-section{background:#fff;border:1px solid var(--cx-border);border-radius:var(--cx-r-md);padding:28px 30px;margin-bottom:20px;scroll-margin-top:120px}
         .lg-section h2{display:flex;align-items:baseline;gap:12px;font-size:22px;color:var(--rs-theme-blue);margin:0 0 14px}
         .lg-section h2 span{font-family:var(--rs-ff-title);font-size:15px;font-weight:700;color:var(--rs-theme-green-two)}
         .lg-section p{margin:0 0 10px;color:var(--rs-text-primary);line-height:1.75}
@@ -24,8 +24,8 @@
         .lg-contact li{display:flex;gap:10px;font-size:15px;color:#000;word-break:break-word}
         .lg-contact i{color:var(--rs-theme-blue);font-size:18px}
         @media (max-width:991px){.lg-toc{position:static}}
-        .lg-link{color:var(--rs-theme-green-two,#1f9d55);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-    .lg-link:hover{color:var(--rs-theme-blue,#0d3b66)}
+        .lg-link{color:var(--rs-theme-green-two,var(--cx-green));font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .lg-link:hover{color:var(--rs-theme-blue,var(--cx-blue-2))}
     </style>
 
     <section class="section-space">

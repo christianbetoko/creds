@@ -3,8 +3,8 @@
     @include('partials.page-styles')
 
     <style>
-        .nl-box{background:#fff;border:1px solid var(--rs-border-primary);border-radius:18px;padding:34px;box-shadow:0 14px 34px rgba(7,40,100,.08)}
-        .nl-box input[type=text],.nl-box input[type=email]{width:100%;border:1px solid var(--rs-border-primary);border-radius:10px;padding:13px 16px;margin-bottom:6px}
+        .nl-box{background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:34px;box-shadow:0 14px 34px rgba(7,40,100,.08)}
+        .nl-box input[type=text],.nl-box input[type=email]{width:100%;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-sm);padding:13px 16px;margin-bottom:6px}
         .nl-hp{position:absolute;left:-9999px;opacity:0}
         .nl-err{color:#c0392b;font-size:13px;margin-bottom:10px;display:block}
     </style>

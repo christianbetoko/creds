@@ -3,24 +3,24 @@
     @include('partials.page-styles')
 
     <style>
-        .pb-card{background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;height:100%;transition:transform .25s,box-shadow .25s}
+        .pb-card{background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:24px;display:flex;flex-direction:column;gap:10px;height:100%;transition:transform .25s,box-shadow .25s}
         .pb-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(7,40,100,.12)}
-        .pb-card h3{font-size:19px;margin:0;color:var(--rs-title-primary)}
+        .pb-card h3{font-size:20px;margin:0;color:var(--rs-title-primary)}
         .pb-card h3 a{color:inherit}
-        .pb-cover{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+        .pb-cover{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--cx-r-sm)}
         .pb-meta{font-size:13px;color:var(--rs-text-secondary);display:flex;gap:10px;flex-wrap:wrap}
-        .pb-tag{background:rgba(7,40,100,.08);color:var(--rs-theme-blue);border-radius:999px;font-size:12px;font-weight:600;padding:3px 12px;align-self:flex-start}
+        .pb-tag{background:rgba(7,40,100,.08);color:var(--rs-theme-blue);border-radius:var(--cx-r-pill);font-size:12px;font-weight:600;padding:3px 12px;align-self:flex-start}
         .pb-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
         .pb-actions .cp-link{margin:0;padding:0;background:none;border:0;cursor:pointer;justify-content:flex-start}
         .pb-actions .cp-link:hover{background:none;color:var(--rs-theme-green-two)}
         .pb-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:34px 0 18px}
-        .pb-bar input,.pb-bar select{border:1px solid var(--rs-border-primary);border-radius:999px;padding:11px 20px;background:#fff;min-width:220px}
+        .pb-bar input,.pb-bar select{border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-pill);padding:11px 20px;background:#fff;min-width:220px}
         .pb-bar input{flex:1;max-width:420px}
         .pb-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
-        .pb-nav a{border:1px solid var(--rs-border-primary);background:#fff;border-radius:999px;padding:8px 18px;font-size:14px;color:var(--rs-title-primary);transition:.2s}
+        .pb-nav a{border:1px solid var(--rs-border-primary);background:#fff;border-radius:var(--cx-r-pill);padding:8px 18px;font-size:14px;color:var(--rs-title-primary);transition:.2s}
         .pb-nav a.active,.pb-nav a:hover{background:var(--rs-theme-blue);color:#fff;border-color:var(--rs-theme-blue)}
         .rs-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-        .rs-modal .box{width:min(1100px,100%);height:90vh;background:#fff;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+        .rs-modal .box{width:min(1100px,100%);height:90vh;background:#fff;border-radius:var(--cx-r-sm);display:flex;flex-direction:column;overflow:hidden}
         .rs-modal .head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--rs-border-primary)}
         .rs-modal .head strong{color:#000}
         .rs-modal iframe{flex:1;width:100%;border:0}
@@ -141,7 +141,7 @@
                     <div class="col-xl-8">
                         <h2 class="cp-title text-center">{{ $c['submit_title'] ?? __('Soumettre un article') }}</h2>
                         <p class="text-center">{{ $c['submit_text'] ?? '' }}</p>
-                        <div style="background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px">
+                        <div style="background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:24px">
                             <livewire:collaboration-form kind="article" page="revue" :key="'collab-revue'" />
                         </div>
                     </div>

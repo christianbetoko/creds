@@ -1,10 +1,10 @@
 <style>
     .creds-worksite {
         --worksite-ink: #143b34;
-        --worksite-green: #17684f;
+        --worksite-green: var(--cx-green-dark);
         --worksite-lime: #b7d96b;
         --worksite-yellow: #f2b844;
-        --worksite-muted: #63766e;
+        --worksite-muted: var(--cx-muted);
         color: var(--worksite-ink);
     }
 
@@ -76,7 +76,7 @@
         margin-bottom: 22px;
         padding: 9px 14px;
         border: 1px solid rgba(242, 184, 68, .55);
-        border-radius: 999px;
+        border-radius: var(--cx-r-pill);
         background: rgba(242, 184, 68, .1);
         color: #ffda8b;
         font-size: .73rem;
@@ -225,7 +225,7 @@
         margin-left: auto;
         padding: 15px;
         border: 1px solid rgba(255, 255, 255, .2);
-        border-radius: 22px;
+        border-radius: var(--cx-r-lg);
         background: rgba(255, 255, 255, .08);
         box-shadow: 0 28px 70px rgba(0, 0, 0, .28);
         transform: rotate(1deg);
@@ -234,7 +234,7 @@
     .creds-worksite-visual img {
         display: block;
         width: 100%;
-        border-radius: 13px;
+        border-radius: var(--cx-r-sm);
     }
 
     .creds-worksite-visual-caption {
@@ -290,7 +290,7 @@
         height: 100%;
         padding: 25px;
         border: 1px solid #e3e9e1;
-        border-radius: 14px;
+        border-radius: var(--cx-r-sm);
         background: #fff;
         box-shadow: 0 12px 30px rgba(20, 59, 52, .045);
     }
@@ -301,7 +301,7 @@
         height: 45px;
         margin-bottom: 16px;
         place-items: center;
-        border-radius: 12px;
+        border-radius: var(--cx-r-sm);
         background: #edf4e5;
         color: var(--worksite-green);
         font-size: 1.3rem;

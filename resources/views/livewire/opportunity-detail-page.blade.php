@@ -29,7 +29,7 @@
     @include('partials.page-styles')
 
     <style>
-        .opd-side{background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px;position:sticky;top:100px}
+        .opd-side{background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:24px;position:sticky;top:100px}
         .opd-side ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:14px}
         .opd-side li{display:flex;gap:12px;font-size:15px}
         .opd-side li i{color:var(--rs-theme-blue);font-size:20px}
@@ -41,7 +41,7 @@
             <div class="row g-5">
                 <div class="col-lg-8">
                     @if ($opportunity->imageUrl())
-                        <img src="{{ $opportunity->imageUrl() }}" alt="{{ $opportunity->title }}" class="w-100 mb-30" style="border-radius:16px;max-height:420px;object-fit:cover">
+                        <img src="{{ $opportunity->imageUrl() }}" alt="{{ $opportunity->title }}" class="w-100 mb-30" style="border-radius:var(--cx-r-md);max-height:420px;object-fit:cover">
                     @endif
 
                     <span class="cp-eyebrow">{{ $opportunity->type?->name }}</span>

@@ -1,0 +1,98 @@
+/*
+ * CREDS — palette et règles communes du site.
+ * Chargé après main.css (thème). Toute nouvelle page doit utiliser ces variables
+ * plutôt que des valeurs écrites en dur : c'est ce qui garde le site uniforme.
+ */
+:root {
+    /* Couleurs de la marque */
+    --cx-blue: #003a65;          /* bleu CREDS : titres, fonds sombres */
+    --cx-blue-2: #0b5a8c;        /* bleu clair : dégradés, survols */
+    --cx-green: #15a656;         /* vert CREDS : accents, boutons principaux */
+    --cx-green-hover: #11924b;   /* vert au survol */
+    --cx-green-light: #7fe0a8;   /* vert clair : accents sur fond sombre */
+    --cx-green-dark: #2f584f;    /* vert sourd : textes et fonds secondaires */
+    --cx-green-deep: #0d2e24;    /* vert profond : grands fonds sombres */
+    --cx-yellow: #f4b400;        /* jaune : appels à l'action ponctuels */
+    --cx-yellow-hover: #ffc928;
+    --cx-ink: #14231c;           /* texte foncé posé sur le jaune */
+    --cx-danger: #d64545;
+
+    /* Fonds et surfaces */
+    --cx-bg: #f6f4ee;            /* fond des pages (beige du thème) */
+    --cx-soft: #f6f4ee;          /* encadrés doux posés sur une carte blanche */
+    --cx-surface: #ffffff;       /* cartes */
+    --cx-border: #e6ebf0;        /* bordures des cartes et champs */
+    --cx-tint-green: rgba(21, 166, 86, .1);
+    --cx-tint-blue: rgba(0, 58, 101, .08);
+
+    /* Textes */
+    --cx-title: #0e2233;
+    --cx-text: #4c4c4c;
+    --cx-muted: #656565;
+
+    /* Arrondis : 4 valeurs seulement */
+    --cx-r-sm: 12px;             /* petits blocs : icônes, champs, puces carrées */
+    --cx-r-md: 16px;             /* cartes */
+    --cx-r-lg: 24px;             /* grands panneaux, sections encadrées */
+    --cx-r-pill: 999px;          /* boutons, étiquettes */
+
+    /* Ombres */
+    --cx-shadow-sm: 0 10px 26px -18px rgba(0, 58, 101, .45);
+    --cx-shadow-md: 0 22px 46px -28px rgba(0, 58, 101, .55);
+}
+
+/* ---------- Boutons : un seul modèle visuel ----------
+ * .cp-btn (pages), .rs-btn plein du thème et .btn-primary (Bootstrap) partagent la même apparence.
+ * Les .rs-btn « has-text » sont des liens texte : on ne les touche pas. */
+.cp-btn {
+    border-radius: var(--cx-r-pill);
+    font-weight: 600;
+}
+
+.cp-btn-primary,
+.rs-btn.has-theme-yellow {
+    background: var(--cx-green);
+    color: #fff;
+}
+
+/* Au survol, le bouton principal fonce (il ne devient plus blanc et reste visible sur tous les fonds). */
+.cp-btn-primary:hover,
+.cp-btn-primary:focus-visible,
+.rs-btn.has-theme-yellow:hover,
+.rs-btn.has-theme-yellow.hover-white:hover {
+    background: var(--cx-green-hover);
+    color: #fff;
+}
+
+.cp-btn-outline {
+    border: 2px solid var(--cx-blue);
+    color: var(--cx-blue);
+    background: transparent;
+}
+
+.cp-btn-outline:hover,
+.cp-btn-outline:focus-visible {
+    background: var(--cx-blue);
+    border-color: var(--cx-blue);
+    color: #fff;
+}
+
+.btn.btn-primary {
+    --bs-btn-bg: var(--cx-green);
+    --bs-btn-border-color: var(--cx-green);
+    --bs-btn-hover-bg: var(--cx-blue);
+    --bs-btn-hover-border-color: var(--cx-blue);
+    --bs-btn-active-bg: var(--cx-blue);
+    --bs-btn-active-border-color: var(--cx-blue);
+    border-radius: var(--cx-r-pill);
+    font-weight: 600;
+    padding: 12px 24px;
+}
+
+/* Focus clavier visible et identique partout (accessibilité). */
+.cp-btn:focus-visible,
+.rs-btn:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid rgba(21, 166, 86, .35);
+    outline-offset: 2px;
+}

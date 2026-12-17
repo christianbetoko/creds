@@ -25,7 +25,7 @@
     <section class="cp-band section-space">
         <div class="container position-relative" style="z-index:1">
             <div class="text-center mb-5">
-                <span class="cp-eyebrow" style="color:#7fe0a8">{{ $c['pillars_eyebrow'] }}</span>
+                <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ $c['pillars_eyebrow'] }}</span>
                 <h2 class="cp-title">{{ $c['pillars_title'] }}</h2>
             </div>
             @php($icons = ['ri-links-line', 'ri-map-pin-2-line', 'ri-government-line'])
@@ -34,7 +34,7 @@
                     <div class="col-lg-4">
                         <div class="cp-card">
                             <span class="cp-icon"><i class="{{ $icons[$loop->index] ?? 'ri-star-line' }}"></i></span>
-                            <h3 class="cp-title" style="font-size:21px">{{ $pillar['name'] ?? '' }}</h3>
+                            <h3 class="cp-title" style="font-size:22px">{{ $pillar['name'] ?? '' }}</h3>
                             <p>{{ $pillar['text'] ?? '' }}</p>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                     </div>
                 </div>
                 <div class="col-lg-5">
-                    <div class="p-4" style="background:#fff;border:1px solid #e6ebf0;border-radius:16px;box-shadow:0 14px 40px rgba(14,56,120,.08)">
+                    <div class="p-4" style="background:#fff;border:1px solid var(--cx-border);border-radius:var(--cx-r-md);box-shadow:0 14px 40px rgba(14,56,120,.08)">
                         <span class="cp-eyebrow">{{ $c['contact_eyebrow'] }}</span>
                         <h3 class="cp-title" style="font-size:24px">{{ $c['contact_title'] }}</h3>
                         <p><i class="ri-map-pin-line"></i> {{ $c['address'] }}</p>

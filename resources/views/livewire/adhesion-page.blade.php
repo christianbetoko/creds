@@ -2,14 +2,14 @@
     <style>
         .membership-page {
             --membership-ink: #173c34;
-            --membership-green: #17684f;
-            --membership-muted: #63766e;
+            --membership-green: var(--cx-green-dark);
+            --membership-muted: var(--cx-muted);
             color: var(--membership-ink);
         }
 
         .membership-card {
             border: 1px solid #e0e9e3;
-            border-radius: 12px;
+            border-radius: var(--cx-r-sm);
             background: #fff;
             box-shadow: 0 10px 35px rgba(23, 60, 52, .06);
         }
@@ -37,7 +37,7 @@
             width: 100%;
             padding: 1.25rem;
             border: 1px solid #e0e9e3;
-            border-radius: 10px;
+            border-radius: var(--cx-r-sm);
             background: #f8fbf9;
         }
 

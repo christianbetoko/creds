@@ -27,7 +27,7 @@
             <div class="row g-5">
                 <div class="col-lg-8 ct-prose">
                     @if ($program->imageUrl())
-                        <img src="{{ $program->imageUrl() }}" alt="{{ $program->title }}" class="w-100 mb-30" style="border-radius:16px;max-height:420px;object-fit:cover">
+                        <img src="{{ $program->imageUrl() }}" alt="{{ $program->title }}" class="w-100 mb-30" style="border-radius:var(--cx-r-md);max-height:420px;object-fit:cover">
                     @endif
                     @if ($program->summary)<p style="font-size:18px">{{ $program->summary }}</p>@endif
                     @php($toLines = fn ($text) => preg_split('/\r\n|\r|\n/', (string) $text, -1, PREG_SPLIT_NO_EMPTY))
@@ -54,11 +54,11 @@
                         </ul>
                     @endif
                     <style>
-                        .pg-objective{margin:8px 0 28px;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,rgba(31,157,85,.1),rgba(0,58,101,.06));border-left:4px solid var(--rs-theme-green-two,#1f9d55)}
-                        .pg-objective span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rs-theme-green-two,#1f9d55)}
-                        .pg-objective p{margin:8px 0 0;font-size:18px;font-weight:500;color:var(--rs-theme-blue,#003a65)}
+                        .pg-objective{margin:8px 0 28px;padding:22px 24px;border-radius:var(--cx-r-md);background:linear-gradient(135deg,rgba(31,157,85,.1),rgba(0,58,101,.06));border-left:4px solid var(--rs-theme-green-two,var(--cx-green))}
+                        .pg-objective span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rs-theme-green-two,var(--cx-green))}
+                        .pg-objective p{margin:8px 0 0;font-size:18px;font-weight:500;color:var(--rs-theme-blue,var(--cx-blue))}
                         .pg-themes{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-                        .pg-themes li{padding:7px 14px;border-radius:50px;background:#fff;border:1px solid #e1e8e4;font-size:14px;color:#24443a}
+                        .pg-themes li{padding:7px 14px;border-radius:var(--cx-r-pill);background:#fff;border:1px solid #e1e8e4;font-size:14px;color:#24443a}
                     </style>
 
                     <h3>{{ __('Projets du programme') }}</h3>

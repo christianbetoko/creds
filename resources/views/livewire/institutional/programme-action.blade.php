@@ -30,7 +30,7 @@
     <section class="cp-band section-space">
         <div class="container position-relative" style="z-index:1">
             <div class="text-center mb-5">
-                <span class="cp-eyebrow" style="color:#7fe0a8">{{ __('Programme d’action 2026–2030') }}</span>
+                <span class="cp-eyebrow" style="color:var(--cx-green-light)">{{ __('Programme d’action 2026–2030') }}</span>
                 <h2 class="cp-title">{{ $c['axes_title'] }}</h2>
             </div>
             <nav class="pa-axes-nav" aria-label="{{ $c['axes_title'] }}">
@@ -118,7 +118,7 @@
                 @foreach ($lines($c['impacts']) as $impact)
                     <div class="col-md-6 col-lg-4">
                         <div class="cp-card" style="padding:22px 24px;display:flex;gap:12px;align-items:flex-start">
-                            <i class="ri-check-double-line" style="color:#7fe0a8;font-size:20px" aria-hidden="true"></i>
+                            <i class="ri-check-double-line" style="color:var(--cx-green-light);font-size:20px" aria-hidden="true"></i>
                             <p class="mb-0" style="color:#fff;font-weight:500">{{ $impact }}</p>
                         </div>
                     </div>
@@ -142,26 +142,26 @@
 
     <style>
         .pa-vm{display:grid;gap:14px;margin-top:22px}
-        .pa-vm>div{padding:18px 20px;border-radius:14px;background:#fff;border:1px solid #e6ebf0}
+        .pa-vm>div{padding:18px 20px;border-radius:var(--cx-r-sm);background:#fff;border:1px solid var(--cx-border)}
         .pa-vm span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rs-theme-green-two)}
         .pa-vm p{margin:6px 0 0;font-size:15px}
         .pa-axes-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-        .pa-axes-nav a{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;line-height:1.3;transition:.25s}
+        .pa-axes-nav a{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:var(--cx-r-sm);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:600;line-height:1.3;transition:.25s}
         .pa-axes-nav a:hover{background:rgba(255,255,255,.16);transform:translateY(-3px);color:#fff}
-        .pa-axes-nav b{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#7fe0a8;color:#063b2a}
-        .pa-axis{scroll-margin-top:120px;padding:34px;border-radius:20px;background:#fff;border:1px solid #e6ebf0;box-shadow:0 10px 30px rgba(0,58,101,.06)}
+        .pa-axes-nav b{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cx-green-light);color:#063b2a}
+        .pa-axis{scroll-margin-top:120px;padding:34px;border-radius:var(--cx-r-md);background:#fff;border:1px solid var(--cx-border);box-shadow:0 10px 30px rgba(0,58,101,.06)}
         .pa-axis+.pa-axis{margin-top:26px}
         .pa-axis-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
         .pa-axis-num{font-family:var(--rs-ff-title);font-size:48px;font-weight:700;line-height:1;color:rgba(0,58,101,.12)}
         .pa-axis-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rs-theme-green-two)}
         .pa-axis h2{font-size:24px;margin:2px 0 0;color:var(--rs-theme-blue)}
-        .pa-axis h3{font-size:17px;margin:0 0 8px;color:var(--rs-theme-blue)}
+        .pa-axis h3{font-size:18px;margin:0 0 8px;color:var(--rs-theme-blue)}
         .pa-axis-objective{padding:14px 18px;border-left:4px solid var(--rs-theme-green-two);background:rgba(31,157,85,.06);border-radius:0 12px 12px 0;margin-bottom:22px}
-        .pa-results{height:100%;padding:20px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(31,157,85,.08),rgba(0,58,101,.05))}
+        .pa-results{height:100%;padding:20px 22px;border-radius:var(--cx-r-md);background:linear-gradient(135deg,rgba(31,157,85,.08),rgba(0,58,101,.05))}
         .pa-timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:step}
-        .pa-timeline>li{position:relative;padding:26px 22px 22px;border-radius:18px;background:#fff;border:1px solid #e6ebf0;border-top:4px solid var(--rs-theme-green-two)}
-        .pa-period{display:inline-block;padding:4px 12px;border-radius:50px;background:rgba(0,58,101,.08);color:var(--rs-theme-blue);font-size:13px;font-weight:700}
-        .pa-timeline h3{font-size:19px;margin:12px 0 10px;color:var(--rs-theme-blue)}
+        .pa-timeline>li{position:relative;padding:26px 22px 22px;border-radius:var(--cx-r-md);background:#fff;border:1px solid var(--cx-border);border-top:4px solid var(--rs-theme-green-two)}
+        .pa-period{display:inline-block;padding:4px 12px;border-radius:var(--cx-r-pill);background:rgba(0,58,101,.08);color:var(--rs-theme-blue);font-size:13px;font-weight:700}
+        .pa-timeline h3{font-size:20px;margin:12px 0 10px;color:var(--rs-theme-blue)}
         .pa-timeline ul{margin:0;padding-left:18px;font-size:15px}
         .pa-timeline ul li{margin:4px 0}
         .pa-conclusion{max-width:900px;margin:40px auto 0;text-align:center;font-size:18px;line-height:1.7;color:rgba(255,255,255,.88);font-style:italic}

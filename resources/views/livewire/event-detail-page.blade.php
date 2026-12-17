@@ -30,7 +30,7 @@
     @include('partials.page-styles')
 
     <style>
-        .evd-side{background:#fff;border:1px solid var(--rs-border-primary);border-radius:16px;padding:24px;position:sticky;top:100px}
+        .evd-side{background:#fff;border:1px solid var(--rs-border-primary);border-radius:var(--cx-r-md);padding:24px;position:sticky;top:100px}
         .evd-side ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:14px}
         .evd-side li{display:flex;gap:12px;font-size:15px}
         .evd-side li i{color:var(--rs-theme-blue);font-size:20px}
@@ -40,9 +40,9 @@
         .evd-prog time{font-weight:700;color:var(--rs-theme-blue)}
         .evd-share a{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--rs-theme-blue);color:#fff;align-items:center;justify-content:center;margin-right:8px;font-size:18px}
         .evd-count{display:flex;gap:12px;margin:0 0 18px}
-        .evd-count div{background:#f5f8ff;border-radius:12px;padding:8px 12px;text-align:center;flex:1}
+        .evd-count div{background:#f5f8ff;border-radius:var(--cx-r-sm);padding:8px 12px;text-align:center;flex:1}
         .evd-count strong{display:block;font-size:24px;color:var(--rs-theme-blue)}
-        .evd-count span{font-size:11px;text-transform:uppercase}
+        .evd-count span{font-size:12px;text-transform:uppercase}
     </style>
 
     <section class="section-space">
@@ -50,7 +50,7 @@
             <div class="row g-5">
                 <div class="col-lg-8">
                     @if ($event->imageUrl())
-                        <img src="{{ $event->imageUrl() }}" alt="{{ $event->title }}" class="w-100 mb-30" style="border-radius:16px;max-height:420px;object-fit:cover">
+                        <img src="{{ $event->imageUrl() }}" alt="{{ $event->title }}" class="w-100 mb-30" style="border-radius:var(--cx-r-md);max-height:420px;object-fit:cover">
                     @endif
 
                     <span class="cp-eyebrow">{{ $typeModel->name ?? '' }}</span>

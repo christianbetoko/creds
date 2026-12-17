@@ -30,7 +30,7 @@
                                     <div style="width:110px;height:110px;border-radius:50%;background:var(--rs-theme-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700">{{ $m->initials() }}</div>
                                 @endif
                                 <h3><a href="{{ $m->profileUrl() }}">{{ $m->name }}</a></h3>
-                                @if ($m->role)<p style="margin:0 0 6px;font-weight:600;color:var(--rs-theme-green-two,#1f9d55)">{{ $m->role }}</p>@endif
+                                @if ($m->role)<p style="margin:0 0 6px;font-weight:600;color:var(--rs-theme-green-two,var(--cx-green))">{{ $m->role }}</p>@endif
                                 @if ($m->grade)<span class="ct-tag">{{ $m->grade }}</span>@endif
                                 @if ($m->institution)<div class="ct-meta justify-content-center">{{ $m->institution }}</div>@endif
                                 @if ($m->expertise)<p style="margin:0;font-size:14px">{{ $m->expertise }}</p>@endif
